@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="줍줍 매니저">
+<title>🎁 경품·포인트 줍줍 매니저</title>
+<style>
+  :root{
+    /* 밝은 무채색 테마 — 화이트 · 소프트 실버 · 라이트 그레이 */
+    --bg:#f8f9fa;            /* 아주 밝은 쿨 화이트 그레이 배경 */
+    --card:#ffffff;
+    --ink:#18181b;           /* 본문 먹색 */
+    --muted:#6b6b74;         /* 보조 텍스트 */
+    --line:#e4e4e7;          /* 테두리 소프트 그레이 */
+    --line-strong:#d4d4d8;   /* 점선·보조 테두리 */
+    --accent:#52525b;        /* 채워진 버튼·활성 칩 (미디엄 슬레이트) */
+    --accent-deep:#27272a;   /* 포인트 금액·강조 텍스트 (절제된 다크 그레이) */
+    --accent-soft:#f1f1f4;   /* 은은한 라이트 그레이 블록 */
+    --accent-mid:#a1a1aa;    /* 임박 배지 (밝은 실버) */
+    --on-accent:#ffffff;     /* 채워진 요소 위 글자 */
+    --on-accent-mid:#18181b;
+    --shadow:0 1px 2px rgba(24,24,27,.04), 0 6px 16px rgba(24,24,27,.05);
+    --radius:16px;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+    font-size:15px;
+    line-height:1.45;
+    -webkit-text-size-adjust:100%;
+    letter-spacing:-0.01em;
+  }
+  button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;}
+  a{color:inherit;}
+  .wrap{max-width:560px;margin:0 auto;padding-bottom:calc(84px + env(safe-area-inset-bottom));}
+
+  /* ---------- header ---------- */
+  header.hero{
+    background:linear-gradient(180deg,#ffffff 0%,#f4f4f6 100%);
+    color:var(--ink);
+    padding:calc(18px + env(safe-area-inset-top)) 18px 20px;
+    border-bottom:1px solid var(--line);
+    border-radius:0 0 22px 22px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;
+    background:radial-gradient(circle,rgba(82,82,91,.08),rgba(82,82,91,0) 70%);
+  }
+  .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;z-index:1;}
+  .hero h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-0.02em;color:var(--ink);}
+  .hero .sub{font-size:12.5px;color:var(--muted);margin-top:3px;}
+  .hero .today{font-size:12px;background:var(--accent-soft);border:1px solid var(--line);color:var(--accent-deep);padding:5px 10px;border-radius:999px;white-space:nowrap;font-weight:700;}
+
+  .stats{display:grid;grid-template-columns:1.25fr 1fr;gap:9px;margin-top:14px;position:relative;z-index:1;}
+  .stat{
+    background:#ffffff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:11px 12px;
+    box-shadow:0 1px 2px rgba(24,24,27,.045), 0 5px 14px rgba(24,24,27,.045);
+  }
+  .stat .k{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:4px;}
+  .stat .v{font-size:20px;font-weight:800;margin-top:3px;letter-spacing:-0.02em;color:var(--ink);}
+  .stat .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px;}
+  .stat .n{font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .stat.wide{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;}
+  .stat.wide .v{font-size:15px;font-weight:700;}
+  .stat.wide .go{font-size:11.5px;text-decoration:underline;color:var(--accent);font-weight:700;}
+
+  /* ---------- tabs ---------- */
+  main{padding:14px 14px 0;}
+
+  /* ---------- cards ---------- */
+  .section-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 9px;}
+  .section-head h2{font-size:15px;margin:0;font-weight:800;letter-spacing:-0.02em;}
+  .section-head .cnt{font-size:12px;color:var(--muted);font-weight:600;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:13px 14px;
+    margin-bottom:10px;
+    box-shadow:var(--shadow);
+  }
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+
+  /* ---------- point card ---------- */
+  .p-org{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:0.02em;}
+  .p-name{font-size:15.5px;font-weight:700;margin-top:2px;letter-spacing:-0.02em;}
+  .p-amount{font-size:24px;font-weight:800;color:var(--accent-deep);letter-spacing:-0.03em;margin-top:1px;}
+  .p-amount.na{font-size:18px;color:var(--muted);}
+  .p-meta{font-size:12px;color:var(--muted);margin-top:4px;}
+  .p-meta .sep{opacity:.45;margin:0 4px;}
+  .p-note{font-size:12px;color:var(--muted);background:var(--accent-soft);border-radius:10px;padding:8px 10px;margin-top:9px;line-height:1.4;}
+  .card.done{opacity:.62;}
+  .card.done .p-name,.card.done .p-amount{text-decoration:line-through;text-decoration-thickness:1.5px;}
+  .btn-mini{
+    border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--card);
+  }
+  .btn-mini.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .btn-mini.grayon{background:var(--accent-soft);color:var(--ink);}
+  .foot-actions{display:flex;gap:8px;margin-top:11px;}
+
+  .dday{
+    display:inline-flex;align-items:center;gap:3px;
+    font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent-deep);white-space:nowrap;
+  }
+  .dday.soon{background:var(--accent-mid);color:var(--on-accent-mid);}
+  .dday.today{background:var(--accent-deep);color:var(--on-accent);}
+  .dday.past{background:var(--accent-soft);color:var(--muted);}
+  .dday.pending{background:#ffffff;border:1px dashed var(--line-strong);color:var(--accent-deep);font-weight:800;}
+
+  /* ---------- event card ---------- */
+  .ev-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .ev-org{font-size:11.5px;font-weight:800;color:var(--accent-deep);background:var(--accent-soft);padding:3px 8px;border-radius:999px;letter-spacing:0.01em;}
+  .st{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--muted);}
+  .st.won{background:var(--accent-deep);color:var(--on-accent);}
+  .st.lost{background:var(--accent-soft);color:var(--muted);}
+  .ev-title{font-size:15px;font-weight:700;margin-top:6px;letter-spacing:-0.02em;line-height:1.35;}
+  .ev-prize{font-size:12.5px;color:var(--ink);opacity:.9;margin-top:5px;display:flex;gap:5px;align-items:flex-start;line-height:1.4;}
+  .ev-prize .ico{flex:none;}
+  .ev-meta{display:flex;align-items:center;gap:7px;margin-top:7px;flex-wrap:wrap;font-size:12px;color:var(--muted);}
+  .ev-meta .when{font-weight:600;}
+  .ev-links{display:flex;gap:8px;margin-top:10px;align-items:center;}
+  .link-open{
+    font-size:12.5px;font-weight:700;color:var(--accent-deep);background:var(--accent-soft);border:1px solid var(--line);
+    padding:7px 11px;border-radius:10px;text-decoration:none;display:inline-flex;align-items:center;gap:4px;
+  }
+  .seg{display:flex;gap:5px;margin-top:10px;align-items:stretch;}
+  .seg button{
+    flex:1;border:1px solid var(--line);border-radius:10px;padding:7px 3px;font-size:11px;font-weight:700;color:var(--muted);background:var(--card);
+    line-height:1.25;word-break:keep-all;min-height:34px;
+  }
+  .seg button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .seg button.on.wonbtn{background:var(--accent-deep);border-color:var(--accent-deep);color:var(--on-accent);}
+  .memo{
+    width:100%;border:1px solid transparent;border-radius:10px;background:var(--bg);color:var(--muted);
+    font-family:inherit;font-size:16px;line-height:1.4;padding:8px 9px;margin-top:8px;resize:vertical;min-height:38px;
+  }
+  .memo::placeholder{color:var(--muted);opacity:1;}
+  .memo:focus{outline:2px solid var(--line-strong);border-color:var(--accent);}
+  .memo-toggle{margin-top:8px;font-size:12px;color:var(--muted);font-weight:700;display:inline-flex;gap:4px;align-items:center;}
+  .del{margin-left:auto;font-size:11.5px;color:var(--muted);text-decoration:underline;}
+
+  /* ---------- filters ---------- */
+  .filters{padding:2px 0 9px;}
+  .searchbox{position:relative;}
+  .searchbox input{
+    width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:12px;padding:10px 12px 10px 34px;font-size:16px;font-family:inherit;
+  }
+  .searchbox input:focus{outline:2px solid var(--line-strong);border-color:var(--accent);}
+  .searchbox .mag{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.55;}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 0;scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);
+    border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;white-space:nowrap;
+  }
+  .chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .result-line{font-size:11.5px;color:var(--muted);margin:0 2px 9px;font-weight:600;}
+
+  /* ---------- calendar ---------- */
+  .tl-month{font-size:13px;font-weight:800;color:var(--muted);margin:16px 4px 8px;letter-spacing:0.03em;}
+  .tl-month:first-child{margin-top:2px;}
+  .tl-day{display:flex;gap:10px;margin-bottom:8px;}
+  .tl-date{
+    flex:none;width:52px;text-align:center;padding-top:9px;
+  }
+  .tl-date b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-0.02em;}
+  .tl-date span{font-size:11px;color:var(--muted);}
+  .tl-day.is-today .tl-date b{color:var(--accent);}
+  .tl-day.is-today .tl-date span{color:var(--accent);font-weight:800;}
+  .tl-items{flex:1;min-width:0;}
+  .tl-item{
+    display:flex;gap:9px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+    border-radius:13px;padding:10px 11px;margin-bottom:6px;
+  }
+  .tl-item .ic{flex:none;font-size:15px;line-height:1.2;}
+  .tl-item .tx{flex:1;min-width:0;}
+  .tl-item .t1{font-size:13.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.35;}
+  .tl-item .t2{font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .tl-item.point{border-left:3px solid var(--accent);}
+  .tl-item.event{border-left:3px solid var(--muted);}
+  .tl-item.remind{border-left:3px solid var(--line);opacity:.85;}
+  .tl-item.past{opacity:.45;}
+  .tag{flex:none;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:999px;background:var(--accent-soft);color:var(--muted);white-space:nowrap;}
+  .tag.point{background:var(--accent);color:var(--on-accent);}
+  .tag.event{background:var(--accent-soft);color:var(--accent-deep);}
+
+  /* ---------- add buttons / footer ---------- */
+  .addbtn{
+    width:100%;border:1.5px dashed var(--line-strong);background:var(--accent-soft);color:var(--accent-deep);
+    border-radius:14px;padding:13px;font-size:14px;font-weight:800;margin-top:4px;margin-bottom:18px;
+  }
+  .empty{text-align:center;color:var(--muted);font-size:13px;padding:26px 10px;}
+  footer{text-align:center;padding:6px 18px 18px;color:var(--muted);font-size:11px;line-height:1.6;}
+  footer .reset{text-decoration:underline;font-size:11px;color:var(--muted);margin-top:6px;display:inline-block;}
+
+  /* ---------- bottom nav ---------- */
+  nav.bottom{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:var(--card);border-top:1px solid var(--line);
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+    display:flex;justify-content:center;
+  }
+  nav.bottom .inner{display:flex;width:100%;max-width:560px;}
+  nav.bottom button{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+    font-size:11px;font-weight:700;color:var(--muted);padding:4px 2px;border-radius:12px;
+  }
+  nav.bottom button .ic{font-size:19px;line-height:1.1;}
+  nav.bottom button.on{color:var(--accent-deep);}
+  nav.bottom button.on .ic{transform:translateY(-1px);}
+
+  /* ---------- sheet ---------- */
+  .sheet{
+    position:fixed;inset:0;z-index:40;display:none;
+    background:rgba(24,24,27,.32);
+  }
+  .sheet.open{display:flex;align-items:flex-end;justify-content:center;}
+  .sheet-inner{
+    width:100%;max-width:560px;background:var(--card);border-radius:22px 22px 0 0;
+    padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+    max-height:88vh;overflow-y:auto;
+    animation:up .22s ease-out;
+  }
+  @keyframes up{from{transform:translateY(14px);opacity:.7}to{transform:none;opacity:1}}
+  .sheet-inner h3{margin:0 0 12px;font-size:16.5px;font-weight:800;}
+  .field{margin-bottom:11px;}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px;}
+  .field input,.field textarea{
+    width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 11px;
+    font-family:inherit;font-size:16px;color:var(--ink);background:var(--bg);
+  }
+  .field textarea{min-height:62px;resize:vertical;}
+  .field input:focus,.field textarea:focus{outline:2px solid var(--line-strong);border-color:var(--accent);}
+  .field .hint{font-size:11px;color:var(--muted);margin-top:4px;}
+  .two{display:flex;gap:9px;}
+  .two .field{flex:1;}
+  .sheet-actions{display:flex;gap:8px;margin-top:14px;}
+  .sheet-actions button{flex:1;padding:13px;border-radius:13px;font-size:14.5px;font-weight:800;}
+  .primary{background:var(--accent);color:var(--on-accent);}
+  .secondary{background:var(--bg);border:1px solid var(--line);color:var(--muted);}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+  /* ---------- 정적 미리보기 : 펼친 메모 ---------- */
+  .ev-note{
+    font-size:12px;color:var(--muted);background:var(--bg);border-radius:10px;
+    padding:8px 10px;margin-top:9px;line-height:1.45;
+  }
+
+  /* ---------- 섹션(패널) : JS 없으면 3개 섹션 모두 위→아래로 ---------- */
+  .panel{display:block;}
+  .panel[hidden]{display:none !important;}
+  .panel + .panel{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);}
+  body.js-ready .panel + .panel{margin-top:0;padding-top:0;border-top:0;}
+  .jump{
+    position:sticky;top:0;z-index:15;display:flex;gap:6px;
+    padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line);
+  }
+  .jump a{
+    flex:1;text-align:center;text-decoration:none;font-size:12px;font-weight:800;
+    color:var(--accent-deep);background:var(--accent-soft);border:1px solid var(--line);
+    border-radius:11px;padding:9px 4px;line-height:1.25;
+  }
+  .preview-note{
+    margin:9px 14px 0;font-size:11.5px;color:var(--muted);line-height:1.5;
+    background:var(--card);border:1px dashed var(--line);border-radius:11px;padding:8px 11px;
+  }
+
+  /* ---------- 점진적 향상 : 스크립트가 없으면 조작 요소는 숨김 ---------- */
+  .filters, .addbtn, nav.bottom, footer .reset, .seg, .memo-toggle, .del{display:none;}
+  body:not(.js-ready) .wrap{padding-bottom:22px;}
+  body.js-ready .filters{display:block;}
+  body.js-ready .addbtn{display:block;}
+  body.js-ready nav.bottom{display:flex;}
+  body.js-ready footer .reset{display:inline-block;}
+  body.js-ready .seg{display:flex;}
+  body.js-ready .memo-toggle{display:inline-flex;}
+  body.js-ready .del{display:inline;}
+  body.js-ready .jump,
+  body.js-ready .preview-note{display:none;}
+</style>
+
+<style id="pin-lock-style">
+  /* ── PIN 잠금 (밝은 화이트·실버) ── */
+  .pin-lock{display:none;position:fixed;inset:0;z-index:2147483000;
+    background:
+      radial-gradient(120% 70% at 50% 0%, #ffffff 0%, #f4f4f6 45%, #ebebef 100%);
+    -webkit-backdrop-filter:saturate(120%);backdrop-filter:saturate(120%);
+    align-items:center;justify-content:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom));
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:#18181b;-webkit-text-size-adjust:100%;}
+  html.locked .pin-lock{display:flex;}
+  html.locked,html.locked body{overflow:hidden !important;height:100%;}
+  .pin-lock *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  .pin-card{width:100%;max-width:330px;background:#fff;border:1px solid #e6e6ea;border-radius:24px;
+    padding:26px 22px 22px;text-align:center;
+    box-shadow:0 1px 2px rgba(24,24,27,.04),0 18px 48px rgba(24,24,27,.10);}
+  .pin-badge{width:46px;height:46px;margin:0 auto 12px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:19px;
+    background:linear-gradient(180deg,#fafafb,#f1f1f4);border:1px solid #e4e4e7;}
+  .pin-title{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.01em;}
+  .pin-sub{margin:6px 0 0;font-size:12.5px;color:#6b6b74;}
+  .pin-dots{display:flex;justify-content:center;gap:12px;margin:20px 0 8px;}
+  .pin-dots i{width:12px;height:12px;border-radius:50%;background:#f1f1f4;border:1px solid #d4d4d8;
+    transition:background .12s ease,border-color .12s ease,transform .12s ease;}
+  .pin-dots i.on{background:#3f3f46;border-color:#3f3f46;transform:scale(1.06);}
+  .pin-msg{min-height:17px;font-size:11.5px;color:#9a9aa2;margin-bottom:14px;}
+  .pin-msg.err{color:#be123c;font-weight:600;}
+  .pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .pin-pad button{appearance:none;-webkit-appearance:none;border:1px solid #e4e4e7;background:#fff;
+    color:#18181b;font-size:20px;font-weight:600;font-family:inherit;border-radius:14px;
+    height:56px;cursor:pointer;transition:background .1s ease,transform .06s ease,border-color .1s ease;}
+  .pin-pad button:active{background:#f1f1f4;border-color:#d4d4d8;transform:scale(.97);}
+  .pin-pad button.pin-del{font-size:16px;color:#6b6b74;background:#fafafb;}
+  .pin-pad .pin-sp{visibility:hidden;}
+  .pin-lock.shake .pin-card{animation:pinShake .32s ease;}
+  @keyframes pinShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}
+    45%{transform:translateX(6px)}70%{transform:translateX(-4px)}88%{transform:translateX(2px)}}
+  @media (max-width:380px){.pin-card{padding:22px 16px 18px;}.pin-pad button{height:52px;}}
+</style>
+
+<script id="pin-lock-boot">
+/* 잠금 상태를 첫 페인트 전에 결정 (JS 없으면 잠금 화면은 뜨지 않고 정적 내용이 그대로 보임) */
+try{
+  var __ok = window.sessionStorage && sessionStorage.getItem('royCare.unlocked') === 'v1';
+  if(!__ok) document.documentElement.className += ' locked';
+}catch(e){ document.documentElement.className += ' locked'; }
+</script>
+</head>
+<body>
+<div id="pinLock" class="pin-lock" role="dialog" aria-modal="true" aria-labelledby="pinTitle" aria-describedby="pinSub">
+  <div class="pin-card">
+    <div class="pin-badge" aria-hidden="true">🔒</div>
+    <h1 class="pin-title" id="pinTitle">경품·포인트 줍줍</h1>
+    <p class="pin-sub" id="pinSub">4자리 PIN을 입력하세요</p>
+    <div class="pin-dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="pin-msg" id="pinMsg" role="status" aria-live="polite">&nbsp;</div>
+    <div class="pin-pad" id="pinPad">
+      <button type="button" data-k="1" aria-label="1">1</button>
+      <button type="button" data-k="2" aria-label="2">2</button>
+      <button type="button" data-k="3" aria-label="3">3</button>
+      <button type="button" data-k="4" aria-label="4">4</button>
+      <button type="button" data-k="5" aria-label="5">5</button>
+      <button type="button" data-k="6" aria-label="6">6</button>
+      <button type="button" data-k="7" aria-label="7">7</button>
+      <button type="button" data-k="8" aria-label="8">8</button>
+      <button type="button" data-k="9" aria-label="9">9</button>
+      <span class="pin-sp" aria-hidden="true"></span>
+      <button type="button" data-k="0" aria-label="0">0</button>
+      <button type="button" class="pin-del" data-k="del" aria-label="지우기">⌫</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>🎁 경품·포인트 줍줍</h1>
+        <div class="sub">놓치면 아까운 것만 모았어요</div>
+      </div>
+      <div class="today" id="todayLabel">11월 30일 월요일</div>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="k">💳 남은 포인트·리워드</div>
+        <div class="v" id="statPoints">215,270<small>원</small></div>
+        <div class="n" id="statPointsNote">남은 항목 5개 · 금액 미상 1개 · 발급 대기 1건</div>
+      </div>
+      <div class="stat">
+        <div class="k">🎁 응모 완료</div>
+        <div class="v" id="statEvents">92<small>건</small></div>
+        <div class="n" id="statEventsNote">대기 92 · 당첨 0</div>
+      </div>
+      <div class="stat wide" id="pendingBox">
+        <div>
+          <div class="k">🧾 쿠폰 발급 대기</div>
+          <div class="v" id="statPending">120,000원 · 롯데상품권 바우처</div>
+        </div>
+        <a class="go" href="#sec-points" data-act="tab" data-tab="points">포인트 보기 ›</a>
+      </div>
+      <div class="stat wide">
+        <div>
+          <div class="k">📅 발표 예정</div>
+          <div class="v" id="statAnnounce">이번 주 16 · 다음 주 11</div>
+        </div>
+        <a class="go" href="#sec-timeline" data-act="tab" data-tab="calendar">타임라인 보기 ›</a>
+      </div>
+      <div class="stat wide" id="nextBox">
+        <div class="k" id="nextText">⏰ 가장 가까운 일정 · 11/30(월) 밀양시 대표누리집 퀴즈 발표 (D-DAY)</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="jump" aria-label="섹션 바로가기">
+    <a href="#sec-points">💳 포인트·리워드</a>
+    <a href="#sec-events">🎁 경품 응모 92건</a>
+    <a href="#sec-timeline">📅 타임라인</a>
+  </nav>
+  <p class="preview-note">📄 미리보기 모드 — 처음 불러온 내용을 그대로 담아 뒀어요. 검색·정렬·체크·메모·추가는 Safari 등 브라우저에서 열면 켜져요.</p>
+
+  <main>
+    <!-- ============ 포인트 (정적 렌더) ============ -->
+    <section class="panel" id="sec-points">
+      <div class="section-head">
+        <h2>💳 포인트·리워드</h2>
+        <span class="cnt" id="pointsCount">5개 남음</span>
+      </div>
+      <div id="pointList"><div class="card"><div class="row"><div class="p-org">BNK REX</div><span class="dday pending">발급 대기</span></div><div class="p-name">롯데상품권 바우처</div><div class="p-amount">120,000원</div><div class="p-meta">11/26 신청 · 쿠폰 발급중<span class="sep">·</span>🔔 12/3 발급 확인 알림</div><div class="p-note">신청번호 0010385536. 영업일 3~4일(최대 1주) 내 MMS·페이북으로 발송돼요. 수령 후 롯데백화점·롯데마트 상품권 샵에서 지류로 교환. 발급되면 유효기간을 확인해 다시 알려드릴게요.</div></div><div class="card"><div class="row"><div class="p-org">아모레몰</div><span class="dday">D-11</span></div><div class="p-name">멤버십플러스 페이백 리워드 (GIFT)</div><div class="p-amount">5,000원</div><div class="p-meta">12/11 08:59 신청 마감<span class="sep">·</span>🔔 12/10 알림 예약</div><div class="p-note">11/20 기준 구매확정 54,340원 → Reward 1(5,000원) 신청 가능. 10만 원 채우면 Reward 2.</div></div><div class="card"><div class="row"><div class="p-org">SSG PAY</div><span class="dday">D-18</span></div><div class="p-name">SSG머니</div><div class="p-amount">10,270원</div><div class="p-meta">12/18까지 (12/19 00시 소멸)<span class="sep">·</span>🔔 12/15 알림 예약</div><div class="p-note">유효기간 연장 불가. SSGPAY &gt; 쓱머니Tab &gt; 소멸/적립내역에서 확인. SSG.COM·이마트·스타벅스 사용.</div></div><div class="card"><div class="row"><div class="p-org">영월군</div><span class="dday">D-31</span></div><div class="p-name">반값여행 인센티브 코나카드</div><div class="p-amount">200,000원</div><div class="p-meta">2026년 12월 내 사용<span class="sep">·</span>🔔 12/1 알림 예약</div><div class="p-note">미사용 시 12월 말 소멸. 영월군 반값여행 인센티브 잔액이에요.</div></div><div class="card"><div class="row"><div class="p-org">다모음</div></div><div class="p-name">다모음캐시 (2024.11 충전분)</div><div class="p-amount na">금액 미상</div><div class="p-meta">2029년 11월 만료 예정</div><div class="p-note">유상 충전분 5년 유효 기준. 정확한 잔액·충전일은 다모음 앱 이용내역에서 확인.</div></div></div>
+      <button class="addbtn" data-act="open-point-form">＋ 새 포인트·기프티콘 추가</button>
+    </section>
+
+    <!-- ============ 경품 응모 (정적 렌더) ============ -->
+    <section class="panel" id="sec-events">
+      <div class="section-head">
+        <h2>🎁 경품 응모</h2>
+        <span class="cnt" id="eventsCount">92건</span>
+      </div>
+      <div class="filters">
+        <div class="searchbox">
+          <span class="mag">🔍</span>
+          <input type="search" id="q" placeholder="기관·이벤트·경품 검색" autocomplete="off">
+        </div>
+        <div class="chips" id="sortChips">
+          <button class="chip on" data-act="sort" data-sort="upcoming">발표일순</button>
+          <button class="chip" data-act="sort" data-sort="latest">최신순</button>
+        </div>
+        <div class="chips" id="statusChips" style="padding-top:6px">
+          <button class="chip on" data-act="status" data-status="all">전체</button>
+          <button class="chip" data-act="status" data-status="waiting">대기</button>
+          <button class="chip" data-act="status" data-status="won">당첨 🎉</button>
+          <button class="chip" data-act="status" data-status="lost">미당첨</button>
+        </div>
+      </div>
+      <div class="result-line" id="eventResultLine">전체 92건 중 92건 표시</div>
+      <div id="eventList"><div class="card"><div class="ev-head"><span class="ev-org">밀양시</span></div><div class="ev-title">대표누리집 퀴즈</div><div class="ev-prize"><span class="ico">🎁</span><span>얼음골 사과 5kg 외 115명</span></div><div class="ev-meta"><span class="when">발표 11/30(월) 18시 이후</span><span class="dday today">D-DAY</span></div><div class="ev-links"><a class="link-open" href="https://www.miryang.go.kr/web/qiz/EgovMirEvent.do?evtcd=20261110" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 본인인증(SKT 문자) 후 제출. 당첨 시 배송지: 서울 금천구 벚꽃로 30, 201동 3004호.</div></div><div class="card"><div class="ev-head"><span class="ev-org">AI 육아상담소</span></div><div class="ev-title">11월 퀴즈</div><div class="ev-prize"><span class="ico">🎁</span><span>아메리카노 선착 2,000명</span></div><div class="ev-meta"><span class="when">발표 12/1(화) 17시 문자 일괄 발송</span><span class="dday soon">D-1</span></div><div class="ev-links"><a class="link-open" href="https://docs.google.com/forms/d/e/1FAIpQLSelcr-WwUkL-DFuIZdOrzCnZgz4pRfpMLuE3t7VdDkUDnp9fA/viewform" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 만점자 선착순. 처음 제출한 응답만 인정.</div></div><div class="card"><div class="ev-head"><span class="ev-org">AI 진실게임</span></div><div class="ev-title">11월 퀴즈</div><div class="ev-prize"><span class="ico">🎁</span><span>아메리카노 선착 2,000명</span></div><div class="ev-meta"><span class="when">발표 12/1(화) 17시 문자 일괄 발송</span><span class="dday soon">D-1</span></div><div class="ev-links"><a class="link-open" href="https://docs.google.com/forms/d/e/1FAIpQLSd-50MMZLJWmqwzAvDmEcBEWz3R4AGBjuVkHIdCsQpRXcJj2A/viewform" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 만점자 선착순.</div></div><div class="card"><div class="ev-head"><span class="ev-org">식약처</span></div><div class="ev-title">수입식품정보마루 퀴즈 이벤트</div><div class="ev-prize"><span class="ico">🎁</span><span>케이크 기프티콘 50명</span></div><div class="ev-meta"><span class="when">발표 12/1(화)</span><span class="dday soon">D-1</span></div><div class="ev-links"><a class="link-open" href="https://forms.gle/h39MHw7NERB9eDu4A" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 정답 ①·②·①.</div></div><div class="card"><div class="ev-head"><span class="ev-org">경기도 소방안전</span></div><div class="ev-title">도전 골든벨</div><div class="ev-prize"><span class="ico">🎁</span><span>롯데시네마 2D 2인 100명</span></div><div class="ev-meta"><span class="when">발표 12/2(수) 10시</span><span class="dday soon">D-2</span></div><div class="ev-links"><a class="link-open" href="https://smore.im/form/fytSUHOD25" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 공식 마감(11/26) 뒤 접수분 — 참여 인정은 불확실. 경기도 SNS 팔로우 권장.</div></div><div class="card"><div class="ev-head"><span class="ev-org">국립축산과학원</span></div><div class="ev-title">축사로 낱말퍼즐</div><div class="ev-prize"><span class="ico">🎁</span><span>투썸 케이크·커피 100명</span></div><div class="ev-meta"><span class="when">발표 12/2(수)</span><span class="dday soon">D-2</span></div><div class="ev-links"><a class="link-open" href="https://chuksaro.nias.go.kr/event20261102dtl.jsp" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">부천시</span></div><div class="ev-title">생생부천 11월 스마트 안전 퀴즈</div><div class="ev-prize"><span class="ico">🎁</span><span>모바일 커피 쿠폰 50명</span></div><div class="ev-meta"><span class="when">발표 12/2(수)</span><span class="dday soon">D-2</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/J0nJDiS3qua" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 정답 8,815대 · 비상벨.</div></div><div class="card"><div class="ev-head"><span class="ev-org">괴산군장애인복지관</span></div><div class="ev-title">장애인 고용 퀴즈</div><div class="ev-prize"><span class="ico">🎁</span><span>모바일 쿠폰 1만 원 80명</span></div><div class="ev-meta"><span class="when">발표 12/3(목)</span><span class="dday soon">D-3</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/FETxGyPuo85" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 쿠폰은 12/31까지 사용.</div></div><div class="card"><div class="ev-head"><span class="ev-org">대구 북구</span></div><div class="ev-title">데이터 통합플랫폼 설문</div><div class="ev-prize"><span class="ico">🎁</span><span>커피 쿠폰 20명</span></div><div class="ev-meta"><span class="when">발표 12/3(목)</span><span class="dday soon">D-3</span></div><div class="ev-links"><a class="link-open" href="https://talk.daegu.go.kr/spurl.do?mv=00003912" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 본인인증 후 제출.</div></div><div class="card"><div class="ev-head"><span class="ev-org">보건복지부·국가아동권리보장원</span></div><div class="ev-title">긍정양육 자가진단 두 번째 이야기</div><div class="ev-prize"><span class="ico">🎁</span><span>CJ 기프트카드 5만 원 30명 · 키즈 테마파크 이용권 10명 · 메가커피 1만 원 200명 + 당첨자 전원 베베쿡 배도라지</span></div><div class="ev-meta"><span class="when">발표 12/3(목)</span><span class="dday soon">D-3</span></div><div class="ev-links"><a class="link-open" href="https://positive129.kr/" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 유아기(3~7세) 선택 후 자가진단 5문항 정답 제출 → 결과 「긍정양육 마스터」. 베베쿡 배도라지 수령 희망(예) 선택 → 이름·연락처·주소 제3자 제공 동의. 폼 자체 마감 12/1 00:00.</div></div><div class="card"><div class="ev-head"><span class="ev-org">광진구시설관리공단</span></div><div class="ev-title">소식지 「공감터」 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>커피 교환권 100명</span></div><div class="ev-meta"><span class="when">발표 12/4(금)</span><span class="dday">D-4</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/HeiWBP4joEw" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 18문항 설문.</div></div><div class="card"><div class="ev-head"><span class="ev-org">국립중앙도서관</span></div><div class="ev-title">2026 SNS 이용자 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>커피 교환권 100명</span></div><div class="ev-meta"><span class="when">발표 12/4(금)</span><span class="dday">D-4</span></div><div class="ev-links"><a class="link-open" href="https://docs.google.com/forms/d/e/1FAIpQLSf-rZrTdv7dl5tbjvxh8NvwlpNiX6L7_9qbkBSyfDcnHdeapg/viewform" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 12페이지 설문.</div></div><div class="card"><div class="ev-head"><span class="ev-org">금융위·신용회복위 1375</span></div><div class="ev-title">공익캠페인 이벤트 01 · 채무상담 대표번호 1375</div><div class="ev-prize"><span class="ico">🎁</span><span>BHC 치킨세트 등</span></div><div class="ev-meta"><span class="when">발표 12/4(금)</span><span class="dday">D-4</span></div><div class="ev-links"><a class="link-open" href="https://campaign.daum-kg.net/healing1375/" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 캠페인 페이지에서 이벤트 01 선택 후 응모.</div></div><div class="card"><div class="ev-head"><span class="ev-org">금융위·신용회복위 1375</span></div><div class="ev-title">공익캠페인 이벤트 03 · 불 났을 땐 119, 빚으론 1375</div><div class="ev-prize"><span class="ico">🎁</span><span>BBQ 치킨 10명 · 투썸 아메리카노 150명</span></div><div class="ev-meta"><span class="when">발표 12/4(금)</span><span class="dday">D-4</span></div><div class="ev-links"><a class="link-open" href="https://campaign.daum-kg.net/healing1375/" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 키패드 1→3→7→5 입력 단계 후 응모.</div></div><div class="card"><div class="ev-head"><span class="ev-org">부산 영도구</span></div><div class="ev-title">2026 SNS 만족도 설문 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>배민 2만 원 20명 · 네이버페이 3만 원 2명</span></div><div class="ev-meta"><span class="when">발표 12/4(금)</span><span class="dday">D-4</span></div><div class="ev-links"><a class="link-open" href="https://docs.google.com/forms/d/e/1FAIpQLSet7I1zkhbNFEVvQ7IguMATvpcQOePqbcX6XsjjAFRcHe3Nzw/viewform" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">성평등가족부</span></div><div class="ev-title">수능 끝! 알바 시작! 청소년 알바 퀴즈</div><div class="ev-prize"><span class="ico">🎁</span><span>커피&amp;제과 1만 원 10명 · 제과 5천 원 80명</span></div><div class="ev-meta"><span class="when">발표 12/4(금)</span><span class="dday">D-4</span></div><div class="ev-links"><a class="link-open" href="https://www.mogef.go.kr/cp/ocp/cp_ocp_s001d.do" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 퀴즈 3문항 · 참여 1회 제한(재응모 불가).</div></div><div class="card"><div class="ev-head"><span class="ev-org">개인정보보호위원회·KISA</span></div><div class="ev-title">개인정보 보호 유형 테스트·설문</div><div class="ev-prize"><span class="ico">🎁</span><span>커피 교환권 1,000명</span></div><div class="ev-meta"><span class="when">발표 12/7(월)</span><span class="dday">D-7</span></div><div class="ev-links"><a class="link-open" href="https://smore.im/quiz/BGAAfLnyPx" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 결과 유형 「개인정보 약관집착러」. 결과 화면 도달로 완료.</div></div><div class="card"><div class="ev-head"><span class="ev-org">국민건강보험공단</span></div><div class="ev-title">건강모아 서비스 만족도</div><div class="ev-prize"><span class="ico">🎁</span><span>GS25 상품권 1만 원권 250명</span></div><div class="ev-meta"><span class="when">발표 12/7(월)</span><span class="dday">D-7</span></div><div class="ev-links"><a class="link-open" href="https://m.nhis.or.kr:8080/survey.jsp?p=3891&amp;r=02" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">법원도서관</span></div><div class="ev-title">법마루·유튜브 이용만족도</div><div class="ev-prize"><span class="ico">🎁</span><span>경품 교환권 (12/7 지급)</span></div><div class="ev-meta"><span class="when">발표 12/7(월) 지급 예정</span><span class="dday">D-7</span></div><div class="ev-links"><a class="link-open" href="https://docs.google.com/forms/d/e/1FAIpQLSfdo159EjAoi3ngcUFzpxwlMFR8EVBGWstgpr1JmKbHAh2cRA/viewform" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 등록한 휴대폰으로 발송.</div></div><div class="card"><div class="ev-head"><span class="ev-org">상주시</span></div><div class="ev-title">제2회 상주쌀 학력평가 [미소진품]</div><div class="ev-prize"><span class="ico">🎁</span><span>상주쌀 등 추첨 (공지 미확인)</span></div><div class="ev-meta"><span class="when">발표 12/7(월) 문자·SNS 통보</span><span class="dday">D-7</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/IzvcZwhQzUl" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 모범답안 12/2 10시 공개.</div></div><div class="card"><div class="ev-head"><span class="ev-org">이천시시설관리공단</span></div><div class="ev-title">적극행정 퀴즈 이벤트</div><div class="ev-prize"><span class="ico">🎁</span><span>모바일 기프티콘 1만 원</span></div><div class="ev-meta"><span class="when">발표 12/7(월)</span><span class="dday">D-7</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/BcH8ut6EFKL" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 정답 ① 소극행정 신고센터.</div></div><div class="card"><div class="ev-head"><span class="ev-org">정보통신정책연구원(KISDI)</span></div><div class="ev-title">2026 인공지능 윤리 소통채널 퀴즈 이벤트</div><div class="ev-prize"><span class="ico">🎁</span><span>올리브영 기프트카드 1만 원 100명 또는 네이버페이 1만 원 100명</span></div><div class="ev-meta"><span class="when">발표 12/8(화)</span><span class="dday">D-8</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/4w7LmADqqX3" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 정답 ① 7 ② 기술의 합목적성 ③ 투명성. 개인정보 제3자 제공((주)이씨이십일) 동의.</div></div><div class="card"><div class="ev-head"><span class="ev-org">경기관광 플랫폼</span></div><div class="ev-title">이용 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>여기어때 5만 원 50명 / 돌체라떼 500명</span></div><div class="ev-meta"><span class="when">발표 12/9(수)</span><span class="dday">D-9</span></div><div class="ev-links"><a class="link-open" href="https://forms.gle/1pSJVrAbJTwHSvbC9" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">문체부 정책브리핑</span></div><div class="ev-title">뉴스레터 솔직 후기</div><div class="ev-prize"><span class="ico">🎁</span><span>문화상품권 5만 10명·2만 80명·커피 200명</span></div><div class="ev-meta"><span class="when">발표 12/9(수)</span><span class="dday">D-9</span></div><div class="ev-links"><a class="link-open" href="https://korea.kr/etc/byulbyulList.do?issue=JFKcPFHcDGJ000&amp;pageIndex=1" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 응모로 정책브리핑 뉴스레터 구독 등록됨. 원치 않으면 하단 메뉴에서 해지.</div></div><div class="card"><div class="ev-head"><span class="ev-org">서울특별시</span></div><div class="ev-title">2026 서울 인플루언서 어워즈 온라인 투표</div><div class="ev-prize"><span class="ico">🎁</span><span>투썸 아메리카노 500명</span></div><div class="ev-meta"><span class="when">발표 12/10(목) 11시 · 해당 페이지 발표</span><span class="dday">D-10</span></div><div class="ev-links"><a class="link-open" href="https://campaign.daum-kg.net/seoulconawards/" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 &quot;서울워커&quot; 영상 선택 후 참여 완료.</div></div><div class="card"><div class="ev-head"><span class="ev-org">청주시</span></div><div class="ev-title">홈페이지 이용만족도 설문조사</div><div class="ev-prize"><span class="ico">🎁</span><span>모바일 커피쿠폰 1만 원 300명</span></div><div class="ev-meta"><span class="when">발표 12/10(목) 16시 홈페이지 발표</span><span class="dday">D-10</span></div><div class="ev-links"><a class="link-open" href="https://www.cheongju.go.kr/www/selectQestnarList.do?key=263" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 통합로그인(휴대폰 본인인증) 후 15문항 제출. 경품은 12월 중 모바일 발송.</div></div><div class="card"><div class="ev-head"><span class="ev-org">김해시</span></div><div class="ev-title">일회용품 없는 날 O·X 퀴즈</div><div class="ev-prize"><span class="ico">🎁</span><span>소정의 경품</span></div><div class="ev-meta"><span class="when">발표 12/11(금)</span><span class="dday">D-11</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/9BOcUBnJ0Qk" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 정답 X.</div></div><div class="card"><div class="ev-head"><span class="ev-org">경기도뉴스포털</span></div><div class="ev-title">만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>네이버페이 5천원 400명</span></div><div class="ev-meta"><span class="when">발표 12/18(금)</span><span class="dday">D-18</span></div><div class="ev-links"><a class="link-open" href="https://survey.gg.go.kr/app/onvy/qestnnm.do?onvySn=548" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">울산 남구</span></div><div class="ev-title">구정베스트 5 투표</div><div class="ev-prize"><span class="ico">🎁</span><span>배민 5만 원 40명 / 투썸 케이크 60명 / 올리브영 1만 원 100명</span></div><div class="ev-meta"><span class="when">발표 12/24(목)</span><span class="dday">D-24</span></div><div class="ev-links"><a class="link-open" href="https://naver.me/GO60ekDI" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 인스타 @ulsan_namgu 팔로우 유지 필요(자기신고로 응모).</div></div><div class="card"><div class="ev-head"><span class="ev-org">해양환경공단</span></div><div class="ev-title">국가해양환경 온라인 교육센터 만족도 설문</div><div class="ev-prize"><span class="ico">🎁</span><span>커피 쿠폰 90명 + 우수 의견 케이크 쿠폰 10명</span></div><div class="ev-meta"><span class="when">발표 12/30(수)</span><span class="dday">D-30</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/AfJ4VwFUBhq" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 25문항 설문 · 미이용자 관점에서 응답(소속·경력 꾸미지 않음). 제3자 제공(센드비) 동의.</div></div><div class="card"><div class="ev-head"><span class="ev-org">KICT</span></div><div class="ev-title">대표 홈페이지 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>투썸 아메리카노 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://docs.google.com/forms/d/e/1FAIpQLSfPkJsLURUiVGBKSwQ43w6-yhtTsLZGnqZxOLOfI9rBANm2Pw/viewform" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">강원권 미세먼지연구·관리센터</span></div><div class="ev-title">제8차 미세먼지 계절관리제 O·X 퀴즈</div><div class="ev-prize"><span class="ico">🎁</span><span>모바일 커피 쿠폰 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/5U6LWtyM3FB" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 정답 O·X·O.</div></div><div class="card"><div class="ev-head"><span class="ev-org">강원문화재단</span></div><div class="ev-title">2026 고객만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>커피 쿠폰 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://forms.gle/YoSjWPHdbXJTMw3k6" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">강원특별자치도</span></div><div class="ev-title">SNS 만족도 설문</div><div class="ev-prize"><span class="ico">🎁</span><span>뿌링클 세트·네이버페이 1만 원·강원더몰 70명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/FT6Pj5TZlo9" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">경기도서관</span></div><div class="ev-title">SNS 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>맘스터치 1만 원 30명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/9XPFFoTQEoS" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 인스타 @golibrary1 팔로우 유지 필요.</div></div><div class="card"><div class="ev-head"><span class="ev-org">경기아트센터</span></div><div class="ev-title">SNS 채널 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>굽네치킨 5명 / 메가커피 195명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/K03kpNT3INE" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">경북나드리</span></div><div class="ev-title">웰니스 힐링 관광지 투표</div><div class="ev-prize"><span class="ico">🎁</span><span>에어팟 프로 3 등</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://forms.gle/DXn8HGnxmszRt1hH6" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 봉화 국립백두대간수목원에 투표.</div></div><div class="card"><div class="ev-head"><span class="ev-org">경주APEC기념공원</span></div><div class="ev-title">SNS 채널 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>폼에 경품 안내 없음</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/B99CQpWIaGn" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">고용노동부</span></div><div class="ev-title">홈페이지 이용자 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>모바일 상품권 5,000원 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://nrs.svybx.kr/?pid=S21826oh1z13&amp;grpid=rdn&amp;nd=" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 pid만 있는 짧은 주소는 &quot;잘못된 접근&quot; — grpid 포함 전체 주소로 접속.</div></div><div class="card"><div class="ev-head"><span class="ev-org">광주 광산구보</span></div><div class="ev-title">이용 실태·만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>경품 품목 미표기</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/17vL08aWOyL" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">광주교통공사</span></div><div class="ev-title">문화예술 서비스 설문</div><div class="ev-prize"><span class="ico">🎁</span><span>5천원 음료권 50명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://www.grtc.co.kr/subway/poll/poll108" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">구로문화재단</span></div><div class="ev-title">G컬처레터 · 구로 문화예술의 밤 주제 맞히기</div><div class="ev-prize"><span class="ico">🎁</span><span>향초 + 행사 초대</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://the-form.io/s/laRg" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 빈칸 정답 「빛」.</div></div><div class="card"><div class="ev-head"><span class="ev-org">국가유산진흥원</span></div><div class="ev-title">홈페이지 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>편의점 상품권 1만 원 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://survey.metrix.co.kr/?2026kha" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">국립농업과학원</span></div><div class="ev-title">대표홈페이지 사용편의성 설문</div><div class="ev-prize"><span class="ico">🎁</span><span>추첨 사은품</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="http://survey.rda.go.kr/AAACfe" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">국립농업박물관</span></div><div class="ev-title">누리집 콘텐츠 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>네이버페이 1만 원 15명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/HTDnxyJHDKg" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">국립중앙의료원 중앙응급의료센터</span></div><div class="ev-title">2026 SNS 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>네이버페이 1만 원 5명 · 메가커피 30명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://docs.google.com/forms/d/e/1FAIpQLScJqGT9Hc6rmeytNYhnNzbhvRteo7ZLYCi1i1grbMR_aVtEnQ/viewform" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 이메일만 수집 — eklovesbears@naver.com으로 제출.</div></div><div class="card"><div class="ev-head"><span class="ev-org">국립한글박물관</span></div><div class="ev-title">웹진 11월호 퀴즈 2종</div><div class="ev-prize"><span class="ico">🎁</span><span>네이버페이 5천원 20명 / 메가커피 3천원 20명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://www.hangeul.go.kr/webzine/202611/index.html" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 소식지 퀴즈·맞춤법 퀴즈 둘 다 응모.</div></div><div class="card"><div class="ev-head"><span class="ev-org">국립한글박물관</span></div><div class="ev-title">누리집 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>음료 교환권 1만 원 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://d2y0dq2lemx2do.cloudfront.net" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">국립해양박물관</span></div><div class="ev-title">SNS 만족도 설문</div><div class="ev-prize"><span class="ico">🎁</span><span>커피 쿠폰 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://docs.google.com/forms/d/e/1FAIpQLSeKubMiPyOxp5IuHZ34MgHrk9Ll3_OfPcGmegdemxCMGgWGNg/viewform" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">국민연금공단</span></div><div class="ev-title">웹진 OX 퀴즈 (vol.206)</div><div class="ev-prize"><span class="ico">🎁</span><span>편의점 기프티콘 15명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/GPydxAZDVPH" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 정답 O·O·O.</div></div><div class="card"><div class="ev-head"><span class="ev-org">국민연금공단</span></div><div class="ev-title">웹진 초성 퀴즈 (vol.206)</div><div class="ev-prize"><span class="ico">🎁</span><span>커피 기프티콘 15명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/85CTF0wqK8r" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 정답 「치매안심 재산관리서비스」.</div></div><div class="card"><div class="ev-head"><span class="ev-org">국회예산정책처</span></div><div class="ev-title">11월 재정 퀴즈</div><div class="ev-prize"><span class="ico">🎁</span><span>커피 쿠폰</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 정답 3번(2.7%).</div></div><div class="card"><div class="ev-head"><span class="ev-org">국회예산정책처</span></div><div class="ev-title">「예산춘추」 독자 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>아이패드 미니 1명 · 5,000원 음료 쿠폰 50명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://m.site.naver.com/2jCE9" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">국회예산정책처</span></div><div class="ev-title">「예산춘추」 84호 독자퀴즈</div><div class="ev-prize"><span class="ico">🎁</span><span>문화상품권 3만 원권 (추첨)</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-note">📝 메일 접수(tobo2701@naver.com) — 은경 님이 11/27 직접 발송. 정답 ② 10조원 이상 · ② 6,000억원 · ③ 2.7%, 초성 ㅅㄱㅇㅇㄱ=세계잉여금.</div></div><div class="card"><div class="ev-head"><span class="ev-org">금융감독원</span></div><div class="ev-title">홈페이지 만족도 설문조사</div><div class="ev-prize"><span class="ico">🎁</span><span>네이버페이·스타벅스·배민 1만 원 택1 500명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://kon.kric.com/project/2610028_A/INDEX.asp" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 경품은 네이버페이 포인트 1만 원으로 선택.</div></div><div class="card"><div class="ev-head"><span class="ev-org">농식품정보누리</span></div><div class="ev-title">홈페이지 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>추첨 경품 40명 (품목 미표기)</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://naver.me/FuNbCbcv" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">대덕구</span></div><div class="ev-title">올해의 10대 뉴스 투표</div><div class="ev-prize"><span class="ico">🎁</span><span>치킨 교환권 80명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/Cr4JxOzkF12" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 연락처가 0 빠진 10자리로 저장됨(사이트 특성).</div></div><div class="card"><div class="ev-head"><span class="ev-org">마포구</span></div><div class="ev-title">2026 하반기 내고장마포 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>모바일상품권 1만 원 50명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://www.mapo.go.kr/site/main/survey/survey_view?smtIdx=2305" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 거주지역 &quot;17. 타 지역&quot;으로 참여.</div></div><div class="card"><div class="ev-head"><span class="ev-org">문체부</span></div><div class="ev-title">「청년정책무비」 설문 이벤트</div><div class="ev-prize"><span class="ico">🎁</span><span>문화상품권 1만 원 외 125명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/F8z2vM2m7yF" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 7페이지 설문.</div></div><div class="card"><div class="ev-head"><span class="ev-org">부산 북구청</span></div><div class="ev-title">희망북구 독자 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>기프티콘 5천 원 200명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/1tZa592W8al" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">부산 연제구청</span></div><div class="ev-title">유튜브 구독 이벤트</div><div class="ev-prize"><span class="ico">🎁</span><span>다이소 모바일 금액권 1만 원 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/HP9H1emFCuo" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 유튜브 구독 인증샷 첨부해 제출.</div></div><div class="card"><div class="ev-head"><span class="ev-org">부천시</span></div><div class="ev-title">시정소식지 「복사골부천」 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>커피 5천 원 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/AoMxY2hwW3X" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 2페이지 설문.</div></div><div class="card"><div class="ev-head"><span class="ev-org">산림청</span></div><div class="ev-title">개청 60주년 기념 캐치프레이즈 설문</div><div class="ev-prize"><span class="ico">🎁</span><span>3만 원 상당 쿠폰 50명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/14VjklO69Hq" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 캐치프레이즈 &quot;숲이 준 60년, 내일을 여는 숲&quot;으로 제출(공백 포함 18자).</div></div><div class="card"><div class="ev-head"><span class="ev-org">서대문구</span></div><div class="ev-title">2026년 하반기 서대문마당 구독자 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>모바일 상품권 5,000원 상당 200명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/6f6gFOGSHuS" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 타 지역 제외 조항 없음 · 거주 동 「기타」→ 서울 금천구 독산동 입력. 발표일은 공지에 없음.</div></div><div class="card"><div class="ev-head"><span class="ev-org">서울시교육청</span></div><div class="ev-title">「지금 서울교육」 독자 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>BBQ 치킨 10명 · 투썸 20명 · 아메리카노 70명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://docs.google.com/forms/d/e/1FAIpQLSetHFJP-ZPsvkOA0ZA9RiWi7G4PF0_UIehO6jGMQdRsue3V-Q/viewform" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 경품 수령은 네이버 메일(eklovesbears@naver.com)로 넣음. 뉴스레터 구독은 &quot;아니오&quot;.</div></div><div class="card"><div class="ev-head"><span class="ev-org">서울시농수산식품공사</span></div><div class="ev-title">유통정보 홈페이지 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>서울사랑상품권 5,000원 400명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://docs.google.com/forms/d/e/1FAIpQLSfz94VpQqPySEaCWVOSdp0HBRi8MpssjUQAY6FLGFHKEBJHaQ/viewform" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 오늘(11/29) 마감 · 구글폼 7단계 제출 완료.</div></div><div class="card"><div class="ev-head"><span class="ev-org">스포츠토토</span></div><div class="ev-title">소셜미디어 하반기 만족도</div><div class="ev-prize"><span class="ico">🎁</span><span>배민 5천원 쿠폰 (설문 화면 표기)</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://b25.hrcglobal.com/?PN=pk621_10" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">안산시</span></div><div class="ev-title">시정소식지 「안산톡톡」 11월호 만족도 설문</div><div class="ev-prize"><span class="ico">🎁</span><span>모바일 상품권 1만 원 200명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/FhgKuPXUh3N" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 구독 1년 미만 · 만족도 「만족」으로 응답.</div></div><div class="card"><div class="ev-head"><span class="ev-org">울산교육청</span></div><div class="ev-title">2027 홍보계획 온라인 설문</div><div class="ev-prize"><span class="ico">🎁</span><span>아메리카노 55명 등</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://ksurv.kr/akM3PT09Nj4" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 거주지 &quot;그 외 지역&quot;으로 참여.</div></div><div class="card"><div class="ev-head"><span class="ev-org">원자력안전정보공유포털</span></div><div class="ev-title">홍보 접촉 경험 설문</div><div class="ev-prize"><span class="ico">🎁</span><span>올리브영 1만 원권 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://forms.gle/miBhNcurPKhHtmZR6" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">인천 검단구청</span></div><div class="ev-title">유튜브 구독 이벤트</div><div class="ev-prize"><span class="ico">🎁</span><span>배민 3만 원 5명 · 다이소 1만 원 10명 · 메가커피 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/5GfYEZh1h7b" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 유튜브 닉네임 @JJJ-z1r 입력·구독 인증샷 첨부.</div></div><div class="card"><div class="ev-head"><span class="ev-org">인천국제공항공사</span></div><div class="ev-title">사회공헌 전략 설문</div><div class="ev-prize"><span class="ico">🎁</span><span>기프티콘 1만 원 300명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/4eB7DF26rdL" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">인천문화재단</span></div><div class="ev-title">〈시작공간 일부〉 설문</div><div class="ev-prize"><span class="ico">🎁</span><span>BHC 치킨 5명 / 메가커피 50명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/CCxOtZGcWlX" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">제주관광공사</span></div><div class="ev-title">비짓제주 AI 콘텐츠 응원</div><div class="ev-prize"><span class="ico">🎁</span><span>스탠리 텀블러·올리브영 3만 원·BBQ 치킨 등 88명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://www.jeju-ai.com/" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 11/26 자정 직전 응모. NO.28 「우리 바다에 놀러올래」 응원.</div></div><div class="card"><div class="ev-head"><span class="ev-org">제주관광공사</span></div><div class="ev-title">제주관광빅데이터플랫폼 만족도 조사 (2차)</div><div class="ev-prize"><span class="ico">🎁</span><span>네이버페이 1만 원 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/EzI16zSwnki" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 32문항 제출. 이메일은 eklovesbears@naver.com으로 응답.</div></div><div class="card"><div class="ev-head"><span class="ev-org">질병관리청</span></div><div class="ev-title">건강 궁금증 톡(Talk) 이벤트</div><div class="ev-prize"><span class="ico">🎁</span><span>모바일 커피 쿠폰 2만 원권 50명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/notice/noticeView.do?notice_sn=281" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 이메일(eklovesbears@naver.com)만 수집하는 폼.</div></div><div class="card"><div class="ev-head"><span class="ev-org">충북청소년활동진흥센터</span></div><div class="ev-title">청소년활동 퀴즈 이벤트 5차</div><div class="ev-prize"><span class="ico">🎁</span><span>편의점 상품권 5천 원</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/8semjCIivVV" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">통일부</span></div><div class="ev-title">2026 북한정보포털 서비스 개선 설문</div><div class="ev-prize"><span class="ico">🎁</span><span>모바일 상품권 1만 5,000원 300명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://nkinfo.unikorea.go.kr/nkp/search/searchMain.do" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 메인 팝업 → 설문으로 참여.</div></div><div class="card"><div class="ev-head"><span class="ev-org">포천시</span></div><div class="ev-title">포천웹툰 53화 「포천의 마법사」 영상 퀴즈</div><div class="ev-prize"><span class="ico">🎁</span><span>올리브영 1만 원 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/HmeExWyX7g4" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 틀린 설명 ② 「따뜻한 빵을 가진 한음」.</div></div><div class="card"><div class="ev-head"><span class="ev-org">한국 대중문화</span></div><div class="ev-title">대중문화박물관 수요조사</div><div class="ev-prize"><span class="ico">🎁</span><span>네이버페이 5,000원 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://forms.gle/HezLM2ohBkvg9eB88" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">한국가스안전공사</span></div><div class="ev-title">수소안전 국민의식수준 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>커피 40명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/JqNwTociKd9" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 11페이지 설문.</div></div><div class="card"><div class="ev-head"><span class="ev-org">한국소비자원 참가격</span></div><div class="ev-title">소망이의 똑똑한 장보기 OX 퀴즈</div><div class="ev-prize"><span class="ico">🎁</span><span>디지털 온누리상품권</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://naver.me/5K6EFDBX" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">한국여성인권진흥원</span></div><div class="ev-title">여성폭력방지 인지도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>음료 교환권 50명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://forms.gle/xWEaVNCwJpZBDaE89" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 설문 뒤 추첨 응모 폼까지 제출 완료.</div></div><div class="card"><div class="ev-head"><span class="ev-org">한국전력</span></div><div class="ev-title">전력을 다해 맞혀라! 전력퀴즈</div><div class="ev-prize"><span class="ico">🎁</span><span>투썸 아메리카노 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://walla.my/v/xMphf8rGqz7WEkav8WBy" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 퀴즈 3문항 정답 후 휴대전화번호만 입력하는 폼.</div></div><div class="card"><div class="ev-head"><span class="ev-org">한국철도공사</span></div><div class="ev-title">공공데이터 수요조사</div><div class="ev-prize"><span class="ico">🎁</span><span>모바일 상품권 5천원 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/8iZIZqjRoVE" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">한국해양교통안전공단</span></div><div class="ev-title">MTIS 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>편의점 5천원 쿠폰 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://mtis.komsa.or.kr/support/survey/QMANAGE_000000000212" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">한국환경산업기술원</span></div><div class="ev-title">탄소중립포인트제 녹색생활실천 만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>모바일 상품권 우수 작성자 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://docs.google.com/forms/d/e/1FAIpQLSdpyO8Bd8uLG6p6Tj1u5m4o02JLQ3n9pkFG9ywvPCfIuf6FVg/viewform" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 6페이지 설문. 참여 분야는 &quot;에너지&quot;로 응답.</div></div><div class="card"><div class="ev-head"><span class="ev-org">한유원</span></div><div class="ev-title">기관 인지도 설문</div><div class="ev-prize"><span class="ico">🎁</span><span>네이버페이 3,000원 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://forms.gle/WRYMq1NgzqehRfC98" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">함안군</span></div><div class="ev-title">으뜸 정책 10선 투표</div><div class="ev-prize"><span class="ico">🎁</span><span>모바일 함안사랑상품권 1만 원 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/LAdTkP9EClx" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 군민 제한 없음.</div></div><div class="card"><div class="ev-head"><span class="ev-org">행안부</span></div><div class="ev-title">착한가격업소 설문조사</div><div class="ev-prize"><span class="ico">🎁</span><span>편의점 5천 원 100명 · 아이스크림 1만 원 3명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://docs.google.com/forms/d/e/1FAIpQLSc99EdUa6fRDl_CaspD-U_s2aanCI6pKRCewkIMXSikVtxFAQ/viewform" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div><div class="ev-note">📝 당첨자는 착한가격업소 홈페이지 커뮤니티 공지로 안내.</div></div><div class="card"><div class="ev-head"><span class="ev-org">화성특례시</span></div><div class="ev-title">〈특별한 화성소식〉 만족도</div><div class="ev-prize"><span class="ico">🎁</span><span>치킨 2만 원 30명 / 커피 1만 원 200명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://form.naver.com/response/3JIithovX6C" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div><div class="card"><div class="ev-head"><span class="ev-org">환경보건포털</span></div><div class="ev-title">만족도 조사</div><div class="ev-prize"><span class="ico">🎁</span><span>뿌링클 세트 100명</span></div><div class="ev-meta"><span class="when">발표일 미정</span></div><div class="ev-links"><a class="link-open" href="https://www.vrware.world/survey/ehtis-satisfaction2/" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a></div></div></div>
+      <button class="addbtn" data-act="open-event-form">＋ 새 응모 추가</button>
+    </section>
+
+    <!-- ============ 타임라인 (정적 렌더) ============ -->
+    <section class="panel" id="sec-timeline">
+      <div class="section-head">
+        <h2>📅 타임라인</h2>
+        <span class="cnt" id="calCount">38개 일정</span>
+      </div>
+      <div id="calendarList"><div class="tl-month">2026년 11월</div><div class="tl-day is-today"><div class="tl-date"><b>11/30</b><span>월 · 오늘</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">밀양시 · 대표누리집 퀴즈</div><div class="t2">발표 · 18시 이후 · 얼음골 사과 5kg 외 115명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-month">2026년 12월</div><div class="tl-day"><div class="tl-date"><b>12/1</b><span>화</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">AI 육아상담소 · 11월 퀴즈</div><div class="t2">발표 · 17시 문자 일괄 발송 · 아메리카노 선착 2,000명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">AI 진실게임 · 11월 퀴즈</div><div class="t2">발표 · 17시 문자 일괄 발송 · 아메리카노 선착 2,000명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">식약처 · 수입식품정보마루 퀴즈 이벤트</div><div class="t2">발표 · 케이크 기프티콘 50명</div></div><span class="tag event">발표</span></div><div class="tl-item remind"><div class="ic">🔔</div><div class="tx"><div class="t1">알림 예약 · 반값여행 인센티브 코나카드</div><div class="t2">이 날 앱 상단에 표시</div></div><span class="tag remind">알림</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/2</b><span>수</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">국립축산과학원 · 축사로 낱말퍼즐</div><div class="t2">발표 · 투썸 케이크·커피 100명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">경기도 소방안전 · 도전 골든벨</div><div class="t2">발표 · 10시 · 롯데시네마 2D 2인 100명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">부천시 · 생생부천 11월 스마트 안전 퀴즈</div><div class="t2">발표 · 모바일 커피 쿠폰 50명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/3</b><span>목</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">대구 북구 · 데이터 통합플랫폼 설문</div><div class="t2">발표 · 커피 쿠폰 20명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">괴산군장애인복지관 · 장애인 고용 퀴즈</div><div class="t2">발표 · 모바일 쿠폰 1만 원 80명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">보건복지부·국가아동권리보장원 · 긍정양육 자가진단 두 번째 이야기</div><div class="t2">발표 · CJ 기프트카드 5만 원 30명 · 키즈 테마파크 이용권 10명 · 메가커피 1만 원 200명 + 당첨자 전원 베베쿡 배도라지</div></div><span class="tag event">발표</span></div><div class="tl-item remind"><div class="ic">🔔</div><div class="tx"><div class="t1">알림 예약 · 롯데상품권 바우처</div><div class="t2">이 날 앱 상단에 표시</div></div><span class="tag remind">알림</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/4</b><span>금</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">성평등가족부 · 수능 끝! 알바 시작! 청소년 알바 퀴즈</div><div class="t2">발표 · 커피&amp;제과 1만 원 10명 · 제과 5천 원 80명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">광진구시설관리공단 · 소식지 「공감터」 만족도 조사</div><div class="t2">발표 · 커피 교환권 100명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">부산 영도구 · 2026 SNS 만족도 설문 조사</div><div class="t2">발표 · 배민 2만 원 20명 · 네이버페이 3만 원 2명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">금융위·신용회복위 1375 · 공익캠페인 이벤트 01 · 채무상담 대표번호 1375</div><div class="t2">발표 · BHC 치킨세트 등</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">금융위·신용회복위 1375 · 공익캠페인 이벤트 03 · 불 났을 땐 119, 빚으론 1375</div><div class="t2">발표 · BBQ 치킨 10명 · 투썸 아메리카노 150명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">국립중앙도서관 · 2026 SNS 이용자 만족도 조사</div><div class="t2">발표 · 커피 교환권 100명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/7</b><span>월</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">상주시 · 제2회 상주쌀 학력평가 [미소진품]</div><div class="t2">발표 · 문자·SNS 통보 · 상주쌀 등 추첨 (공지 미확인)</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">법원도서관 · 법마루·유튜브 이용만족도</div><div class="t2">발표 · 지급 예정 · 경품 교환권 (12/7 지급)</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">국민건강보험공단 · 건강모아 서비스 만족도</div><div class="t2">발표 · GS25 상품권 1만 원권 250명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">개인정보보호위원회·KISA · 개인정보 보호 유형 테스트·설문</div><div class="t2">발표 · 커피 교환권 1,000명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">이천시시설관리공단 · 적극행정 퀴즈 이벤트</div><div class="t2">발표 · 모바일 기프티콘 1만 원</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/8</b><span>화</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">정보통신정책연구원(KISDI) · 2026 인공지능 윤리 소통채널 퀴즈 이벤트</div><div class="t2">발표 · 올리브영 기프트카드 1만 원 100명 또는 네이버페이 1만 원 100명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/9</b><span>수</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">경기관광 플랫폼 · 이용 만족도 조사</div><div class="t2">발표 · 여기어때 5만 원 50명 / 돌체라떼 500명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">문체부 정책브리핑 · 뉴스레터 솔직 후기</div><div class="t2">발표 · 문화상품권 5만 10명·2만 80명·커피 200명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/10</b><span>목</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">청주시 · 홈페이지 이용만족도 설문조사</div><div class="t2">발표 · 16시 홈페이지 발표 · 모바일 커피쿠폰 1만 원 300명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">서울특별시 · 2026 서울 인플루언서 어워즈 온라인 투표</div><div class="t2">발표 · 11시 · 해당 페이지 발표 · 투썸 아메리카노 500명</div></div><span class="tag event">발표</span></div><div class="tl-item remind"><div class="ic">🔔</div><div class="tx"><div class="t1">알림 예약 · 멤버십플러스 페이백 리워드 (GIFT)</div><div class="t2">이 날 앱 상단에 표시</div></div><span class="tag remind">알림</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/11</b><span>금</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">김해시 · 일회용품 없는 날 O·X 퀴즈</div><div class="t2">발표 · 소정의 경품</div></div><span class="tag event">발표</span></div><div class="tl-item point"><div class="ic">💳</div><div class="tx"><div class="t1">멤버십플러스 페이백 리워드 (GIFT)</div><div class="t2">12/11 08:59 신청 마감 · 5,000원</div></div><span class="tag point">마감·소멸</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/15</b><span>화</span></div><div class="tl-items"><div class="tl-item remind"><div class="ic">🔔</div><div class="tx"><div class="t1">알림 예약 · SSG머니</div><div class="t2">이 날 앱 상단에 표시</div></div><span class="tag remind">알림</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/18</b><span>금</span></div><div class="tl-items"><div class="tl-item point"><div class="ic">💳</div><div class="tx"><div class="t1">SSG머니</div><div class="t2">12/18까지 (12/19 00시 소멸) · 10,270원</div></div><span class="tag point">마감·소멸</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">경기도뉴스포털 · 만족도 조사</div><div class="t2">발표 · 네이버페이 5천원 400명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/24</b><span>목</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">울산 남구 · 구정베스트 5 투표</div><div class="t2">발표 · 배민 5만 원 40명 / 투썸 케이크 60명 / 올리브영 1만 원 100명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/30</b><span>수</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">해양환경공단 · 국가해양환경 온라인 교육센터 만족도 설문</div><div class="t2">발표 · 커피 쿠폰 90명 + 우수 의견 케이크 쿠폰 10명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/31</b><span>목</span></div><div class="tl-items"><div class="tl-item point"><div class="ic">💳</div><div class="tx"><div class="t1">반값여행 인센티브 코나카드</div><div class="t2">2026년 12월 내 사용 · 200,000원</div></div><span class="tag point">마감·소멸</span></div></div></div><div class="tl-month">2029년 11월</div><div class="tl-day"><div class="tl-date"><b>11/30</b><span>금</span></div><div class="tl-items"><div class="tl-item point"><div class="ic">💳</div><div class="tx"><div class="t1">다모음캐시 (2024.11 충전분)</div><div class="t2">2029년 11월 만료 예정</div></div><span class="tag point">마감·소멸</span></div></div></div></div>
+    </section>
+  </main>
+
+  <footer>
+    <div id="saveState">💾 이 기기에만 저장돼요 (서버 없음)</div>
+    <div style="margin-top:3px">알림은 앱을 열었을 때 상단에 보여드려요 (푸시 알림은 없어요)</div>
+    <div style="margin-top:3px">초기 데이터 · 2026년 11월 30일 응모 기준</div>
+    <button class="reset" data-act="reset">입력한 내용 모두 초기화</button>
+  </footer>
+</div>
+
+<nav class="bottom" aria-label="탭">
+  <div class="inner">
+    <button data-act="tab" data-tab="points" class="on"><span class="ic">💳</span>포인트</button>
+    <button data-act="tab" data-tab="events"><span class="ic">🎁</span>응모 현황</button>
+    <button data-act="tab" data-tab="calendar"><span class="ic">📅</span>캘린더</button>
+  </div>
+</nav>
+
+<!-- ============ 포인트 추가 시트 ============ -->
+<div class="sheet" id="pointSheet">
+  <div class="sheet-inner">
+    <h3>새 포인트·기프티콘</h3>
+    <form id="pointForm">
+      <div class="field">
+        <label for="pf-name">이름 *</label>
+        <input id="pf-name" name="name" required placeholder="예: 네이버페이 포인트">
+      </div>
+      <div class="field">
+        <label for="pf-org">어디서 받은 건가요</label>
+        <input id="pf-org" name="org" placeholder="예: 네이버페이">
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="pf-amount">금액(원)</label>
+          <input id="pf-amount" name="amount" inputmode="numeric" placeholder="예: 5000">
+        </div>
+        <div class="field">
+          <label for="pf-deadline">소멸·마감일 *</label>
+          <input id="pf-deadline" name="deadline" type="date" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="pf-remind">미리 알림 받을 날</label>
+        <input id="pf-remind" name="remind" type="date">
+        <div class="hint">이 날짜에 앱 상단에 표시돼요.</div>
+      </div>
+      <div class="field">
+        <label for="pf-memo">메모</label>
+        <textarea id="pf-memo" name="memo" placeholder="사용처, 조건 등"></textarea>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="secondary" data-act="close-sheet">취소</button>
+        <button type="submit" class="primary">추가하기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ 응모 추가 시트 ============ -->
+<div class="sheet" id="eventSheet">
+  <div class="sheet-inner">
+    <h3>새 응모 추가</h3>
+    <form id="eventForm">
+      <div class="field">
+        <label for="ef-org">기관 *</label>
+        <input id="ef-org" name="org" required placeholder="예: 밀양시">
+      </div>
+      <div class="field">
+        <label for="ef-title">이벤트 이름 *</label>
+        <input id="ef-title" name="title" required placeholder="예: 대표누리집 퀴즈">
+      </div>
+      <div class="field">
+        <label for="ef-prize">경품</label>
+        <input id="ef-prize" name="prize" placeholder="예: 얼음골 사과 5kg 외 115명">
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="ef-applied">응모일</label>
+          <input id="ef-applied" name="applied" type="date">
+        </div>
+        <div class="field">
+          <label for="ef-announce">발표일</label>
+          <input id="ef-announce" name="announce" type="date">
+        </div>
+      </div>
+      <div class="field">
+        <label for="ef-when">발표 시간·비고</label>
+        <input id="ef-when" name="announceNote" placeholder="예: 18시 이후 / 문자 발송">
+      </div>
+      <div class="field">
+        <label for="ef-url">원문 링크</label>
+        <input id="ef-url" name="url" type="url" inputmode="url" placeholder="https://...">
+      </div>
+      <div class="field">
+        <label for="ef-memo">메모</label>
+        <textarea id="ef-memo" name="memo" placeholder="당첨 시 확인할 것, 조건 등"></textarea>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="secondary" data-act="close-sheet">취소</button>
+        <button type="submit" class="primary">추가하기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= 데이터 ================= */
+  var DEFAULT_POINTS = [
+    {
+      id:'p-bnk',
+      org:'BNK REX',
+      name:'롯데상품권 바우처',
+      amount:120000,
+      pending:true,
+      deadline:null,
+      deadlineLabel:'11/26 신청 · 쿠폰 발급중',
+      remind:'2026-12-03',
+      remindLabel:'12/3 발급 확인 알림',
+      memo:'신청번호 0010385536. 영업일 3~4일(최대 1주) 내 MMS·페이북으로 발송돼요. 수령 후 롯데백화점·롯데마트 상품권 샵에서 지류로 교환. 발급되면 유효기간을 확인해 다시 알려드릴게요.'
+    },
+    {
+      id:'p-amore',
+      org:'아모레몰',
+      name:'멤버십플러스 페이백 리워드 (GIFT)',
+      amount:5000,
+      deadline:'2026-12-11T08:59',
+      deadlineLabel:'12/11 08:59 신청 마감',
+      remind:'2026-12-10',
+      remindLabel:'12/10 알림 예약',
+      memo:'11/20 기준 구매확정 54,340원 → Reward 1(5,000원) 신청 가능. 10만 원 채우면 Reward 2.'
+    },
+    {
+      id:'p-ssg',
+      org:'SSG PAY',
+      name:'SSG머니',
+      amount:10270,
+      deadline:'2026-12-18',
+      deadlineLabel:'12/18까지 (12/19 00시 소멸)',
+      remind:'2026-12-15',
+      remindLabel:'12/15 알림 예약',
+      memo:'유효기간 연장 불가. SSGPAY > 쓱머니Tab > 소멸/적립내역에서 확인. SSG.COM·이마트·스타벅스 사용.'
+    },
+    {
+      id:'p-kona',
+      org:'영월군',
+      name:'반값여행 인센티브 코나카드',
+      amount:200000,
+      deadline:'2026-12-31',
+      deadlineLabel:'2026년 12월 내 사용',
+      remind:'2026-12-01',
+      remindLabel:'12/1 알림 예약',
+      memo:'미사용 시 12월 말 소멸. 영월군 반값여행 인센티브 잔액이에요.'
+    },
+    {
+      id:'p-damoeum',
+      org:'다모음',
+      name:'다모음캐시 (2024.11 충전분)',
+      amount:null,
+      deadline:'2029-11-30',
+      deadlineLabel:'2029년 11월 만료 예정',
+      remind:null,
+      remindLabel:'',
+      memo:'유상 충전분 5년 유효 기준. 정확한 잔액·충전일은 다모음 앱 이용내역에서 확인.'
+    }
+  ];
+
+  var DEFAULT_EVENTS = [
+    {id:'e01',org:'밀양시',title:'대표누리집 퀴즈',prize:'얼음골 사과 5kg 외 115명',applied:'2026-11-27',announce:'2026-11-30',announceNote:'18시 이후',url:'https://www.miryang.go.kr/web/qiz/EgovMirEvent.do?evtcd=20261110',memo:'본인인증(SKT 문자) 후 제출. 당첨 시 배송지: 서울 금천구 벚꽃로 30, 201동 3004호.'},
+    {id:'e02',org:'광주교통공사',title:'문화예술 서비스 설문',prize:'5천원 음료권 50명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://www.grtc.co.kr/subway/poll/poll108',memo:''},
+    {id:'e03',org:'국립축산과학원',title:'축사로 낱말퍼즐',prize:'투썸 케이크·커피 100명',applied:'2026-11-27',announce:'2026-12-02',announceNote:'',url:'https://chuksaro.nias.go.kr/event20261102dtl.jsp',memo:''},
+    {id:'e04',org:'대구 북구',title:'데이터 통합플랫폼 설문',prize:'커피 쿠폰 20명',applied:'2026-11-27',announce:'2026-12-03',announceNote:'',url:'https://talk.daegu.go.kr/spurl.do?mv=00003912',memo:'본인인증 후 제출.'},
+    {id:'e05',org:'한국여성인권진흥원',title:'여성폭력방지 인지도 조사',prize:'음료 교환권 50명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://forms.gle/xWEaVNCwJpZBDaE89',memo:'설문 뒤 추첨 응모 폼까지 제출 완료.'},
+    {id:'e06',org:'한유원',title:'기관 인지도 설문',prize:'네이버페이 3,000원 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://forms.gle/WRYMq1NgzqehRfC98',memo:''},
+    {id:'e07',org:'국립농업박물관',title:'누리집 콘텐츠 만족도 조사',prize:'네이버페이 1만 원 15명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/HTDnxyJHDKg',memo:''},
+    {id:'e08',org:'경북나드리',title:'웰니스 힐링 관광지 투표',prize:'에어팟 프로 3 등',applied:'2026-11-27',announce:null,announceNote:'',url:'https://forms.gle/DXn8HGnxmszRt1hH6',memo:'봉화 국립백두대간수목원에 투표.'},
+    {id:'e09',org:'울산교육청',title:'2027 홍보계획 온라인 설문',prize:'아메리카노 55명 등',applied:'2026-11-27',announce:null,announceNote:'',url:'https://ksurv.kr/akM3PT09Nj4',memo:'거주지 "그 외 지역"으로 참여.'},
+    {id:'e10',org:'함안군',title:'으뜸 정책 10선 투표',prize:'모바일 함안사랑상품권 1만 원 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/LAdTkP9EClx',memo:'군민 제한 없음.'},
+    {id:'e11',org:'괴산군장애인복지관',title:'장애인 고용 퀴즈',prize:'모바일 쿠폰 1만 원 80명',applied:'2026-11-27',announce:'2026-12-03',announceNote:'',url:'https://form.naver.com/response/FETxGyPuo85',memo:'쿠폰은 12/31까지 사용.'},
+    {id:'e12',org:'한국해양교통안전공단',title:'MTIS 만족도 조사',prize:'편의점 5천원 쿠폰 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://mtis.komsa.or.kr/support/survey/QMANAGE_000000000212',memo:''},
+    {id:'e13',org:'농식품정보누리',title:'홈페이지 만족도 조사',prize:'추첨 경품 40명 (품목 미표기)',applied:'2026-11-27',announce:null,announceNote:'',url:'https://naver.me/FuNbCbcv',memo:''},
+    {id:'e14',org:'화성특례시',title:'〈특별한 화성소식〉 만족도',prize:'치킨 2만 원 30명 / 커피 1만 원 200명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/3JIithovX6C',memo:''},
+    {id:'e15',org:'울산 남구',title:'구정베스트 5 투표',prize:'배민 5만 원 40명 / 투썸 케이크 60명 / 올리브영 1만 원 100명',applied:'2026-11-27',announce:'2026-12-24',announceNote:'',url:'https://naver.me/GO60ekDI',memo:'인스타 @ulsan_namgu 팔로우 유지 필요(자기신고로 응모).'},
+    {id:'e16',org:'국가유산진흥원',title:'홈페이지 만족도 조사',prize:'편의점 상품권 1만 원 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://survey.metrix.co.kr/?2026kha',memo:''},
+    {id:'e17',org:'인천문화재단',title:'〈시작공간 일부〉 설문',prize:'BHC 치킨 5명 / 메가커피 50명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/CCxOtZGcWlX',memo:''},
+    {id:'e18',org:'제주관광공사',title:'비짓제주 AI 콘텐츠 응원',prize:'스탠리 텀블러·올리브영 3만 원·BBQ 치킨 등 88명',applied:'2026-11-26',announce:null,announceNote:'',url:'https://www.jeju-ai.com/',memo:'11/26 자정 직전 응모. NO.28 「우리 바다에 놀러올래」 응원.'},
+    {id:'e19',org:'대덕구',title:'올해의 10대 뉴스 투표',prize:'치킨 교환권 80명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/Cr4JxOzkF12',memo:'연락처가 0 빠진 10자리로 저장됨(사이트 특성).'},
+    {id:'e20',org:'국립농업과학원',title:'대표홈페이지 사용편의성 설문',prize:'추첨 사은품',applied:'2026-11-27',announce:null,announceNote:'',url:'http://survey.rda.go.kr/AAACfe',memo:''},
+    {id:'e21',org:'경기도뉴스포털',title:'만족도 조사',prize:'네이버페이 5천원 400명',applied:'2026-11-27',announce:'2026-12-18',announceNote:'',url:'https://survey.gg.go.kr/app/onvy/qestnnm.do?onvySn=548',memo:''},
+    {id:'e22',org:'경기도서관',title:'SNS 만족도 조사',prize:'맘스터치 1만 원 30명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/9XPFFoTQEoS',memo:'인스타 @golibrary1 팔로우 유지 필요.'},
+    {id:'e23',org:'국립한글박물관',title:'웹진 11월호 퀴즈 2종',prize:'네이버페이 5천원 20명 / 메가커피 3천원 20명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://www.hangeul.go.kr/webzine/202611/index.html',memo:'소식지 퀴즈·맞춤법 퀴즈 둘 다 응모.'},
+    {id:'e24',org:'경기관광 플랫폼',title:'이용 만족도 조사',prize:'여기어때 5만 원 50명 / 돌체라떼 500명',applied:'2026-11-27',announce:'2026-12-09',announceNote:'',url:'https://forms.gle/1pSJVrAbJTwHSvbC9',memo:''},
+    {id:'e25',org:'경주APEC기념공원',title:'SNS 채널 만족도 조사',prize:'폼에 경품 안내 없음',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/B99CQpWIaGn',memo:''},
+    {id:'e26',org:'국립해양박물관',title:'SNS 만족도 설문',prize:'커피 쿠폰 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://docs.google.com/forms/d/e/1FAIpQLSeKubMiPyOxp5IuHZ34MgHrk9Ll3_OfPcGmegdemxCMGgWGNg/viewform',memo:''},
+    {id:'e27',org:'경기도 소방안전',title:'도전 골든벨',prize:'롯데시네마 2D 2인 100명',applied:'2026-11-27',announce:'2026-12-02',announceNote:'10시',url:'https://smore.im/form/fytSUHOD25',memo:'공식 마감(11/26) 뒤 접수분 — 참여 인정은 불확실. 경기도 SNS 팔로우 권장.'},
+    {id:'e28',org:'광주 광산구보',title:'이용 실태·만족도 조사',prize:'경품 품목 미표기',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/17vL08aWOyL',memo:''},
+    {id:'e29',org:'상주시',title:'제2회 상주쌀 학력평가 [미소진품]',prize:'상주쌀 등 추첨 (공지 미확인)',applied:'2026-11-27',announce:'2026-12-07',announceNote:'문자·SNS 통보',url:'https://form.naver.com/response/IzvcZwhQzUl',memo:'모범답안 12/2 10시 공개.'},
+    {id:'e30',org:'법원도서관',title:'법마루·유튜브 이용만족도',prize:'경품 교환권 (12/7 지급)',applied:'2026-11-27',announce:'2026-12-07',announceNote:'지급 예정',url:'https://docs.google.com/forms/d/e/1FAIpQLSfdo159EjAoi3ngcUFzpxwlMFR8EVBGWstgpr1JmKbHAh2cRA/viewform',memo:'등록한 휴대폰으로 발송.'},
+    {id:'e31',org:'스포츠토토',title:'소셜미디어 하반기 만족도',prize:'배민 5천원 쿠폰 (설문 화면 표기)',applied:'2026-11-27',announce:null,announceNote:'',url:'https://b25.hrcglobal.com/?PN=pk621_10',memo:''},
+    {id:'e32',org:'문체부 정책브리핑',title:'뉴스레터 솔직 후기',prize:'문화상품권 5만 10명·2만 80명·커피 200명',applied:'2026-11-27',announce:'2026-12-09',announceNote:'',url:'https://korea.kr/etc/byulbyulList.do?issue=JFKcPFHcDGJ000&pageIndex=1',memo:'응모로 정책브리핑 뉴스레터 구독 등록됨. 원치 않으면 하단 메뉴에서 해지.'},
+    {id:'e33',org:'경기아트센터',title:'SNS 채널 만족도 조사',prize:'굽네치킨 5명 / 메가커피 195명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/K03kpNT3INE',memo:''},
+    {id:'e34',org:'인천국제공항공사',title:'사회공헌 전략 설문',prize:'기프티콘 1만 원 300명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/4eB7DF26rdL',memo:''},
+    {id:'e35',org:'AI 육아상담소',title:'11월 퀴즈',prize:'아메리카노 선착 2,000명',applied:'2026-11-27',announce:'2026-12-01',announceNote:'17시 문자 일괄 발송',url:'https://docs.google.com/forms/d/e/1FAIpQLSelcr-WwUkL-DFuIZdOrzCnZgz4pRfpMLuE3t7VdDkUDnp9fA/viewform',memo:'만점자 선착순. 처음 제출한 응답만 인정.'},
+    {id:'e36',org:'AI 진실게임',title:'11월 퀴즈',prize:'아메리카노 선착 2,000명',applied:'2026-11-27',announce:'2026-12-01',announceNote:'17시 문자 일괄 발송',url:'https://docs.google.com/forms/d/e/1FAIpQLSd-50MMZLJWmqwzAvDmEcBEWz3R4AGBjuVkHIdCsQpRXcJj2A/viewform',memo:'만점자 선착순.'},
+    {id:'e37',org:'KICT',title:'대표 홈페이지 만족도 조사',prize:'투썸 아메리카노 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://docs.google.com/forms/d/e/1FAIpQLSfPkJsLURUiVGBKSwQ43w6-yhtTsLZGnqZxOLOfI9rBANm2Pw/viewform',memo:''},
+    {id:'e38',org:'한국소비자원 참가격',title:'소망이의 똑똑한 장보기 OX 퀴즈',prize:'디지털 온누리상품권',applied:'2026-11-27',announce:null,announceNote:'',url:'https://naver.me/5K6EFDBX',memo:''},
+    {id:'e39',org:'한국철도공사',title:'공공데이터 수요조사',prize:'모바일 상품권 5천원 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/8iZIZqjRoVE',memo:''},
+    {id:'e40',org:'국립한글박물관',title:'누리집 만족도 조사',prize:'음료 교환권 1만 원 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://d2y0dq2lemx2do.cloudfront.net',memo:''},
+    {id:'e41',org:'국회예산정책처',title:'11월 재정 퀴즈',prize:'커피 쿠폰',applied:'2026-11-27',announce:null,announceNote:'',url:'https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do',memo:'정답 3번(2.7%).'},
+    {id:'e42',org:'환경보건포털',title:'만족도 조사',prize:'뿌링클 세트 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://www.vrware.world/survey/ehtis-satisfaction2/',memo:''},
+    {id:'e43',org:'강원특별자치도',title:'SNS 만족도 설문',prize:'뿌링클 세트·네이버페이 1만 원·강원더몰 70명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/FT6Pj5TZlo9',memo:''},
+    {id:'e44',org:'국민건강보험공단',title:'건강모아 서비스 만족도',prize:'GS25 상품권 1만 원권 250명',applied:'2026-11-27',announce:'2026-12-07',announceNote:'',url:'https://m.nhis.or.kr:8080/survey.jsp?p=3891&r=02',memo:''},
+    {id:'e45',org:'금융감독원',title:'홈페이지 만족도 설문조사',prize:'네이버페이·스타벅스·배민 1만 원 택1 500명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://kon.kric.com/project/2610028_A/INDEX.asp',memo:'경품은 네이버페이 포인트 1만 원으로 선택.'},
+    {id:'e46',org:'청주시',title:'홈페이지 이용만족도 설문조사',prize:'모바일 커피쿠폰 1만 원 300명',applied:'2026-11-27',announce:'2026-12-10',announceNote:'16시 홈페이지 발표',url:'https://www.cheongju.go.kr/www/selectQestnarList.do?key=263',memo:'통합로그인(휴대폰 본인인증) 후 15문항 제출. 경품은 12월 중 모바일 발송.'},
+    {id:'e47',org:'한국 대중문화',title:'대중문화박물관 수요조사',prize:'네이버페이 5,000원 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://forms.gle/HezLM2ohBkvg9eB88',memo:''},
+    {id:'e48',org:'제주관광공사',title:'제주관광빅데이터플랫폼 만족도 조사 (2차)',prize:'네이버페이 1만 원 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/EzI16zSwnki',memo:'32문항 제출. 이메일은 eklovesbears@naver.com으로 응답.'},
+    {id:'e49',org:'통일부',title:'2026 북한정보포털 서비스 개선 설문',prize:'모바일 상품권 1만 5,000원 300명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://nkinfo.unikorea.go.kr/nkp/search/searchMain.do',memo:'메인 팝업 → 설문으로 참여.'},
+    {id:'e50',org:'원자력안전정보공유포털',title:'홍보 접촉 경험 설문',prize:'올리브영 1만 원권 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://forms.gle/miBhNcurPKhHtmZR6',memo:''},
+    {id:'e51',org:'질병관리청',title:'건강 궁금증 톡(Talk) 이벤트',prize:'모바일 커피 쿠폰 2만 원권 50명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/notice/noticeView.do?notice_sn=281',memo:'이메일(eklovesbears@naver.com)만 수집하는 폼.'},
+    {id:'e52',org:'강원문화재단',title:'2026 고객만족도 조사',prize:'커피 쿠폰 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://forms.gle/YoSjWPHdbXJTMw3k6',memo:''},
+    {id:'e53',org:'마포구',title:'2026 하반기 내고장마포 만족도 조사',prize:'모바일상품권 1만 원 50명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://www.mapo.go.kr/site/main/survey/survey_view?smtIdx=2305',memo:'거주지역 "17. 타 지역"으로 참여.'},
+    {id:'e54',org:'부산 북구청',title:'희망북구 독자 만족도 조사',prize:'기프티콘 5천 원 200명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/1tZa592W8al',memo:''},
+    {id:'e55',org:'행안부',title:'착한가격업소 설문조사',prize:'편의점 5천 원 100명 · 아이스크림 1만 원 3명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://docs.google.com/forms/d/e/1FAIpQLSc99EdUa6fRDl_CaspD-U_s2aanCI6pKRCewkIMXSikVtxFAQ/viewform',memo:'당첨자는 착한가격업소 홈페이지 커뮤니티 공지로 안내.'},
+    {id:'e56',org:'부산 연제구청',title:'유튜브 구독 이벤트',prize:'다이소 모바일 금액권 1만 원 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/HP9H1emFCuo',memo:'유튜브 구독 인증샷 첨부해 제출.'},
+    {id:'e57',org:'인천 검단구청',title:'유튜브 구독 이벤트',prize:'배민 3만 원 5명 · 다이소 1만 원 10명 · 메가커피 100명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/5GfYEZh1h7b',memo:'유튜브 닉네임 @JJJ-z1r 입력·구독 인증샷 첨부.'},
+    {id:'e58',org:'서울시교육청',title:'「지금 서울교육」 독자 만족도 조사',prize:'BBQ 치킨 10명 · 투썸 20명 · 아메리카노 70명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://docs.google.com/forms/d/e/1FAIpQLSetHFJP-ZPsvkOA0ZA9RiWi7G4PF0_UIehO6jGMQdRsue3V-Q/viewform',memo:'경품 수령은 네이버 메일(eklovesbears@naver.com)로 넣음. 뉴스레터 구독은 "아니오".'},
+    {id:'e59',org:'산림청',title:'개청 60주년 기념 캐치프레이즈 설문',prize:'3만 원 상당 쿠폰 50명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://form.naver.com/response/14VjklO69Hq',memo:'캐치프레이즈 "숲이 준 60년, 내일을 여는 숲"으로 제출(공백 포함 18자).'},
+    {id:'e60',org:'국회예산정책처',title:'「예산춘추」 독자 만족도 조사',prize:'아이패드 미니 1명 · 5,000원 음료 쿠폰 50명',applied:'2026-11-27',announce:null,announceNote:'',url:'https://m.site.naver.com/2jCE9',memo:''},
+    {id:'e61',org:'국회예산정책처',title:'「예산춘추」 84호 독자퀴즈',prize:'문화상품권 3만 원권 (추첨)',applied:'2026-11-27',announce:null,announceNote:'',url:'',memo:'메일 접수(tobo2701@naver.com) — 은경 님이 11/27 직접 발송. 정답 ② 10조원 이상 · ② 6,000억원 · ③ 2.7%, 초성 ㅅㄱㅇㅇㄱ=세계잉여금.'},
+    {id:'e62',org:'서울특별시',title:'2026 서울 인플루언서 어워즈 온라인 투표',prize:'투썸 아메리카노 500명',applied:'2026-11-28',announce:'2026-12-10',announceNote:'11시 · 해당 페이지 발표',url:'https://campaign.daum-kg.net/seoulconawards/',memo:'"서울워커" 영상 선택 후 참여 완료.'},
+    {id:'e63',org:'한국환경산업기술원',title:'탄소중립포인트제 녹색생활실천 만족도 조사',prize:'모바일 상품권 우수 작성자 100명',applied:'2026-11-28',announce:null,announceNote:'',url:'https://docs.google.com/forms/d/e/1FAIpQLSdpyO8Bd8uLG6p6Tj1u5m4o02JLQ3n9pkFG9ywvPCfIuf6FVg/viewform',memo:'6페이지 설문. 참여 분야는 "에너지"로 응답.'},
+    {id:'e64',org:'고용노동부',title:'홈페이지 이용자 만족도 조사',prize:'모바일 상품권 5,000원 100명',applied:'2026-11-28',announce:null,announceNote:'',url:'https://nrs.svybx.kr/?pid=S21826oh1z13&grpid=rdn&nd=',memo:'pid만 있는 짧은 주소는 "잘못된 접근" — grpid 포함 전체 주소로 접속.'},
+    {id:'e65',org:'서울시농수산식품공사',title:'유통정보 홈페이지 만족도 조사',prize:'서울사랑상품권 5,000원 400명',applied:'2026-11-29',announce:null,announceNote:'',url:'https://docs.google.com/forms/d/e/1FAIpQLSfz94VpQqPySEaCWVOSdp0HBRi8MpssjUQAY6FLGFHKEBJHaQ/viewform',memo:'오늘(11/29) 마감 · 구글폼 7단계 제출 완료.'},
+    {id:'e66',org:'한국전력',title:'전력을 다해 맞혀라! 전력퀴즈',prize:'투썸 아메리카노 100명',applied:'2026-11-29',announce:null,announceNote:'',url:'https://walla.my/v/xMphf8rGqz7WEkav8WBy',memo:'퀴즈 3문항 정답 후 휴대전화번호만 입력하는 폼.'},
+    {id:'e67',org:'성평등가족부',title:'수능 끝! 알바 시작! 청소년 알바 퀴즈',prize:'커피&제과 1만 원 10명 · 제과 5천 원 80명',applied:'2026-11-29',announce:'2026-12-04',announceNote:'',url:'https://www.mogef.go.kr/cp/ocp/cp_ocp_s001d.do',memo:'퀴즈 3문항 · 참여 1회 제한(재응모 불가).'},
+    {id:'e68',org:'국립중앙의료원 중앙응급의료센터',title:'2026 SNS 만족도 조사',prize:'네이버페이 1만 원 5명 · 메가커피 30명',applied:'2026-11-29',announce:null,announceNote:'',url:'https://docs.google.com/forms/d/e/1FAIpQLScJqGT9Hc6rmeytNYhnNzbhvRteo7ZLYCi1i1grbMR_aVtEnQ/viewform',memo:'이메일만 수집 — eklovesbears@naver.com으로 제출.'},
+    {id:'e69',org:'안산시',title:'시정소식지 「안산톡톡」 11월호 만족도 설문',prize:'모바일 상품권 1만 원 200명',applied:'2026-11-29',announce:null,announceNote:'',url:'https://form.naver.com/response/FhgKuPXUh3N',memo:'구독 1년 미만 · 만족도 「만족」으로 응답.'},
+    {id:'e70',org:'김해시',title:'일회용품 없는 날 O·X 퀴즈',prize:'소정의 경품',applied:'2026-11-29',announce:'2026-12-11',announceNote:'',url:'https://form.naver.com/response/9BOcUBnJ0Qk',memo:'정답 X.'},
+    {id:'e71',org:'부천시',title:'시정소식지 「복사골부천」 만족도 조사',prize:'커피 5천 원 100명',applied:'2026-11-29',announce:null,announceNote:'',url:'https://form.naver.com/response/AoMxY2hwW3X',memo:'2페이지 설문.'},
+    {id:'e72',org:'구로문화재단',title:'G컬처레터 · 구로 문화예술의 밤 주제 맞히기',prize:'향초 + 행사 초대',applied:'2026-11-29',announce:null,announceNote:'',url:'https://the-form.io/s/laRg',memo:'빈칸 정답 「빛」.'},
+    {id:'e73',org:'광진구시설관리공단',title:'소식지 「공감터」 만족도 조사',prize:'커피 교환권 100명',applied:'2026-11-29',announce:'2026-12-04',announceNote:'',url:'https://form.naver.com/response/HeiWBP4joEw',memo:'18문항 설문.'},
+    {id:'e74',org:'문체부',title:'「청년정책무비」 설문 이벤트',prize:'문화상품권 1만 원 외 125명',applied:'2026-11-29',announce:null,announceNote:'',url:'https://form.naver.com/response/F8z2vM2m7yF',memo:'7페이지 설문.'},
+    {id:'e75',org:'한국가스안전공사',title:'수소안전 국민의식수준 조사',prize:'커피 40명',applied:'2026-11-29',announce:null,announceNote:'',url:'https://form.naver.com/response/JqNwTociKd9',memo:'11페이지 설문.'},
+    {id:'e76',org:'포천시',title:'포천웹툰 53화 「포천의 마법사」 영상 퀴즈',prize:'올리브영 1만 원 100명',applied:'2026-11-29',announce:null,announceNote:'',url:'https://form.naver.com/response/HmeExWyX7g4',memo:'틀린 설명 ② 「따뜻한 빵을 가진 한음」.'},
+    {id:'e77',org:'충북청소년활동진흥센터',title:'청소년활동 퀴즈 이벤트 5차',prize:'편의점 상품권 5천 원',applied:'2026-11-29',announce:null,announceNote:'',url:'https://form.naver.com/response/8semjCIivVV',memo:''},
+    {id:'e78',org:'개인정보보호위원회·KISA',title:'개인정보 보호 유형 테스트·설문',prize:'커피 교환권 1,000명',applied:'2026-11-29',announce:'2026-12-07',announceNote:'',url:'https://smore.im/quiz/BGAAfLnyPx',memo:'결과 유형 「개인정보 약관집착러」. 결과 화면 도달로 완료.'},
+    {id:'e79',org:'부산 영도구',title:'2026 SNS 만족도 설문 조사',prize:'배민 2만 원 20명 · 네이버페이 3만 원 2명',applied:'2026-11-29',announce:'2026-12-04',announceNote:'',url:'https://docs.google.com/forms/d/e/1FAIpQLSet7I1zkhbNFEVvQ7IguMATvpcQOePqbcX6XsjjAFRcHe3Nzw/viewform',memo:''},
+    {id:'e80',org:'금융위·신용회복위 1375',title:'공익캠페인 이벤트 01 · 채무상담 대표번호 1375',prize:'BHC 치킨세트 등',applied:'2026-11-29',announce:'2026-12-04',announceNote:'',url:'https://campaign.daum-kg.net/healing1375/',memo:'캠페인 페이지에서 이벤트 01 선택 후 응모.'},
+    {id:'e81',org:'금융위·신용회복위 1375',title:'공익캠페인 이벤트 03 · 불 났을 땐 119, 빚으론 1375',prize:'BBQ 치킨 10명 · 투썸 아메리카노 150명',applied:'2026-11-29',announce:'2026-12-04',announceNote:'',url:'https://campaign.daum-kg.net/healing1375/',memo:'키패드 1→3→7→5 입력 단계 후 응모.'},
+    {id:'e82',org:'부천시',title:'생생부천 11월 스마트 안전 퀴즈',prize:'모바일 커피 쿠폰 50명',applied:'2026-11-29',announce:'2026-12-02',announceNote:'',url:'https://form.naver.com/response/J0nJDiS3qua',memo:'정답 8,815대 · 비상벨.'},
+    {id:'e83',org:'강원권 미세먼지연구·관리센터',title:'제8차 미세먼지 계절관리제 O·X 퀴즈',prize:'모바일 커피 쿠폰 100명',applied:'2026-11-29',announce:null,announceNote:'',url:'https://form.naver.com/response/5U6LWtyM3FB',memo:'정답 O·X·O.'},
+    {id:'e84',org:'국민연금공단',title:'웹진 OX 퀴즈 (vol.206)',prize:'편의점 기프티콘 15명',applied:'2026-11-29',announce:null,announceNote:'',url:'https://form.naver.com/response/GPydxAZDVPH',memo:'정답 O·O·O.'},
+    {id:'e85',org:'국민연금공단',title:'웹진 초성 퀴즈 (vol.206)',prize:'커피 기프티콘 15명',applied:'2026-11-29',announce:null,announceNote:'',url:'https://form.naver.com/response/85CTF0wqK8r',memo:'정답 「치매안심 재산관리서비스」.'},
+    {id:'e86',org:'식약처',title:'수입식품정보마루 퀴즈 이벤트',prize:'케이크 기프티콘 50명',applied:'2026-11-29',announce:'2026-12-01',announceNote:'',url:'https://forms.gle/h39MHw7NERB9eDu4A',memo:'정답 ①·②·①.'},
+    {id:'e87',org:'이천시시설관리공단',title:'적극행정 퀴즈 이벤트',prize:'모바일 기프티콘 1만 원',applied:'2026-11-29',announce:'2026-12-07',announceNote:'',url:'https://form.naver.com/response/BcH8ut6EFKL',memo:'정답 ① 소극행정 신고센터.'},
+    {id:'e88',org:'국립중앙도서관',title:'2026 SNS 이용자 만족도 조사',prize:'커피 교환권 100명',applied:'2026-11-29',announce:'2026-12-04',announceNote:'',url:'https://docs.google.com/forms/d/e/1FAIpQLSf-rZrTdv7dl5tbjvxh8NvwlpNiX6L7_9qbkBSyfDcnHdeapg/viewform',memo:'12페이지 설문.'},
+    {id:'e89',org:'보건복지부·국가아동권리보장원',title:'긍정양육 자가진단 두 번째 이야기',prize:'CJ 기프트카드 5만 원 30명 · 키즈 테마파크 이용권 10명 · 메가커피 1만 원 200명 + 당첨자 전원 베베쿡 배도라지',applied:'2026-11-30',announce:'2026-12-03',announceNote:'',url:'https://positive129.kr/',memo:'유아기(3~7세) 선택 후 자가진단 5문항 정답 제출 → 결과 「긍정양육 마스터」. 베베쿡 배도라지 수령 희망(예) 선택 → 이름·연락처·주소 제3자 제공 동의. 폼 자체 마감 12/1 00:00.'},
+    {id:'e90',org:'정보통신정책연구원(KISDI)',title:'2026 인공지능 윤리 소통채널 퀴즈 이벤트',prize:'올리브영 기프트카드 1만 원 100명 또는 네이버페이 1만 원 100명',applied:'2026-11-30',announce:'2026-12-08',announceNote:'',url:'https://form.naver.com/response/4w7LmADqqX3',memo:'정답 ① 7 ② 기술의 합목적성 ③ 투명성. 개인정보 제3자 제공((주)이씨이십일) 동의.'},
+    {id:'e91',org:'해양환경공단',title:'국가해양환경 온라인 교육센터 만족도 설문',prize:'커피 쿠폰 90명 + 우수 의견 케이크 쿠폰 10명',applied:'2026-11-30',announce:'2026-12-30',announceNote:'',url:'https://form.naver.com/response/AfJ4VwFUBhq',memo:'25문항 설문 · 미이용자 관점에서 응답(소속·경력 꾸미지 않음). 제3자 제공(센드비) 동의.'},
+    {id:'e92',org:'서대문구',title:'2026년 하반기 서대문마당 구독자 만족도 조사',prize:'모바일 상품권 5,000원 상당 200명',applied:'2026-11-30',announce:null,announceNote:'',url:'https://form.naver.com/response/6f6gFOGSHuS',memo:'타 지역 제외 조항 없음 · 거주 동 「기타」→ 서울 금천구 독산동 입력. 발표일은 공지에 없음.'}
+  ];
+
+  /* ================= 상태 저장 ================= */
+  var KEY = 'giveaway-point-manager.v1';
+  var DATA_VERSION = 4; /* 2026-11-30 오전 응모 4건 반영 — 상태·메모 승계 */
+  var storageOk = false;
+  var store = {
+    pointDone:{},
+    eventStatus:{},
+    eventMemo:{},
+    extraPoints:[],
+    extraEvents:[],
+    sort:'upcoming',
+    statusFilter:'all',
+    q:''
+  };
+
+  /* 손으로 추가해 둔 항목이 새 기본 목록과 같으면 하나로 합침 (상태·메모는 살림) */
+  function mergeExtrasIntoDefaults(){
+    var defs = {};
+    DEFAULT_EVENTS.forEach(function(e){
+      defs[((e.org || '') + '|' + (e.title || '')).replace(/\s+/g, '')] = e.id;
+    });
+    var kept = [];
+    store.extraEvents.forEach(function(x){
+      var key = ((x.org || '') + '|' + (x.title || '')).replace(/\s+/g, '');
+      var defId = defs[key];
+      if(!defId){ kept.push(x); return; }
+      if(!store.eventStatus[defId] && x.status && x.status !== 'waiting') store.eventStatus[defId] = x.status;
+      if(!store.eventMemo[defId] && x.memo) store.eventMemo[defId] = x.memo;
+    });
+    store.extraEvents = kept;
+  }
+
+  function load(){
+    try{
+      var raw = window.localStorage.getItem(KEY);
+      if(!raw) return;
+      var obj = JSON.parse(raw);
+      if(!obj || typeof obj !== 'object') return;
+      if(obj.pointDone) store.pointDone = obj.pointDone;
+      if(obj.eventStatus) store.eventStatus = obj.eventStatus;
+      if(obj.eventMemo) store.eventMemo = obj.eventMemo;
+      if(Array.isArray(obj.extraPoints)) store.extraPoints = obj.extraPoints;
+      if(Array.isArray(obj.extraEvents)) store.extraEvents = obj.extraEvents;
+      if(obj.sort) store.sort = obj.sort;
+      if(obj.statusFilter) store.statusFilter = obj.statusFilter;
+      if(obj.dataVersion !== DATA_VERSION) mergeExtrasIntoDefaults();
+    }catch(e){ /* 저장된 값이 깨졌으면 기본값으로 시작 */ }
+  }
+  function updateSaveState(){
+    var el = document.getElementById('saveState');
+    if(!el) return;
+    el.textContent = storageOk
+      ? '💾 이 기기에 자동 저장 중'
+      : '⚠️ 이 환경에서는 자동 저장이 안 됩니다 — 창을 닫으면 입력한 내용이 사라져요';
+  }
+  function save(){
+    try{
+      window.localStorage.setItem(KEY, JSON.stringify({
+        pointDone:store.pointDone,
+        eventStatus:store.eventStatus,
+        eventMemo:store.eventMemo,
+        extraPoints:store.extraPoints,
+        extraEvents:store.extraEvents,
+        sort:store.sort,
+        statusFilter:store.statusFilter,
+        dataVersion:DATA_VERSION
+      }));
+      storageOk = true;
+    }catch(e){ storageOk = false; }
+    updateSaveState();
+  }
+
+  /* ================= 날짜 도구 ================= */
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function parseDate(str){
+    if(!str) return null;
+    var parts = String(str).split('T');
+    var ymd = parts[0].split('-');
+    if(ymd.length < 3) return null;
+    var hh = 0, mm = 0;
+    if(parts[1]){
+      var hm = parts[1].split(':');
+      hh = parseInt(hm[0], 10) || 0;
+      mm = parseInt(hm[1], 10) || 0;
+    }
+    return new Date(parseInt(ymd[0],10), parseInt(ymd[1],10)-1, parseInt(ymd[2],10), hh, mm, 0, 0);
+  }
+  function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  var TODAY = startOfDay(new Date());
+  var WEEKDAYS = ['일','월','화','수','목','금','토'];
+
+  function daysUntil(str){
+    var d = parseDate(str);
+    if(!d) return null;
+    var target = startOfDay(d);
+    return Math.round((target.getTime() - TODAY.getTime()) / 86400000);
+  }
+  function ddayLabel(str){
+    var d = daysUntil(str);
+    if(d === null) return '';
+    if(d === 0) return 'D-DAY';
+    if(d > 0) return 'D-' + d;
+    return 'D+' + (-d);
+  }
+  function ddayClass(str){
+    var d = daysUntil(str);
+    if(d === null) return '';
+    if(d < 0) return 'past';
+    if(d === 0) return 'today';
+    if(d <= 3) return 'soon';
+    return '';
+  }
+  function fmtMD(str){
+    var d = parseDate(str);
+    if(!d) return '';
+    var s = (d.getMonth()+1) + '/' + d.getDate() + '(' + WEEKDAYS[d.getDay()] + ')';
+    if(d.getFullYear() !== TODAY.getFullYear()) s = d.getFullYear() + '. ' + s;
+    return s;
+  }
+  function fmtMDShort(str){
+    var d = parseDate(str);
+    if(!d) return '';
+    return (d.getMonth()+1) + '/' + d.getDate();
+  }
+  function comma(n){
+    var s = String(Math.round(n));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtMoney(n){
+    if(n === null || n === undefined || isNaN(n)) return '';
+    return comma(n) + '원';
+  }
+  function esc(s){
+    if(s === null || s === undefined) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function weekRange(offset){
+    var dow = (TODAY.getDay() + 6) % 7; /* 월요일 기준 */
+    var mon = new Date(TODAY);
+    mon.setDate(TODAY.getDate() - dow + offset * 7);
+    var sun = new Date(mon);
+    sun.setDate(mon.getDate() + 6);
+    return {start:startOfDay(mon), end:startOfDay(sun)};
+  }
+  function inRange(str, range){
+    var d = parseDate(str);
+    if(!d) return false;
+    var t = startOfDay(d).getTime();
+    return t >= range.start.getTime() && t <= range.end.getTime();
+  }
+
+  /* ================= 파생 데이터 ================= */
+  function allPoints(){
+    var list = DEFAULT_POINTS.map(function(p){
+      return {
+        id:p.id, org:p.org, name:p.name, amount:p.amount, pending:!!p.pending,
+        deadline:p.deadline, deadlineLabel:p.deadlineLabel,
+        remind:p.remind, remindLabel:p.remindLabel, memo:p.memo,
+        custom:false,
+        done:!!store.pointDone[p.id]
+      };
+    });
+    store.extraPoints.forEach(function(p){
+      list.push({
+        id:p.id, org:p.org, name:p.name, amount:p.amount,
+        deadline:p.deadline, deadlineLabel:p.deadlineLabel || (p.deadline ? fmtMD(p.deadline)+' 마감' : ''),
+        remind:p.remind, remindLabel:p.remindLabel || (p.remind ? fmtMD(p.remind)+' 알림' : ''),
+        memo:p.memo, custom:true, done:!!p.done
+      });
+    });
+    return list;
+  }
+
+  function allEvents(){
+    var list = DEFAULT_EVENTS.map(function(e){
+      return {
+        id:e.id, org:e.org, title:e.title, prize:e.prize,
+        applied:e.applied, announce:e.announce, announceNote:e.announceNote,
+        url:e.url, custom:false,
+        status:store.eventStatus[e.id] || 'waiting',
+        memo:(store.eventMemo[e.id] !== undefined ? store.eventMemo[e.id] : (e.memo || ''))
+      };
+    });
+    store.extraEvents.forEach(function(e){
+      list.push({
+        id:e.id, org:e.org, title:e.title, prize:e.prize,
+        applied:e.applied, announce:e.announce, announceNote:e.announceNote,
+        url:e.url, custom:true, status:e.status || 'waiting', memo:e.memo || ''
+      });
+    });
+    return list;
+  }
+
+  /* ================= 화면: 요약 ================= */
+  function renderSummary(){
+    var points = allPoints();
+    var events = allEvents();
+
+    var total = 0, activeCount = 0, unknownAmount = 0;
+    var pendingTotal = 0, pendingCount = 0, pendingName = '';
+    points.forEach(function(p){
+      if(p.done) return;
+      activeCount++;
+      if(p.pending){
+        pendingCount++;
+        pendingTotal += (Number(p.amount) || 0);
+        if(!pendingName) pendingName = p.name;
+        return;
+      }
+      if(p.amount === null || p.amount === undefined || isNaN(p.amount)) unknownAmount++;
+      else total += Number(p.amount);
+    });
+    document.getElementById('statPoints').innerHTML = comma(total) + '<small>원</small>';
+    var note = '남은 항목 ' + activeCount + '개';
+    if(unknownAmount > 0) note += ' · 금액 미상 ' + unknownAmount + '개';
+    if(pendingCount > 0) note += ' · 발급 대기 ' + pendingCount + '건';
+    document.getElementById('statPointsNote').textContent = note;
+
+    var pendingBox = document.getElementById('pendingBox');
+    if(pendingBox){
+      if(pendingCount > 0){
+        pendingBox.style.display = '';
+        document.getElementById('statPending').textContent = comma(pendingTotal) + '원 · ' + pendingName;
+      }else{
+        pendingBox.style.display = 'none';
+      }
+    }
+
+    var waiting = 0, won = 0, lost = 0;
+    events.forEach(function(e){
+      if(e.status === 'won') won++;
+      else if(e.status === 'lost') lost++;
+      else waiting++;
+    });
+    document.getElementById('statEvents').innerHTML = events.length + '<small>건</small>';
+    document.getElementById('statEventsNote').textContent = '대기 ' + waiting + ' · 당첨 ' + won;
+
+    var thisWeek = 0, nextWeek = 0;
+    var w0 = weekRange(0), w1 = weekRange(1);
+    events.forEach(function(e){
+      if(!e.announce || e.status !== 'waiting') return;
+      if(inRange(e.announce, w0)) thisWeek++;
+      if(inRange(e.announce, w1)) nextWeek++;
+    });
+    document.getElementById('statAnnounce').textContent = '이번 주 ' + thisWeek + ' · 다음 주 ' + nextWeek;
+
+    /* 가장 가까운 일정 */
+    var best = null;
+    points.forEach(function(p){
+      if(p.done || !p.deadline) return;
+      var d = daysUntil(p.deadline);
+      if(d === null || d < 0) return;
+      if(!best || d < best.d) best = {d:d, date:p.deadline, text:p.name + ' 마감'};
+    });
+    events.forEach(function(e){
+      if(!e.announce || e.status !== 'waiting') return;
+      var d = daysUntil(e.announce);
+      if(d === null || d < 0) return;
+      if(!best || d < best.d) best = {d:d, date:e.announce, text:e.org + ' ' + e.title + ' 발표'};
+    });
+    var nextBox = document.getElementById('nextBox');
+    if(best){
+      nextBox.style.display = 'flex';
+      document.getElementById('nextText').textContent =
+        '⏰ 가장 가까운 일정 · ' + fmtMD(best.date) + ' ' + best.text + ' (' + ddayLabel(best.date) + ')';
+    }else{
+      nextBox.style.display = 'none';
+    }
+  }
+
+  /* ================= 화면: 포인트 ================= */
+  function renderPoints(){
+    var list = allPoints();
+    var active = list.filter(function(p){ return !p.done; });
+    var done = list.filter(function(p){ return p.done; });
+
+    active.sort(function(a,b){
+      if(!!a.pending !== !!b.pending) return a.pending ? -1 : 1;
+      var da = daysUntil(a.deadline), db = daysUntil(b.deadline);
+      if(da === null) da = 999999;
+      if(db === null) db = 999999;
+      return da - db;
+    });
+
+    var html = '';
+    active.forEach(function(p){ html += pointCard(p); });
+    if(done.length){
+      html += '<div class="section-head" style="margin-top:16px"><h2 style="font-size:13px">✔ 사용·신청 완료</h2><span class="cnt">' + done.length + '개</span></div>';
+      done.forEach(function(p){ html += pointCard(p); });
+    }
+    if(!list.length){
+      html = '<div class="empty">아직 등록된 포인트가 없어요.<br>아래 버튼으로 추가해 보세요.</div>';
+    }
+    document.getElementById('pointList').innerHTML = html;
+    document.getElementById('pointsCount').textContent = active.length + '개 남음';
+  }
+
+  function pointCard(p){
+    var dd = p.deadline ? ddayLabel(p.deadline) : '';
+    var dNum = p.deadline ? daysUntil(p.deadline) : null;
+    if(dNum !== null && dNum > 180) dd = ''; /* 아주 먼 날짜는 배지 대신 문구만 */
+    var cls = (p.deadline && dd) ? ddayClass(p.deadline) : '';
+    var ddHtml = p.pending
+      ? '<span class="dday pending">발급 대기</span>'
+      : (dd ? '<span class="dday' + (cls ? ' ' + cls : '') + '">' + dd + '</span>' : '');
+    var amountHtml = (p.amount === null || p.amount === undefined || isNaN(p.amount))
+      ? '<div class="p-amount na">금액 미상</div>'
+      : '<div class="p-amount">' + fmtMoney(p.amount) + '</div>';
+
+    return '' +
+      '<div class="card' + (p.done ? ' done' : '') + '">' +
+        '<div class="row">' +
+          '<div class="p-org">' + esc(p.org || '기타') + '</div>' +
+          ddHtml +
+        '</div>' +
+        '<div class="p-name">' + esc(p.name) + '</div>' +
+        amountHtml +
+        '<div class="p-meta">' +
+          (p.deadlineLabel ? esc(p.deadlineLabel) : '') +
+          (p.remindLabel ? '<span class="sep">·</span>🔔 ' + esc(p.remindLabel) : '') +
+        '</div>' +
+        (p.memo ? '<div class="p-note">' + esc(p.memo) + '</div>' : '') +
+        '<div class="foot-actions">' +
+          '<button class="btn-mini' + (p.done ? ' grayon' : '') + '" data-act="point-done" data-id="' + esc(p.id) + '">' +
+            (p.done ? '↩ 되돌리기' : '✓ 사용·신청 완료') +
+          '</button>' +
+          (p.custom ? '<button class="del" data-act="del-point" data-id="' + esc(p.id) + '">삭제</button>' : '') +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ================= 화면: 응모 ================= */
+  function statusLabel(s){
+    if(s === 'won') return '🎉 당첨';
+    if(s === 'lost') return '미당첨';
+    return '대기';
+  }
+  function statusClass(s){
+    if(s === 'won') return 'won';
+    if(s === 'lost') return 'lost';
+    return '';
+  }
+  function sortEvents(list){
+    var arr = list.slice();
+    if(store.sort === 'latest'){
+      arr.sort(function(a,b){
+        var ta = a.announce ? parseDate(a.announce).getTime() : -1;
+        var tb = b.announce ? parseDate(b.announce).getTime() : -1;
+        if(tb !== ta) return tb - ta;
+        return a.org.localeCompare(b.org, 'ko');
+      });
+    }else{
+      arr.sort(function(a,b){
+        var ra = rankUpcoming(a), rb = rankUpcoming(b);
+        if(ra[0] !== rb[0]) return ra[0] - rb[0];
+        if(ra[1] !== rb[1]) return ra[1] - rb[1];
+        return a.org.localeCompare(b.org, 'ko');
+      });
+    }
+    return arr;
+  }
+  function rankUpcoming(e){
+    if(!e.announce) return [1, 0];
+    var d = daysUntil(e.announce);
+    if(d === null) return [1, 0];
+    if(d >= 0) return [0, d];
+    return [2, -d];
+  }
+
+  function renderEvents(){
+    var all = allEvents();
+    var q = store.q.trim().toLowerCase();
+
+    var filtered = all.filter(function(e){
+      if(store.statusFilter !== 'all' && e.status !== store.statusFilter) return false;
+      if(!q) return true;
+      var hay = (e.org + ' ' + e.title + ' ' + e.prize + ' ' + e.memo).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    filtered = sortEvents(filtered);
+
+    var html = '';
+    filtered.forEach(function(e){ html += eventCard(e); });
+    if(!filtered.length){
+      html = '<div class="empty">조건에 맞는 응모가 없어요.</div>';
+    }
+    document.getElementById('eventList').innerHTML = html;
+    document.getElementById('eventResultLine').textContent =
+      '전체 ' + all.length + '건 중 ' + filtered.length + '건 표시';
+    var evCnt = document.getElementById('eventsCount');
+    if(evCnt) evCnt.textContent = all.length + '건';
+
+    applyMemoVisibility();
+
+    /* 칩 상태 */
+    var chips = document.querySelectorAll('#sortChips .chip, #statusChips .chip');
+    for(var i=0;i<chips.length;i++){
+      var el = chips[i];
+      var act = el.getAttribute('data-act');
+      var on = false;
+      if(act === 'sort') on = el.getAttribute('data-sort') === store.sort;
+      else on = el.getAttribute('data-status') === store.statusFilter;
+      if(on) el.classList.add('on'); else el.classList.remove('on');
+    }
+  }
+
+  function eventCard(e){
+    var dd = e.announce ? ddayLabel(e.announce) : '';
+    var when = e.announce ? '발표 ' + fmtMD(e.announce) + (e.announceNote ? ' ' + e.announceNote : '') : '발표일 미정';
+    var metaCls = e.announce ? ddayClass(e.announce) : '';
+    var ddHtml = dd ? '<span class="dday' + (metaCls ? ' ' + metaCls : '') + '">' + dd + '</span>' : '';
+
+    return '' +
+      '<div class="card">' +
+        '<div class="ev-head">' +
+          '<span class="ev-org">' + esc(e.org) + '</span>' +
+          (e.status !== 'waiting' ? '<span class="st ' + statusClass(e.status) + '">' + statusLabel(e.status) + '</span>' : '') +
+          (e.custom ? '<button class="del" data-act="del-event" data-id="' + esc(e.id) + '">삭제</button>' : '') +
+        '</div>' +
+        '<div class="ev-title">' + esc(e.title) + '</div>' +
+        (e.prize ? '<div class="ev-prize"><span class="ico">🎁</span><span>' + esc(e.prize) + '</span></div>' : '') +
+        '<div class="ev-meta">' +
+          '<span class="when">' + esc(when) + '</span>' +
+          ddHtml +
+        '</div>' +
+        '<div class="seg" role="group" aria-label="응모 상태">' +
+          '<button data-act="status-set" data-id="' + esc(e.id) + '" data-status="waiting" class="' + (e.status==='waiting'?'on':'') + '">대기</button>' +
+          '<button data-act="status-set" data-id="' + esc(e.id) + '" data-status="won" class="' + (e.status==='won'?'on wonbtn':'') + '">당첨 🎉</button>' +
+          '<button data-act="status-set" data-id="' + esc(e.id) + '" data-status="lost" class="' + (e.status==='lost'?'on':'') + '">아쉽지만 다음기회에</button>' +
+        '</div>' +
+        '<div class="ev-links">' +
+          (e.url ? '<a class="link-open" href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a>' : '') +
+          '<button class="memo-toggle" data-act="toggle-memo" data-id="' + esc(e.id) + '">📝 메모' + (e.memo && e.memo.trim() ? ' •' : '') + '</button>' +
+        '</div>' +
+        '<textarea class="memo" data-memo-id="' + esc(e.id) + '" placeholder="메모 (당첨 확인, 팔로우 유지 등)" rows="1">' + esc(e.memo) + '</textarea>' +
+      '</div>';
+  }
+
+  /* 메모는 기본으로 접어두고, 누르면 펼침 (내용이 있으면 • 표시) */
+  function applyMemoVisibility(){
+    var areas = document.querySelectorAll('textarea.memo');
+    for(var i=0;i<areas.length;i++){
+      var a = areas[i];
+      if(a.getAttribute('data-open') !== '1') a.style.display = 'none';
+      else a.style.display = '';
+    }
+  }
+
+  /* ================= 화면: 캘린더 ================= */
+  function renderCalendar(){
+    var entries = [];
+    allPoints().forEach(function(p){
+      if(p.done) return;
+      if(p.deadline){
+        entries.push({
+          date:p.deadline, type:'point',
+          title:p.name,
+          sub:(p.deadlineLabel || '마감') + (p.amount ? ' · ' + fmtMoney(p.amount) : ''),
+          order:0
+        });
+      }
+      if(p.remind){
+        entries.push({
+          date:p.remind, type:'remind',
+          title:'알림 예약 · ' + p.name,
+          sub:'이 날 앱 상단에 표시',
+          order:2
+        });
+      }
+    });
+    allEvents().forEach(function(e){
+      if(!e.announce) return;
+      if(e.status !== 'waiting') return;
+      entries.push({
+        date:e.announce, type:'event',
+        title:e.org + ' · ' + e.title,
+        sub:'발표' + (e.announceNote ? ' · ' + e.announceNote : '') + (e.prize ? ' · ' + e.prize : ''),
+        order:1
+      });
+    });
+
+    entries.sort(function(a,b){
+      var ta = parseDate(a.date).getTime(), tb = parseDate(b.date).getTime();
+      if(ta !== tb) return ta - tb;
+      return a.order - b.order;
+    });
+
+    var html = '';
+    var lastMonth = -1, lastDate = '';
+    entries.forEach(function(en){
+      var d = parseDate(en.date);
+      if(!d) return;
+      var ym = d.getFullYear() + '-' + d.getMonth();
+      var dateKey = d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+      var monthChanged = (ym !== lastMonth);
+      if(dateKey !== lastDate){
+        if(lastDate !== '') html += '</div></div>';
+        if(monthChanged){
+          html += '<div class="tl-month">' + d.getFullYear() + '년 ' + (d.getMonth()+1) + '월</div>';
+          lastMonth = ym;
+        }
+        var isToday = dateKey === (TODAY.getFullYear() + '-' + pad(TODAY.getMonth()+1) + '-' + pad(TODAY.getDate()));
+        var isPast = startOfDay(d).getTime() < TODAY.getTime();
+        html += '<div class="tl-day' + (isToday ? ' is-today' : '') + (isPast ? ' past' : '') + '">' +
+                  '<div class="tl-date"><b>' + (d.getMonth()+1) + '/' + d.getDate() + '</b><span>' + WEEKDAYS[d.getDay()] + (isToday ? ' · 오늘' : '') + '</span></div>' +
+                  '<div class="tl-items">';
+        lastDate = dateKey;
+      }
+      var ic = en.type === 'point' ? '💳' : (en.type === 'event' ? '🎁' : '🔔');
+      var tag = en.type === 'point' ? '마감·소멸' : (en.type === 'event' ? '발표' : '알림');
+      var isPastNow = startOfDay(d).getTime() < TODAY.getTime();
+      html += '<div class="tl-item ' + en.type + (isPastNow ? ' past' : '') + '">' +
+                '<div class="ic">' + ic + '</div>' +
+                '<div class="tx"><div class="t1">' + esc(en.title) + '</div><div class="t2">' + esc(en.sub) + '</div></div>' +
+                '<span class="tag ' + en.type + '">' + tag + '</span>' +
+              '</div>';
+    });
+    if(lastDate !== '') html += '</div></div>';
+    if(!entries.length){
+      html = '<div class="empty">표시할 일정이 없어요.</div>';
+    }
+    document.getElementById('calendarList').innerHTML = html;
+    document.getElementById('calCount').textContent = entries.length + '개 일정';
+  }
+
+  /* ================= 렌더 전체 ================= */
+  function renderAll(){
+    renderSummary();
+    renderPoints();
+    renderEvents();
+    renderCalendar();
+    applyMemoVisibility();
+  }
+
+  /* ================= 탭 ================= */
+  var currentTab = 'points';
+  function setTab(name){
+    currentTab = name;
+    var ids = {points:'sec-points', events:'sec-events', calendar:'sec-timeline'};
+    Object.keys(ids).forEach(function(k){
+      var el = document.getElementById(ids[k]);
+      if(el) el.hidden = (k !== name);
+    });
+    var btns = document.querySelectorAll('nav.bottom button');
+    for(var i=0;i<btns.length;i++){
+      var b = btns[i];
+      if(b.getAttribute('data-tab') === name) b.classList.add('on');
+      else b.classList.remove('on');
+    }
+    window.scrollTo(0, 0);
+  }
+
+  /* ================= 시트 ================= */
+  function openSheet(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    if(id === 'pointSheet'){
+      var dl = document.getElementById('pf-deadline');
+      if(dl && !dl.value){
+        var d = new Date(TODAY); d.setMonth(d.getMonth()+1);
+        dl.value = d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+      }
+    }
+    if(id === 'eventSheet'){
+      var ap = document.getElementById('ef-applied');
+      if(ap && !ap.value){
+        ap.value = TODAY.getFullYear() + '-' + pad(TODAY.getMonth()+1) + '-' + pad(TODAY.getDate());
+      }
+    }
+    el.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheets(){
+    var sheets = document.querySelectorAll('.sheet');
+    for(var i=0;i<sheets.length;i++) sheets[i].classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ================= 이벤트 ================= */
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    var el = t.closest ? t.closest('[data-act]') : null;
+    if(!el) return;
+    var act = el.getAttribute('data-act');
+
+    if(act === 'tab'){
+      if(el.tagName === 'A') ev.preventDefault();
+      setTab(el.getAttribute('data-tab'));
+      return;
+    }
+    if(act === 'sort'){ store.sort = el.getAttribute('data-sort'); save(); renderEvents(); return; }
+    if(act === 'status'){ store.statusFilter = el.getAttribute('data-status'); save(); renderEvents(); return; }
+
+    if(act === 'point-done'){
+      var pid = el.getAttribute('data-id');
+      var isDefault = pid.indexOf('p-') === 0 && !isExtraPoint(pid);
+      if(isDefault){
+        store.pointDone[pid] = !store.pointDone[pid];
+      }else{
+        store.extraPoints.forEach(function(p){ if(p.id === pid) p.done = !p.done; });
+      }
+      save(); renderAll(); return;
+    }
+    if(act === 'del-point'){
+      var dpid = el.getAttribute('data-id');
+      if(window.confirm('이 포인트 항목을 삭제할까요?')){
+        store.extraPoints = store.extraPoints.filter(function(p){ return p.id !== dpid; });
+        save(); renderAll();
+      }
+      return;
+    }
+    if(act === 'del-event'){
+      var deid = el.getAttribute('data-id');
+      if(window.confirm('이 응모 항목을 삭제할까요?')){
+        store.extraEvents = store.extraEvents.filter(function(e){ return e.id !== deid; });
+        save(); renderAll();
+      }
+      return;
+    }
+    if(act === 'status-set'){
+      var eid = el.getAttribute('data-id');
+      var st = el.getAttribute('data-status');
+      if(isExtraEvent(eid)){
+        store.extraEvents.forEach(function(e){ if(e.id === eid) e.status = st; });
+      }else{
+        store.eventStatus[eid] = st;
+      }
+      save(); renderSummary(); renderEvents(); renderCalendar();
+      return;
+    }
+    if(act === 'toggle-memo'){
+      var rid = el.getAttribute('data-id');
+      var area = document.querySelector('textarea[data-memo-id="' + rid + '"]');
+      if(area){
+        if(area.style.display === 'none'){
+          area.style.display = '';
+          area.setAttribute('data-open','1');
+          area.focus();
+        }else{
+          area.style.display = 'none';
+          area.setAttribute('data-open','0');
+        }
+      }
+      return;
+    }
+    if(act === 'open-point-form'){ openSheet('pointSheet'); return; }
+    if(act === 'open-event-form'){ openSheet('eventSheet'); return; }
+    if(act === 'close-sheet'){ closeSheets(); return; }
+    if(act === 'reset'){
+      if(window.confirm('입력한 메모·상태·추가 항목을 모두 지우고 처음 상태로 돌아갈까요?')){
+        try{ window.localStorage.removeItem(KEY); }catch(e){}
+        store.pointDone = {};
+        store.eventStatus = {};
+        store.eventMemo = {};
+        store.extraPoints = [];
+        store.extraEvents = [];
+        store.sort = 'upcoming';
+        store.statusFilter = 'all';
+        store.q = '';
+        var qEl = document.getElementById('q');
+        if(qEl) qEl.value = '';
+        renderAll();
+      }
+      return;
+    }
+  });
+
+  /* 메모 입력 저장 */
+  document.addEventListener('input', function(ev){
+    var t = ev.target;
+    if(t && t.getAttribute && t.getAttribute('data-memo-id')){
+      var id = t.getAttribute('data-memo-id');
+      if(isExtraEvent(id)){
+        store.extraEvents.forEach(function(e){ if(e.id === id) e.memo = t.value; });
+      }else{
+        store.eventMemo[id] = t.value;
+      }
+      save();
+      return;
+    }
+    if(t && t.id === 'q'){
+      store.q = t.value;
+      save();
+      renderEvents();
+      applyMemoVisibility();
+    }
+  });
+
+  /* 시트 바깥 누르면 닫기 */
+  document.addEventListener('mousedown', function(ev){
+    if(ev.target && ev.target.classList && ev.target.classList.contains('sheet')) closeSheets();
+  });
+
+  /* 폼 제출 */
+  document.getElementById('pointForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var f = ev.target;
+    var name = f.elements.name.value.trim();
+    if(!name) return;
+    var amountRaw = f.elements.amount.value.replace(/[^0-9]/g, '');
+    var deadline = f.elements.deadline.value;
+    var item = {
+      id:'xp-' + Date.now(),
+      org:f.elements.org.value.trim() || '기타',
+      name:name,
+      amount:amountRaw ? parseInt(amountRaw, 10) : null,
+      deadline:deadline,
+      deadlineLabel:deadline ? fmtMD(deadline) + ' 마감' : '',
+      remind:f.elements.remind.value || null,
+      remindLabel:f.elements.remind.value ? fmtMD(f.elements.remind.value) + ' 알림' : '',
+      memo:f.elements.memo.value.trim(),
+      done:false
+    };
+    store.extraPoints.push(item);
+    save();
+    f.reset();
+    closeSheets();
+    renderAll();
+    setTab('points');
+  });
+
+  document.getElementById('eventForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var f = ev.target;
+    var org = f.elements.org.value.trim();
+    var title = f.elements.title.value.trim();
+    if(!org || !title) return;
+    var item = {
+      id:'xe-' + Date.now(),
+      org:org,
+      title:title,
+      prize:f.elements.prize.value.trim(),
+      applied:f.elements.applied.value || null,
+      announce:f.elements.announce.value || null,
+      announceNote:f.elements.when.value.trim(),
+      url:f.elements.url.value.trim(),
+      memo:f.elements.memo.value.trim(),
+      status:'waiting'
+    };
+    store.extraEvents.push(item);
+    save();
+    f.reset();
+    closeSheets();
+    renderAll();
+    setTab('events');
+  });
+
+  function isExtraPoint(id){
+    for(var i=0;i<store.extraPoints.length;i++){ if(store.extraPoints[i].id === id) return true; }
+    return false;
+  }
+  function isExtraEvent(id){
+    for(var i=0;i<store.extraEvents.length;i++){ if(store.extraEvents[i].id === id) return true; }
+    return false;
+  }
+
+  /* ================= 시작 ================= */
+  function init(){
+    /* JS가 실제로 돌 때만 탭 모드로 전환 (미리보기에서는 정적 3섹션 그대로) */
+    document.body.classList.add('js-ready');
+    load();
+    try{
+      window.localStorage.setItem('__gpm_probe__', '1');
+      window.localStorage.removeItem('__gpm_probe__');
+      storageOk = true;
+    }catch(e){ storageOk = false; }
+    updateSaveState();
+    var dd = ['일','월','화','수','목','금','토'];
+    document.getElementById('todayLabel').textContent =
+      (TODAY.getMonth()+1) + '월 ' + TODAY.getDate() + '일 ' + dd[TODAY.getDay()] + '요일';
+    var qEl = document.getElementById('q');
+    if(qEl) qEl.value = store.q || '';
+    renderAll();
+    setTab('points');
+  }
+  init();
+})();
+</script>
+
+<script id="pin-lock">
+(function(){
+  "use strict";
+  var HASH = "f79b8977720743f5e7c8b5b2e3813a8a4cc9aacd97eb20fcf41a7169e66ec1b9";
+  var STORE = "royCare.unlocked";
+  var root = document.documentElement;
+  if(root.className.indexOf("locked") < 0) return;
+  var wrap = document.getElementById("pinLock");
+  if(!wrap) return;
+
+  /* ── SHA-256 (의존성 없는 구현, https/file 모두 동작) ── */
+  function sha256hex(ascii){
+    function rr(v,a){return (v>>>a)|(v<<(32-a));}
+    var K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,
+           3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,
+           3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,
+           2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,
+           666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,
+           2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,
+           430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,
+           1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298];
+    var H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+    var msg=[], i, n = ascii.length;
+    for(i=0;i<n;i++) msg.push(ascii.charCodeAt(i)&255);
+    msg.push(0x80);
+    while(msg.length%64!==56) msg.push(0);
+    var bits=n*8;
+    msg.push(0,0,0,0);
+    msg.push((bits>>>24)&255,(bits>>>16)&255,(bits>>>8)&255,bits&255);
+    for(var off=0; off<msg.length; off+=64){
+      var w=new Array(64);
+      for(i=0;i<16;i++) w[i]=(msg[off+i*4]<<24)|(msg[off+i*4+1]<<16)|(msg[off+i*4+2]<<8)|msg[off+i*4+3];
+      for(i=16;i<64;i++){
+        var s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3);
+        var s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);
+        w[i]=(w[i-16]+s0+w[i-7]+s1)|0;
+      }
+      var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+      for(i=0;i<64;i++){
+        var S1=rr(e,6)^rr(e,11)^rr(e,25);
+        var ch=(e&f)^((~e)&g);
+        var t1=(h+S1+ch+K[i]+w[i])|0;
+        var S0=rr(a,2)^rr(a,13)^rr(a,22);
+        var maj=(a&b)^(a&c)^(b&c);
+        var t2=(S0+maj)|0;
+        h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+      }
+      H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;
+      H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+    }
+    var out="";
+    for(i=0;i<8;i++) out += ("00000000"+(H[i]>>>0).toString(16)).slice(-8);
+    return out;
+  }
+
+  var buf = "";
+  var dots = wrap.querySelectorAll(".pin-dots i");
+  var msg  = document.getElementById("pinMsg");
+  var pad  = document.getElementById("pinPad");
+  var busy = false;
+
+  function paint(){
+    for(var i=0;i<dots.length;i++) dots[i].className = i<buf.length ? "on" : "";
+  }
+  function say(t, isErr){
+    if(!msg) return;
+    if(t){ msg.textContent = t; msg.className = "pin-msg" + (isErr?" err":""); }
+    else { msg.innerHTML = "&nbsp;"; msg.className = "pin-msg"; }
+  }
+  function unlock(){
+    try{ sessionStorage.setItem(STORE,"v1"); }catch(e){}
+    document.documentElement.className = document.documentElement.className.replace(/\blocked\b/,"").replace(/\s+/g," ").replace(/^\s+|\s+$/g,"");
+    wrap.parentNode && wrap.parentNode.removeChild(wrap);
+    document.removeEventListener("keydown", onKey, true);
+  }
+  function submit(){
+    var v = buf;
+    busy = true;
+    var ok = sha256hex(v) === HASH;
+    if(ok){ say(""); unlock(); busy=false; return; }
+    say("PIN이 맞지 않아요", true);
+    wrap.className = "pin-lock shake";
+    setTimeout(function(){ wrap.className = "pin-lock"; buf=""; paint(); busy=false; }, 340);
+  }
+  function press(k){
+    if(busy) return;
+    if(k === "del"){ buf = buf.slice(0,-1); paint(); say(""); return; }
+    if(!/^[0-9]$/.test(k)) return;
+    if(buf.length >= 4) return;
+    buf += k; paint(); say("");
+    if(buf.length === 4) setTimeout(submit, 90);
+  }
+  function onKey(ev){
+    if(root.className.indexOf("locked") < 0) return;
+    if(/^[0-9]$/.test(ev.key)){ ev.preventDefault(); press(ev.key); }
+    else if(ev.key === "Backspace"){ ev.preventDefault(); press("del"); }
+    else if(ev.key === "Enter"){ ev.preventDefault(); if(buf.length===4) submit(); }
+  }
+
+  if(pad) pad.addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("button[data-k]") : null;
+    if(b) press(b.getAttribute("data-k"));
+  });
+  document.addEventListener("keydown", onKey, true);
+  wrap.addEventListener("touchmove", function(e){ e.preventDefault(); }, {passive:false});
+  say("");
+  paint();
+})();
+</script>
+</body>
+</html>

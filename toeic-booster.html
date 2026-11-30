@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="토익부스터">
+<title>🚀 토익 단기 고득점 올인원 · 파트5 3초컷 · 패러프레이징 · 75분 페이스</title>
+<style>
+  :root{
+    --bg:#f8f9fa;
+    --card:#ffffff;
+    --ink:#18181b;
+    --ink-2:#3f3f46;
+    --muted:#6b6b74;
+    --faint:#9a9aa3;
+    --line:#e4e4e7;
+    --line-2:#d4d4d8;
+    --soft:#f1f1f4;
+    --soft-2:#fafafb;
+    --blue:#3b6fd4;
+    --blue-soft:#eef4fe;
+    --amber:#a9761a;
+    --amber-soft:#fdf7ea;
+    --teal:#2b7f6c;
+    --teal-soft:#eef8f5;
+    --violet:#6a55c8;
+    --violet-soft:#f4f2fe;
+    --rose:#b4345a;
+    --rose-soft:#fdf2f5;
+    --shadow:0 1px 2px rgba(24,24,27,.04), 0 8px 22px rgba(24,24,27,.05);
+    --radius:16px;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+    font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:20px 16px 76px}
+
+  /* ── 히어로 ── */
+  .hero{padding:2px 2px 0}
+  .kicker{margin:0 0 9px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:700}
+  h1{margin:0;font-size:28px;line-height:1.22;letter-spacing:-.035em;font-weight:800}
+  .lede{margin:11px 0 0;color:var(--muted);font-size:14.5px;max-width:56ch}
+  .metas{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .metas span{font-size:12px;color:#52525b;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+  /* ── 루틴 카드 ── */
+  .routine{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;
+    margin:18px 0 0;
+  }
+  .rt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;box-shadow:0 1px 2px rgba(24,24,27,.03)}
+  .rt-top{display:flex;align-items:center;gap:7px}
+  .rt-n{width:19px;height:19px;border-radius:6px;background:var(--soft);color:#52525b;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+  .rt b{font-size:13px;letter-spacing:-.01em}
+  .rt p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+
+  .noscript-note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:12.5px;color:var(--muted);margin:14px 0 0}
+  .noscript-note b{color:var(--ink-2)}
+
+  /* ── 툴바: 점프 앵커 / 탭 ── */
+  .toolbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(248,249,250,.94);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    padding:10px 0 9px;margin:16px 0 0;border-bottom:1px solid var(--line);
+  }
+  .jumpbar{display:flex;gap:6px;flex-wrap:wrap}
+  .jumpbar a{
+    flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:600;color:var(--ink-2);
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;
+  }
+  .jumpbar a:active{background:var(--soft)}
+  .tabs{display:none;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+  .tabs::-webkit-scrollbar{display:none}
+  .js-ready .tabs{display:flex}
+  .js-ready .jumpbar{display:none}
+  .tab{
+    flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:600;padding:8px 12px;border-radius:999px;
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;white-space:nowrap;
+  }
+  .tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tab .tabn{font-size:11px;font-weight:700;opacity:.55;margin-left:3px}
+  .tab[aria-selected="true"] .tabn{opacity:.85}
+
+  /* ── 섹션 ── */
+  .sec{margin:24px 0 0;scroll-margin-top:84px}
+  .js-ready .sec{display:none}
+  .js-ready .sec.is-active{display:block}
+  .sechead{margin:0 0 14px;padding:0 2px}
+  .sechead h2{margin:0;font-size:20px;letter-spacing:-.03em;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sechead p{margin:6px 0 0;font-size:13px;color:var(--muted);max-width:60ch}
+  .count{font-size:11.5px;font-weight:700;color:#52525b;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+
+  h3.subh{
+    margin:26px 0 10px;font-size:15.5px;font-weight:800;letter-spacing:-.02em;
+    display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:0 2px;
+  }
+  h3.subh:nth-of-type(1){margin-top:8px}
+  .subh-note{font-size:11.5px;font-weight:600;color:var(--faint);letter-spacing:0}
+  .lead-note{margin:-2px 0 12px;font-size:12.5px;color:var(--muted);padding:0 2px}
+
+  /* ── 도식 카드 ── */
+  .dgrid{display:grid;grid-template-columns:1fr;gap:11px}
+  @media (min-width:720px){.dgrid{grid-template-columns:1fr 1fr}}
+  .diag{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 13px 11px;margin:0;box-shadow:var(--shadow)}
+  .diag figcaption{font-size:13px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin:0 0 6px;display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+  .dno{font-size:10.5px;font-weight:800;color:#fff;background:var(--ink);border-radius:5px;width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;transform:translateY(-1px)}
+  .dnote{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .dnote b{font-weight:800;color:var(--ink)}
+  .dnote code{font-family:inherit;font-size:12px;font-weight:700;background:var(--soft);border-radius:4px;padding:1px 4px;color:var(--ink-2)}
+
+  svg.dx{width:100%;height:auto;display:block;overflow:visible}
+  .dx .bx{fill:#fff;stroke:#dcdde3;stroke-width:1.2}
+  .dx .bx-acc{fill:#f7f9fe;stroke:#c9d7f4}
+  .dx .bx-amb{fill:#fdfaf3;stroke:#ecdcbc}
+  .dx .bx-tea{fill:#f4fbf8;stroke:#c3e3d9}
+  .dx .bx-vio{fill:#f8f6fe;stroke:#d6cdf6}
+  .dx .bx-dash{fill:#fbfbfc;stroke:#c9ccd4;stroke-dasharray:4 4}
+  .dx .bt{font-size:11.5px;font-weight:700;fill:#18181b;text-anchor:middle}
+  .dx .bx-s{font-size:12.5px;font-weight:700;fill:#a1a1aa;text-anchor:middle}
+  .dx .ds{font-size:9px;fill:#7d7d87}
+  .dx .arw{stroke:#c9ccd4;stroke-width:1.4;fill:none}
+  .dx .arw.dash{stroke-dasharray:3 4}
+
+  /* ── 퀴즈 스코어 ── */
+  .quizbar{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:11px 13px;box-shadow:var(--shadow);margin:0 0 12px;
+  }
+  .qs{display:flex;align-items:baseline;gap:5px}
+  .qs-lab{font-size:11.5px;color:var(--muted);font-weight:600}
+  .qs strong{font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .qs-sub{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .qs-div{width:1px;height:20px;background:var(--line)}
+  .quizbar .spacer{flex:1 1 auto}
+  .ghost-btn{
+    display:none;font:inherit;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px;
+    border:1px solid var(--line);background:#fff;color:#52525b;cursor:pointer;
+  }
+  .js-ready .ghost-btn{display:inline-flex;align-items:center}
+  .quizbar .qnote{flex:1 1 100%;font-size:11.5px;color:var(--faint);margin:0}
+  .js-ready .quizbar .qnote{display:none}
+
+  /* ── 문제 카드 ── */
+  .qlist{display:grid;gap:11px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 13px 12px;box-shadow:var(--shadow)}
+  .qtop{display:flex;align-items:center;gap:7px;margin:0 0 8px;flex-wrap:wrap}
+  .qno{font-size:11.5px;font-weight:800;color:#fff;background:var(--ink);border-radius:6px;padding:2px 7px;letter-spacing:.02em}
+  .qbadge{font-size:11px;font-weight:700;color:#52525b;background:var(--soft);border-radius:6px;padding:2px 7px}
+  .qstem{margin:0;font-size:15px;line-height:1.55;letter-spacing:-.01em}
+  .qstem .bl{font-weight:800;color:var(--blue);letter-spacing:.04em}
+  .opts{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+  @media (min-width:560px){.opts{grid-template-columns:1fr 1fr}}
+  .opt{
+    width:100%;display:flex;align-items:center;gap:9px;font:inherit;font-size:14.5px;text-align:left;
+    padding:9px 11px;border:1px solid var(--line);background:#fff;border-radius:10px;color:var(--ink);
+    cursor:pointer;transition:background .15s,border-color .15s;
+  }
+  .opt .ol{
+    width:20px;height:20px;flex:0 0 auto;border-radius:6px;background:var(--soft);color:#52525b;
+    font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .js-ready .opt:hover{border-color:var(--line-2);background:var(--soft-2)}
+  .opt.correct{border-color:#b7ddc9;background:#f2fbf6}
+  .opt.correct .ol{background:var(--teal);color:#fff}
+  .opt.wrong{border-color:#f0c2cb;background:#fdf4f6}
+  .opt.wrong .ol{background:var(--rose);color:#fff}
+  .q.answered .opt{cursor:default}
+  .q.answered .opt.locked:not(.correct):not(.wrong){opacity:.6}
+
+  .qpoint{
+    margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-2);
+    background:var(--blue-soft);border:1px solid #dbe7fb;border-radius:10px;padding:8px 10px;
+  }
+  .qpoint .k{font-weight:800;color:var(--blue);margin-right:6px;font-size:11.5px}
+  .qpoint b{color:var(--ink)}
+
+  .qans{margin:9px 0 0;border-top:1px dashed var(--line-2);padding-top:9px}
+  .js-ready .qans{display:none}
+  .js-ready .q.revealed .qans{display:block}
+  .qres{margin:0;font-size:12.5px;font-weight:700;color:var(--teal);line-height:1.5}
+  .qex{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+  .qmark{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:auto;letter-spacing:.01em}
+  .qmark.yes{background:#e9f7f1;color:#1f6b5a}
+  .qmark.no{background:#fbeef2;color:var(--rose)}
+
+  /* 3초 타이머 버튼 */
+  .qclock{
+    display:none;align-items:center;gap:6px;font:inherit;font-size:11.5px;font-weight:700;
+    padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#52525b;
+    cursor:pointer;margin-left:auto;font-variant-numeric:tabular-nums;
+  }
+  .js-ready .qclock{display:inline-flex}
+  .qmark + .qclock{margin-left:6px}
+  .qclock .clockface{font-size:12px;font-weight:800;color:var(--ink);min-width:24px;text-align:right}
+  .qclock .clocklab{font-size:10.5px;color:var(--faint)}
+  .q.timing .qclock{border-color:#c9d7f4;background:var(--blue-soft)}
+  .q.timing .qclock .clockface{color:var(--blue)}
+  .q.overtime .qclock{border-color:#f0c2cb;background:var(--rose-soft)}
+  .q.overtime .qclock .clockface{color:var(--rose)}
+  .q.fast .qclock{border-color:#b7ddc9;background:#f2fbf6}
+  .q.fast .qclock .clockface{color:var(--teal)}
+  .q.slow .qclock .clockface{color:var(--muted)}
+
+  /* ── LC 카드 ── */
+  .lclist{display:grid;gap:10px}
+  @media (min-width:760px){.lclist{grid-template-columns:1fr 1fr}}
+  .lc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px;box-shadow:var(--shadow)}
+  .lc-head{display:flex;align-items:center;gap:8px;margin:0 0 9px}
+  .lc-no{font-size:11px;font-weight:800;color:var(--faint);font-variant-numeric:tabular-nums}
+  .lc-type{font-size:11px;font-weight:700;color:#52525b;background:var(--soft);border-radius:6px;padding:2px 7px}
+  .bubble{margin:0 0 7px;padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:var(--soft-2)}
+  .bubble.bq{border-left:3px solid #cfd2da}
+  .bubble.ba{border-left:3px solid #a9c6f2;background:#fbfdff}
+  .bub-row{display:flex;align-items:flex-start;gap:9px}
+  .who{font-size:10px;font-weight:800;color:#fff;background:#b9bcc6;border-radius:5px;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:3px}
+  .bubble.ba .who{background:var(--blue)}
+  .bub-text{margin:0;font-size:14px;line-height:1.5;flex:1 1 auto;letter-spacing:-.005em}
+  .bubble.ba .bub-text{font-weight:600}
+
+  .say{
+    display:none;width:28px;height:28px;flex:0 0 auto;align-items:center;justify-content:center;
+    border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;line-height:1;
+    cursor:pointer;padding:0;margin-top:-1px;
+  }
+  .js-ready .say{display:inline-flex}
+  .say:active{background:var(--soft)}
+
+  .tip,.trap{margin:6px 0 0;font-size:12px;line-height:1.5;padding-left:2px}
+  .tip{color:var(--ink-2)}
+  .trap{color:#8a5a68}
+  .tip .k,.trap .k{font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+  .tip .k{background:var(--teal-soft);color:#1f6b5a}
+  .trap .k{background:var(--rose-soft);color:var(--rose)}
+
+  /* ── 패러프레이징 쌍 ── */
+  .pairs{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  @media (min-width:700px){.pairs{grid-template-columns:1fr 1fr}}
+  .pair{
+    display:grid;grid-template-columns:1fr 44px 1fr;gap:6px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 11px;
+  }
+  .p-from{min-width:0;font-size:13.5px;font-weight:800;letter-spacing:-.01em;text-align:right;line-height:1.35}
+  .p-to{min-width:0;font-size:13px;font-weight:600;color:#1f6b5a;line-height:1.35}
+  .parrow{width:100%;height:auto;display:block}
+  .parrow path{stroke:#c9ccd4;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  .tipcard{
+    margin:12px 0 0;background:#fff;border:1px solid var(--line);border-left:3px solid var(--blue);
+    border-radius:12px;padding:11px 13px;font-size:12.5px;color:var(--ink-2);line-height:1.6;
+  }
+  .tipcard b{font-weight:800}
+
+  /* ── 시간 배분 차트 ── */
+  .chartcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px;box-shadow:var(--shadow)}
+  svg.pace{width:100%;height:auto;display:block;max-width:720px;margin:0 auto}
+  .pace .pnum{font-size:26px;font-weight:800;fill:#fff;text-anchor:middle}
+  .pace .pnum.dark{fill:#3f3f46}
+  .pace .tick{stroke:#d4d4d8;stroke-width:1.4}
+  .pace .tlabel{font-size:22px;fill:#8a8a94;text-anchor:middle}
+  .pace .tlabel.start{text-anchor:start}
+  .pace .tlabel.end{text-anchor:end}
+  .pace .mark{stroke:#b9bcc6;stroke-width:1.6;stroke-dasharray:5 5}
+  .legend{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-2)}
+  .legend li{display:inline-flex;align-items:center;white-space:nowrap}
+  @media (min-width:620px){
+    .pace .pnum{font-size:21px}
+    .pace .tlabel{font-size:14px}
+  }
+
+  .pacelist{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:7px}
+  .pacelist li{
+    display:grid;grid-template-columns:auto 1fr;gap:1px 10px;align-items:baseline;
+    padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--soft-2);
+  }
+  .pl-name{display:flex;align-items:center;font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+  .pl-num{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;text-align:right}
+  .pl-sig{grid-column:1 / -1;font-size:11.5px;color:var(--muted);margin-top:1px}
+  .dotc{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:1px}
+  .pace-note{margin:9px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+  .pace-note b{color:var(--ink-2)}
+
+  /* ── 타이머 ── */
+  .tm{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 14px 13px;box-shadow:var(--shadow)}
+  .tm-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .tm-title{font-size:12px;font-weight:800;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+  .tm-state{font-size:11px;font-weight:700;color:#52525b;background:var(--soft);border-radius:999px;padding:3px 9px}
+  .tm-clockwrap{text-align:center;margin:8px 0 10px}
+  .tm-clock{
+    font-size:56px;line-height:1.05;font-weight:800;letter-spacing:-.04em;
+    font-variant-numeric:tabular-nums;color:var(--ink);
+  }
+  .tm-clock.warn{color:var(--rose)}
+  .tm-clock.done{animation:flash .8s ease 2}
+  @keyframes flash{0%,100%{opacity:1}50%{opacity:.3}}
+  .tm-lab{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+  .tm-bar{height:8px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .tm-fill{height:100%;width:100%;background:linear-gradient(90deg,#a9c6f2,#3b6fd4);border-radius:999px;transition:width .25s linear}
+  .tm-fill.low{background:linear-gradient(90deg,#f0b7c6,#b4345a)}
+  .tm-segs{display:none;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+  .js-ready .tm-segs{display:flex}
+  .seg{
+    font:inherit;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px;
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;white-space:nowrap;
+  }
+  .seg[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tm-btns{display:none;gap:8px;margin:11px 0 0}
+  .js-ready .tm-btns{display:flex}
+  .tm-btn{
+    flex:1 1 0;font:inherit;font-size:14px;font-weight:700;padding:11px 12px;border-radius:12px;
+    border:1px solid var(--line-2);background:#fff;color:var(--ink-2);cursor:pointer;
+  }
+  .tm-btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+  .tm-btn:active{transform:translateY(1px)}
+  .tm-hint{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+  .tm-static{display:block;margin:12px 0 0;font-size:12px;color:var(--faint);line-height:1.55}
+  .js-ready .tm-static{display:none}
+
+  /* ── 함정 체크리스트 ── */
+  .traps-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px;box-shadow:var(--shadow)}
+  .tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+  .tp-head strong{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .tp-bar{height:8px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:0 0 11px}
+  .tp-fill{height:100%;width:0%;background:linear-gradient(90deg,#bfe6d8,#2b7f6c);border-radius:999px;transition:width .3s ease}
+  .traps{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  @media (min-width:720px){.traps{grid-template-columns:1fr 1fr}}
+  .trap-i{
+    display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);
+    border-radius:12px;background:var(--soft-2);cursor:pointer;position:relative;
+  }
+  .trapbox{position:absolute;left:11px;top:16px;width:1px;height:1px;opacity:0;pointer-events:none}
+  .tbox{
+    width:22px;height:22px;flex:0 0 auto;border:1.5px solid #cfd2da;border-radius:7px;background:#fff;
+    position:relative;transition:background .15s,border-color .15s;margin-top:1px;
+  }
+  .trapbox:checked + .tbox{background:var(--ink);border-color:var(--ink)}
+  .trapbox:checked + .tbox::after{
+    content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;
+    border:2px solid #fff;border-top:0;border-left:0;transform:rotate(40deg);
+  }
+  .trapbox:focus-visible + .tbox{box-shadow:0 0 0 3px #dbe7fb}
+  .tbody{flex:1 1 auto;min-width:0}
+  .tbody b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+  .tbody em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .trapbox:checked ~ .tbody{opacity:.55}
+  .tp-msg{margin:10px 0 0;font-size:12px;color:var(--faint);line-height:1.5}
+
+  /* ── 푸터 ── */
+  footer{margin:26px 0 0;padding:16px 2px 0;border-top:1px solid var(--line)}
+  footer p{margin:0;font-size:11.5px;color:var(--faint);line-height:1.6}
+
+  /* ── 하단 탭 ── */
+  .bottombar{display:none}
+  .js-ready .bottombar{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+    padding:7px 6px calc(7px + env(safe-area-inset-bottom));
+    justify-content:space-around;gap:4px;
+  }
+  .js-ready .wrap{padding-bottom:96px}
+  .btab{
+    flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:2px;
+    background:none;border:0;font:inherit;font-size:10.5px;font-weight:700;color:var(--faint);
+    padding:5px 4px;border-radius:10px;cursor:pointer;
+  }
+  .btab .bi{font-size:17px;line-height:1.1}
+  .btab[aria-current="page"]{color:var(--ink);background:var(--soft)}
+  @media (min-width:820px){
+    .js-ready .bottombar{display:none}
+    .js-ready .wrap{padding-bottom:76px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+  @media (max-width:360px){
+    h1{font-size:25px}
+    .tm-clock{font-size:48px}
+    .p-from,.p-to{font-size:12.5px}
+    .pair{grid-template-columns:1fr 34px 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">TOEIC · 단기 고득점 3종 세트</p>
+  <h1>🚀 토익 단기 고득점 올인원</h1>
+  <p class="lede">파트 5는 문장 구조로 3초 안에, 파트 2·7은 같은 말 바꿔 듣기로, RC는 75분 배분으로. 세 가지만 손에 붙으면 단기간 점수가 오릅니다.</p>
+  <div class="metas">
+    <span>구조 도식 6 · 문제 12</span>
+    <span>우회답변 10 · 짝 12</span>
+    <span>75분 타이머 · 함정 10</span>
+    <span>미리보기 전체 펼침</span>
+  </div>
+</header>
+
+<div class="routine">
+  <div class="rt">
+    <div class="rt-top"><span class="rt-n">1</span><b>아침 3분</b></div>
+    <p>구조 도식 6개만 눈으로 훑기. 외우지 말고 모양만 익히세요.</p>
+  </div>
+  <div class="rt">
+    <div class="rt-top"><span class="rt-n">2</span><b>점심 10분</b></div>
+    <p>12문제 3초 컷 연습. 틀린 문제의 도식 번호만 적어 두기.</p>
+  </div>
+  <div class="rt">
+    <div class="rt-top"><span class="rt-n">3</span><b>저녁 75분</b></div>
+    <p>실전 타이머 1회. 파트별로 어디서 밀렸는지 확인.</p>
+  </div>
+</div>
+
+<noscript>
+  <div class="noscript-note">
+    📖 <b>지금은 미리보기 모드예요.</b> 세 섹션이 모두 아래로 펼쳐져 있습니다 — 위의 점프 링크로 이동하세요.
+    Safari에서 열면 탭 전환, 퀴즈 채점·3초 타이머, 영어 발음 듣기, 75분 타이머, 함정 체크 저장이 켜집니다.
+  </div>
+</noscript>
+
+<div class="toolbar">
+  <nav class="jumpbar" aria-label="섹션 바로가기">
+    <a href="#part5">⚡ 파트 5 · 3초 컷</a>
+    <a href="#part27">🔄 파트 2·7 패러프레이징</a>
+    <a href="#timer">⏱ RC 75분 · 함정</a>
+  </nav>
+  <div class="tabs" role="tablist" aria-label="학습 탭">
+    <button type="button" class="tab" role="tab" data-goto="part5" aria-controls="part5" aria-selected="true">⚡ 파트 5</button>
+    <button type="button" class="tab" role="tab" data-goto="part27" aria-controls="part27" aria-selected="false">🔄 파트 2·7</button>
+    <button type="button" class="tab" role="tab" data-goto="timer" aria-controls="timer" aria-selected="false">⏱ 75분</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ══════════════════ 탭 1 : 파트 5 ══════════════════ -->
+<section class="sec is-active" id="part5" data-cat="p5" aria-labelledby="h-part5">
+  <div class="sechead">
+    <h2 id="h-part5">⚡ 파트 5 · 3초 컷 <span class="count">도식 6 · 문제 12</span></h2>
+    <p>빈칸 앞 한 단어, 뒤 한 단어만 보고 구조로 찍습니다. 해석은 검토용이고, 실전에서는 모양이 먼저 보여야 합니다.</p>
+  </div>
+
+  <h3 class="subh">1. 6대 문장 구조 도식 <span class="subh-note">빈칸 자리 = 블록 자리</span></h3>
+
+  <div class="dgrid">
+
+    <figure class="diag">
+      <figcaption><span class="dno">1</span>전치사 + (관사) + 명사</figcaption>
+      <svg class="dx" viewBox="0 0 340 74" role="img" aria-label="전치사 다음에 관사와 명사가 차례로 오는 구조">
+        <rect class="bx bx-acc" x="8" y="6" width="96" height="34" rx="9"></rect>
+        <text class="bt" x="56" y="28">전치사</text>
+        <text class="bx-s" x="107" y="28">+</text>
+        <rect class="bx" x="118" y="6" width="88" height="34" rx="9"></rect>
+        <text class="bt" x="162" y="28">(관사)</text>
+        <text class="bx-s" x="213" y="28">+</text>
+        <rect class="bx bx-acc" x="224" y="6" width="108" height="34" rx="9"></rect>
+        <text class="bt" x="278" y="28">명사</text>
+        <text class="ds" x="8" y="62">by · before · despite · during + 명사(구)</text>
+      </svg>
+      <p class="dnote">빈칸 앞에 전치사가 있으면 뒤는 반드시 <code>명사(구)</code>. 절이 오면 전치사가 아니라 접속사입니다.</p>
+    </figure>
+
+    <figure class="diag">
+      <figcaption><span class="dno">2</span>주어 + 조동사 + 동사원형</figcaption>
+      <svg class="dx" viewBox="0 0 340 74" role="img" aria-label="주어 다음에 조동사, 그 뒤에 동사원형이 오는 구조">
+        <rect class="bx" x="8" y="6" width="96" height="34" rx="9"></rect>
+        <text class="bt" x="56" y="28">주어</text>
+        <text class="bx-s" x="107" y="28">+</text>
+        <rect class="bx" x="118" y="6" width="96" height="34" rx="9"></rect>
+        <text class="bt" x="166" y="28">조동사</text>
+        <text class="bx-s" x="221" y="28">+</text>
+        <rect class="bx bx-amb" x="232" y="6" width="100" height="34" rx="9"></rect>
+        <text class="bt" x="282" y="28">동사원형</text>
+        <text class="ds" x="8" y="62">will · must · can · should + 동사원형 (s·ed 금지)</text>
+      </svg>
+      <p class="dnote">조동사 뒤에는 <code>동사원형</code>만. <code>will implemented</code>는 형태가 보이면 바로 오답 처리.</p>
+    </figure>
+
+    <figure class="diag">
+      <figcaption><span class="dno">3</span>접속사 + S + V &nbsp;vs&nbsp; 전치사 + 명사</figcaption>
+      <svg class="dx" viewBox="0 0 340 86" role="img" aria-label="절이 오면 접속사, 명사구가 오면 전치사">
+        <rect class="bx" x="8" y="6" width="38" height="26" rx="7"></rect>
+        <text class="bt" x="27" y="23" style="font-size:10.5px">절</text>
+        <rect class="bx bx-tea" x="54" y="6" width="166" height="26" rx="7"></rect>
+        <text class="bt" x="137" y="23">접속사 + S + V</text>
+        <text class="ds" x="232" y="23">although it rained</text>
+
+        <path class="arw dash" d="M54 40 H322"></path>
+
+        <rect class="bx" x="8" y="52" width="38" height="26" rx="7"></rect>
+        <text class="bt" x="27" y="69" style="font-size:10.5px">구</text>
+        <rect class="bx bx-amb" x="54" y="52" width="166" height="26" rx="7"></rect>
+        <text class="bt" x="137" y="69">전치사 + 명사(구)</text>
+        <text class="ds" x="232" y="69">despite the rain</text>
+      </svg>
+      <p class="dnote">빈칸 뒤가 <code>주어+동사</code>면 접속사(although·because·while), <code>명사</code>면 전치사(despite·because of·during).</p>
+    </figure>
+
+    <figure class="diag">
+      <figcaption><span class="dno">4</span>be + 부사 + p.p. / 형용사</figcaption>
+      <svg class="dx" viewBox="0 0 340 74" role="img" aria-label="be동사와 분사 사이에는 부사가 온다">
+        <rect class="bx" x="8" y="6" width="56" height="34" rx="9"></rect>
+        <text class="bt" x="36" y="28">be</text>
+        <text class="bx-s" x="69" y="28">+</text>
+        <rect class="bx bx-vio" x="80" y="6" width="92" height="34" rx="9"></rect>
+        <text class="bt" x="126" y="28">부사</text>
+        <text class="bx-s" x="177" y="28">+</text>
+        <rect class="bx" x="188" y="6" width="144" height="34" rx="9"></rect>
+        <text class="bt" x="260" y="28">p.p. / 형용사</text>
+        <text class="ds" x="8" y="62">is fully approved · was unanimously accepted</text>
+      </svg>
+      <p class="dnote">be동사와 p.p.·형용사 <b>사이</b>는 부사 자리. 형용사(full)를 넣으면 형태 오답입니다.</p>
+    </figure>
+
+    <figure class="diag">
+      <figcaption><span class="dno">5</span>빈칸 뒤 불완전 / 완전 판별</figcaption>
+      <svg class="dx" viewBox="0 0 340 96" role="img" aria-label="빈칸 뒤가 불완전하면 who, 완전하면 whose">
+        <defs>
+          <marker id="arw5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#c9ccd4"></path>
+          </marker>
+        </defs>
+        <rect class="bx bx-acc" x="8" y="6" width="146" height="28" rx="8"></rect>
+        <text class="bt" x="81" y="24">빈칸 뒤 불완전</text>
+        <path class="arw" d="M158 20 H192" marker-end="url(#arw5)"></path>
+        <rect class="bx" x="198" y="6" width="134" height="28" rx="8"></rect>
+        <text class="bt" x="265" y="24">who · which</text>
+
+        <rect class="bx bx-tea" x="8" y="46" width="146" height="28" rx="8"></rect>
+        <text class="bt" x="81" y="64">빈칸 뒤 완전</text>
+        <path class="arw" d="M158 60 H192" marker-end="url(#arw5)"></path>
+        <rect class="bx" x="198" y="46" width="134" height="28" rx="8"></rect>
+        <text class="bt" x="265" y="64">whose · what</text>
+
+        <text class="ds" x="8" y="90">불완전 = 주어·목적어가 빠짐 / 완전 = 성분이 다 있음</text>
+      </svg>
+      <p class="dnote">선행사가 사람이면 who, 사물이면 which. 뒤에 <code>명사</code>가 오면 whose, <code>절 전체</code>를 받으면 what. <b>복합관계사</b>(whoever·whatever·whenever)는 <b>선행사 없이</b> 명사절·부사절을 이끕니다.</p>
+    </figure>
+
+    <figure class="diag">
+      <figcaption><span class="dno">6</span>수일치 : 핵심 주어 — (전치사구) — 동사</figcaption>
+      <svg class="dx" viewBox="0 0 340 74" role="img" aria-label="주어와 동사 사이의 전치사구는 괄호로 묶어 무시한다">
+        <rect class="bx bx-acc" x="8" y="8" width="104" height="32" rx="8"></rect>
+        <text class="bt" x="60" y="28">핵심 주어</text>
+        <text class="ds" x="118" y="28" style="font-size:11px">—</text>
+        <rect class="bx bx-dash" x="130" y="8" width="118" height="32" rx="8"></rect>
+        <text class="bt" x="189" y="28">(전치사구)</text>
+        <text class="ds" x="254" y="28" style="font-size:11px">—</text>
+        <rect class="bx bx-amb" x="264" y="8" width="68" height="32" rx="8"></rect>
+        <text class="bt" x="298" y="28">동사</text>
+        <text class="ds" x="8" y="62">The results (of the survey) indicate …</text>
+      </svg>
+      <p class="dnote">주어 뒤 <code>of·for·in</code> 구는 괄호로 지우고 남은 명사에 동사를 맞춥니다. each·every·one of는 단수.</p>
+    </figure>
+
+  </div>
+
+  <h3 class="subh">2. 실전 빈출 12문제 <span class="subh-note">Safari: 눌러서 채점 · 3초 컷 연습</span></h3>
+
+  <div class="quizbar">
+    <div class="qs"><span class="qs-lab">정답</span><strong id="scoreOk">0</strong><span class="qs-sub">/ 12</span></div>
+    <div class="qs-div"></div>
+    <div class="qs"><span class="qs-lab">3초 컷</span><strong id="scoreFast">0</strong></div>
+    <div class="qs-div"></div>
+    <div class="qs"><span class="qs-lab">푼 문제</span><strong id="scoreDone">0</strong></div>
+    <span class="spacer"></span>
+    <button type="button" class="ghost-btn" id="quizReset">초기화</button>
+    <p class="qnote">미리보기에서는 정답과 해설이 그대로 보입니다. Safari에서 누르면 채점과 3초 타이머가 켜집니다.</p>
+  </div>
+
+  <div class="qlist">
+
+    <article class="q" data-q="1" data-answer="B">
+      <div class="qtop">
+        <span class="qno">Q1</span><span class="qbadge">전치사 · 기한</span>
+        <button type="button" class="qclock" aria-label="3초 컷 타이머 시작"><span class="clockface">3.0</span><span class="clocklab">3초</span></button>
+      </div>
+      <p class="qstem">All employees must submit their expense reports <span class="bl">_____</span> Friday.</p>
+      <ul class="opts">
+        <li><button type="button" class="opt" data-opt="A"><span class="ol">A</span><span class="ot">until</span></button></li>
+        <li><button type="button" class="opt" data-opt="B"><span class="ol">B</span><span class="ot">by</span></button></li>
+        <li><button type="button" class="opt" data-opt="C"><span class="ol">C</span><span class="ot">since</span></button></li>
+        <li><button type="button" class="opt" data-opt="D"><span class="ol">D</span><span class="ot">during</span></button></li>
+      </ul>
+      <p class="qpoint"><span class="k">3초 컷</span>완료 <b>기한</b> = <b>by</b>. until은 상태가 계속될 때만.</p>
+      <div class="qans">
+        <p class="qres">정답 B · by Friday (금요일까지)</p>
+        <p class="qex">해석: 모든 직원은 금요일까지 경비 보고서를 제출해야 한다. submit처럼 한 번에 끝나는 동작에는 완료 기한 by를 쓰고, until은 '그때까지 계속되는 상태'와 짝을 이룹니다.</p>
+      </div>
+    </article>
+
+    <article class="q" data-q="2" data-answer="B">
+      <div class="qtop">
+        <span class="qno">Q2</span><span class="qbadge">접속사 vs 전치사</span>
+        <button type="button" class="qclock" aria-label="3초 컷 타이머 시작"><span class="clockface">3.0</span><span class="clocklab">3초</span></button>
+      </div>
+      <p class="qstem"><span class="bl">_____</span> the renovation is completed, the office will remain closed.</p>
+      <ul class="opts">
+        <li><button type="button" class="opt" data-opt="A"><span class="ol">A</span><span class="ot">During</span></button></li>
+        <li><button type="button" class="opt" data-opt="B"><span class="ol">B</span><span class="ot">Until</span></button></li>
+        <li><button type="button" class="opt" data-opt="C"><span class="ol">C</span><span class="ot">Despite</span></button></li>
+        <li><button type="button" class="opt" data-opt="D"><span class="ol">D</span><span class="ot">Because of</span></button></li>
+      </ul>
+      <p class="qpoint"><span class="k">3초 컷</span>빈칸 뒤가 <b>완전한 절</b>(the renovation is completed) → 접속사.</p>
+      <div class="qans">
+        <p class="qres">정답 B · Until (보수가 끝날 때까지)</p>
+        <p class="qex">해석: 보수가 완료될 때까지 사무실은 문을 닫는다. 빈칸 뒤에 주어+동사가 온전히 있으므로 접속사가 필요하고, during·despite·because of는 모두 명사만 받는 전치사입니다.</p>
+      </div>
+    </article>
+
+    <article class="q" data-q="3" data-answer="B">
+      <div class="qtop">
+        <span class="qno">Q3</span><span class="qbadge">be + 부사 + 형용사</span>
+        <button type="button" class="qclock" aria-label="3초 컷 타이머 시작"><span class="clockface">3.0</span><span class="clocklab">3초</span></button>
+      </div>
+      <p class="qstem">The new model is <span class="bl">_____</span> compatible with most older devices.</p>
+      <ul class="opts">
+        <li><button type="button" class="opt" data-opt="A"><span class="ol">A</span><span class="ot">full</span></button></li>
+        <li><button type="button" class="opt" data-opt="B"><span class="ol">B</span><span class="ot">fully</span></button></li>
+        <li><button type="button" class="opt" data-opt="C"><span class="ol">C</span><span class="ot">fullness</span></button></li>
+        <li><button type="button" class="opt" data-opt="D"><span class="ol">D</span><span class="ot">fullest</span></button></li>
+      </ul>
+      <p class="qpoint"><span class="k">3초 컷</span>형용사(compatible)를 꾸미는 자리 → <b>부사</b>.</p>
+      <div class="qans">
+        <p class="qres">정답 B · fully (완전히 호환되는)</p>
+        <p class="qex">해석: 새 모델은 대부분의 구형 기기와 완전히 호환된다. be동사 뒤 형용사 compatible을 수식하는 자리이므로 부사 fully가 필요합니다. full은 형용사라 명사를 꾸밉니다.</p>
+      </div>
+    </article>
+
+    <article class="q" data-q="4" data-answer="A">
+      <div class="qtop">
+        <span class="qno">Q4</span><span class="qbadge">관계대명사 주격</span>
+        <button type="button" class="qclock" aria-label="3초 컷 타이머 시작"><span class="clockface">3.0</span><span class="clocklab">3초</span></button>
+      </div>
+      <p class="qstem">Ms. Tanaka, <span class="bl">_____</span> has managed the Osaka branch for ten years, will retire next month.</p>
+      <ul class="opts">
+        <li><button type="button" class="opt" data-opt="A"><span class="ol">A</span><span class="ot">who</span></button></li>
+        <li><button type="button" class="opt" data-opt="B"><span class="ol">B</span><span class="ot">which</span></button></li>
+        <li><button type="button" class="opt" data-opt="C"><span class="ol">C</span><span class="ot">whose</span></button></li>
+        <li><button type="button" class="opt" data-opt="D"><span class="ol">D</span><span class="ot">what</span></button></li>
+      </ul>
+      <p class="qpoint"><span class="k">3초 컷</span>선행사 <b>사람</b> + 뒤에 <b>동사</b>(has managed) → 주격 who.</p>
+      <div class="qans">
+        <p class="qres">정답 A · who</p>
+        <p class="qex">해석: 다나카 씨는 오사카 지점을 10년간 맡아 왔으며 다음 달 은퇴한다. 선행사가 사람이고 빈칸 뒤에 주어가 없으므로 주격 관계대명사 who입니다. which는 사물, whose는 소유격입니다.</p>
+      </div>
+    </article>
+
+    <article class="q" data-q="5" data-answer="B">
+      <div class="qtop">
+        <span class="qno">Q5</span><span class="qbadge">관계대명사 · 사물</span>
+        <button type="button" class="qclock" aria-label="3초 컷 타이머 시작"><span class="clockface">3.0</span><span class="clocklab">3초</span></button>
+      </div>
+      <p class="qstem">The shipment, <span class="bl">_____</span> arrived two days late, was still in perfect condition.</p>
+      <ul class="opts">
+        <li><button type="button" class="opt" data-opt="A"><span class="ol">A</span><span class="ot">who</span></button></li>
+        <li><button type="button" class="opt" data-opt="B"><span class="ol">B</span><span class="ot">which</span></button></li>
+        <li><button type="button" class="opt" data-opt="C"><span class="ol">C</span><span class="ot">whose</span></button></li>
+        <li><button type="button" class="opt" data-opt="D"><span class="ol">D</span><span class="ot">what</span></button></li>
+      </ul>
+      <p class="qpoint"><span class="k">3초 컷</span>선행사 shipment(<b>사물</b>) + 뒤에 동사 → which.</p>
+      <div class="qans">
+        <p class="qres">정답 B · which</p>
+        <p class="qex">해석: 그 화물은 이틀 늦게 도착했지만 여전히 완벽한 상태였다. 선행사가 사물이고 뒤에 주어가 빠져 있으므로 which입니다. what은 선행사를 포함하므로 콤마 뒤에서 쓰지 않습니다.</p>
+      </div>
+    </article>
+
+    <article class="q" data-q="6" data-answer="B">
+      <div class="qtop">
+        <span class="qno">Q6</span><span class="qbadge">수일치 · each of</span>
+        <button type="button" class="qclock" aria-label="3초 컷 타이머 시작"><span class="clockface">3.0</span><span class="clocklab">3초</span></button>
+      </div>
+      <p class="qstem">Each of the applicants <span class="bl">_____</span> required to submit two reference letters.</p>
+      <ul class="opts">
+        <li><button type="button" class="opt" data-opt="A"><span class="ol">A</span><span class="ot">are</span></button></li>
+        <li><button type="button" class="opt" data-opt="B"><span class="ol">B</span><span class="ot">is</span></button></li>
+        <li><button type="button" class="opt" data-opt="C"><span class="ol">C</span><span class="ot">were</span></button></li>
+        <li><button type="button" class="opt" data-opt="D"><span class="ol">D</span><span class="ot">have been</span></button></li>
+      </ul>
+      <p class="qpoint"><span class="k">3초 컷</span>Each of + 복수명사 → 주어는 <b>Each</b> → 단수동사.</p>
+      <div class="qans">
+        <p class="qres">정답 B · is</p>
+        <p class="qex">해석: 지원자 각자는 추천서 두 통을 제출해야 한다. of the applicants는 괄호로 지우면 남는 주어는 Each이므로 단수동사 is가 맞습니다.</p>
+      </div>
+    </article>
+
+    <article class="q" data-q="7" data-answer="B">
+      <div class="qtop">
+        <span class="qno">Q7</span><span class="qbadge">to부정사 · 동사원형</span>
+        <button type="button" class="qclock" aria-label="3초 컷 타이머 시작"><span class="clockface">3.0</span><span class="clocklab">3초</span></button>
+      </div>
+      <p class="qstem">The company plans to <span class="bl">_____</span> a new safety policy next quarter.</p>
+      <ul class="opts">
+        <li><button type="button" class="opt" data-opt="A"><span class="ol">A</span><span class="ot">implementation</span></button></li>
+        <li><button type="button" class="opt" data-opt="B"><span class="ol">B</span><span class="ot">implement</span></button></li>
+        <li><button type="button" class="opt" data-opt="C"><span class="ol">C</span><span class="ot">implemental</span></button></li>
+        <li><button type="button" class="opt" data-opt="D"><span class="ol">D</span><span class="ot">implementing</span></button></li>
+      </ul>
+      <p class="qpoint"><span class="k">3초 컷</span>to 뒤 = <b>동사원형</b> implement. 뒤에 목적어(a new policy)가 온다.</p>
+      <div class="qans">
+        <p class="qres">정답 B · implement</p>
+        <p class="qex">해석: 회사는 다음 분기에 새 안전 정책을 시행할 계획이다. plans to 뒤에는 동사원형이 오고, 빈칸 뒤에 목적어가 있으므로 타동사 implement가 맞습니다.</p>
+      </div>
+    </article>
+
+    <article class="q" data-q="8" data-answer="A">
+      <div class="qtop">
+        <span class="qno">Q8</span><span class="qbadge">조건 부사절 시제</span>
+        <button type="button" class="qclock" aria-label="3초 컷 타이머 시작"><span class="clockface">3.0</span><span class="clocklab">3초</span></button>
+      </div>
+      <p class="qstem">Please contact the front desk if you <span class="bl">_____</span> any assistance during your stay.</p>
+      <ul class="opts">
+        <li><button type="button" class="opt" data-opt="A"><span class="ol">A</span><span class="ot">require</span></button></li>
+        <li><button type="button" class="opt" data-opt="B"><span class="ol">B</span><span class="ot">required</span></button></li>
+        <li><button type="button" class="opt" data-opt="C"><span class="ol">C</span><span class="ot">will require</span></button></li>
+        <li><button type="button" class="opt" data-opt="D"><span class="ol">D</span><span class="ot">requiring</span></button></li>
+      </ul>
+      <p class="qpoint"><span class="k">3초 컷</span>if 절 안에서는 미래 의미라도 <b>현재시제</b>.</p>
+      <div class="qans">
+        <p class="qres">정답 A · require</p>
+        <p class="qex">해석: 숙박 중 도움이 필요하면 프런트에 연락하세요. 조건·시간 부사절(if, when, before)에서는 미래의 일을 현재시제로 씁니다. will require는 이 자리에 오지 않습니다.</p>
+      </div>
+    </article>
+
+    <article class="q" data-q="9" data-answer="B">
+      <div class="qtop">
+        <span class="qno">Q9</span><span class="qbadge">수동태 be + p.p.</span>
+        <button type="button" class="qclock" aria-label="3초 컷 타이머 시작"><span class="clockface">3.0</span><span class="clocklab">3초</span></button>
+      </div>
+      <p class="qstem">The conference room is <span class="bl">_____</span> for maintenance until Thursday.</p>
+      <ul class="opts">
+        <li><button type="button" class="opt" data-opt="A"><span class="ol">A</span><span class="ot">occupy</span></button></li>
+        <li><button type="button" class="opt" data-opt="B"><span class="ol">B</span><span class="ot">occupied</span></button></li>
+        <li><button type="button" class="opt" data-opt="C"><span class="ol">C</span><span class="ot">occupying</span></button></li>
+        <li><button type="button" class="opt" data-opt="D"><span class="ol">D</span><span class="ot">occupation</span></button></li>
+      </ul>
+      <p class="qpoint"><span class="k">3초 컷</span>회의실은 '점유되는' 대상 → <b>be + p.p.</b></p>
+      <div class="qans">
+        <p class="qres">정답 B · occupied</p>
+        <p class="qex">해석: 회의실은 목요일까지 정비로 사용할 수 없다. 주어가 동작을 하는 쪽이 아니라 당하는 쪽이므로 수동태 is occupied가 맞습니다.</p>
+      </div>
+    </article>
+
+    <article class="q" data-q="10" data-answer="C">
+      <div class="qtop">
+        <span class="qno">Q10</span><span class="qbadge">불가산 명사</span>
+        <button type="button" class="qclock" aria-label="3초 컷 타이머 시작"><span class="clockface">3.0</span><span class="clocklab">3초</span></button>
+      </div>
+      <p class="qstem">We received very <span class="bl">_____</span> information about the schedule change.</p>
+      <ul class="opts">
+        <li><button type="button" class="opt" data-opt="A"><span class="ol">A</span><span class="ot">few</span></button></li>
+        <li><button type="button" class="opt" data-opt="B"><span class="ol">B</span><span class="ot">many</span></button></li>
+        <li><button type="button" class="opt" data-opt="C"><span class="ol">C</span><span class="ot">little</span></button></li>
+        <li><button type="button" class="opt" data-opt="D"><span class="ol">D</span><span class="ot">several</span></button></li>
+      </ul>
+      <p class="qpoint"><span class="k">3초 컷</span>information은 <b>불가산</b> → little. few·many·several은 가산 복수.</p>
+      <div class="qans">
+        <p class="qres">정답 C · little (거의 없는)</p>
+        <p class="qex">해석: 우리는 일정 변경에 관한 정보를 거의 받지 못했다. information은 셀 수 없는 명사라 a/an도 복수형도 없고, little로 수량을 표현합니다.</p>
+      </div>
+    </article>
+
+    <article class="q" data-q="11" data-answer="B">
+      <div class="qtop">
+        <span class="qno">Q11</span><span class="qbadge">Despite + 명사</span>
+        <button type="button" class="qclock" aria-label="3초 컷 타이머 시작"><span class="clockface">3.0</span><span class="clocklab">3초</span></button>
+      </div>
+      <p class="qstem"><span class="bl">_____</span> the heavy rain, the outdoor ceremony was held as scheduled.</p>
+      <ul class="opts">
+        <li><button type="button" class="opt" data-opt="A"><span class="ol">A</span><span class="ot">Although</span></button></li>
+        <li><button type="button" class="opt" data-opt="B"><span class="ol">B</span><span class="ot">Despite</span></button></li>
+        <li><button type="button" class="opt" data-opt="C"><span class="ol">C</span><span class="ot">Because</span></button></li>
+        <li><button type="button" class="opt" data-opt="D"><span class="ol">D</span><span class="ot">However</span></button></li>
+      </ul>
+      <p class="qpoint"><span class="k">3초 컷</span>뒤가 <b>명사구</b>(the heavy rain) → Despite. <b>Despite of</b>는 틀린 형태.</p>
+      <div class="qans">
+        <p class="qres">정답 B · Despite</p>
+        <p class="qex">해석: 폭우에도 불구하고 야외 행사는 예정대로 열렸다. 빈칸 뒤가 명사구이므로 전치사 Despite가 오고, Although는 절을, However는 부사로 따로 쓰입니다.</p>
+      </div>
+    </article>
+
+    <article class="q" data-q="12" data-answer="B">
+      <div class="qtop">
+        <span class="qno">Q12</span><span class="qbadge">수일치 · 전치사구</span>
+        <button type="button" class="qclock" aria-label="3초 컷 타이머 시작"><span class="clockface">3.0</span><span class="clocklab">3초</span></button>
+      </div>
+      <p class="qstem">The results of the customer survey <span class="bl">_____</span> that most shoppers prefer online delivery.</p>
+      <ul class="opts">
+        <li><button type="button" class="opt" data-opt="A"><span class="ol">A</span><span class="ot">indicates</span></button></li>
+        <li><button type="button" class="opt" data-opt="B"><span class="ol">B</span><span class="ot">indicate</span></button></li>
+        <li><button type="button" class="opt" data-opt="C"><span class="ol">C</span><span class="ot">indicating</span></button></li>
+        <li><button type="button" class="opt" data-opt="D"><span class="ol">D</span><span class="ot">to indicate</span></button></li>
+      </ul>
+      <p class="qpoint"><span class="k">3초 컷</span>핵심 주어 <b>results</b>(복수) — (of the survey) 무시 → indicate.</p>
+      <div class="qans">
+        <p class="qres">정답 B · indicate</p>
+        <p class="qex">해석: 고객 설문 결과는 대부분의 구매자가 온라인 배송을 선호한다는 것을 보여 준다. of the customer survey는 주어를 꾸미는 전치사구일 뿐이므로 동사는 복수 주어 results에 맞춥니다.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══════════════════ 탭 2 : 파트 2 · 7 ══════════════════ -->
+<section class="sec" id="part27" data-cat="p27" aria-labelledby="h-part27">
+  <div class="sechead">
+    <h2 id="h-part27">🔄 파트 2 · 7 패러프레이징 <span class="count">LC 10 · RC 12쌍</span></h2>
+    <p>토익은 같은 말을 다르게 바꿔 냅니다. 정답은 질문의 단어를 반복하지 않습니다 — 이 두 목록이 그 규칙의 전부입니다.</p>
+  </div>
+
+  <h3 class="subh">1. LC 파트 2 · 우회답변 10선 <span class="subh-note">Safari: 🔊 질문·답변 듣기</span></h3>
+  <p class="lead-note">의문사 질문에는 '직접 답'보다 '상황으로 돌려 말하기'가 정답입니다. 동일어를 그대로 반복하는 보기는 대개 함정입니다.</p>
+
+  <div class="lclist">
+
+    <article class="lc">
+      <div class="lc-head"><span class="lc-no">01</span><span class="lc-type">Who · 사람</span></div>
+      <div class="bubble bq">
+        <div class="bub-row"><span class="who">Q</span><p class="bub-text">Who is leading the workshop this afternoon?</p><button type="button" class="say" data-say="Who is leading the workshop this afternoon?" aria-label="질문 듣기">🔊</button></div>
+      </div>
+      <div class="bubble ba">
+        <div class="bub-row"><span class="who">A</span><p class="bub-text">I haven't seen the final schedule yet.</p><button type="button" class="say" data-say="I haven't seen the final schedule yet." aria-label="답변 듣기">🔊</button></div>
+      </div>
+      <p class="tip"><span class="k">왜 정답</span>이름 대신 '일정을 아직 못 봤다'는 상황으로 돌려도 Who 질문의 답이 됩니다.</p>
+      <p class="trap"><span class="k">함정</span>"The workshop was very helpful." — workshop을 그대로 반복했지만 '누가'에 답하지 않음.</p>
+    </article>
+
+    <article class="lc">
+      <div class="lc-head"><span class="lc-no">02</span><span class="lc-type">When · 시점</span></div>
+      <div class="bubble bq">
+        <div class="bub-row"><span class="who">Q</span><p class="bub-text">When will the report be ready?</p><button type="button" class="say" data-say="When will the report be ready?" aria-label="질문 듣기">🔊</button></div>
+      </div>
+      <div class="bubble ba">
+        <div class="bub-row"><span class="who">A</span><p class="bub-text">Ask Sarah — she's handling it.</p><button type="button" class="say" data-say="Ask Sarah. She's handling it." aria-label="답변 듣기">🔊</button></div>
+      </div>
+      <p class="tip"><span class="k">왜 정답</span>시간을 말하는 대신 담당자에게 물어보라고 넘겨도 정답입니다.</p>
+      <p class="trap"><span class="k">함정</span>"Yes, I finished it last week." — When 질문은 Yes/No로 답하지 않습니다.</p>
+    </article>
+
+    <article class="lc">
+      <div class="lc-head"><span class="lc-no">03</span><span class="lc-type">Where · 장소</span></div>
+      <div class="bubble bq">
+        <div class="bub-row"><span class="who">Q</span><p class="bub-text">Where can I pick up my visitor badge?</p><button type="button" class="say" data-say="Where can I pick up my visitor badge?" aria-label="질문 듣기">🔊</button></div>
+      </div>
+      <div class="bubble ba">
+        <div class="bub-row"><span class="who">A</span><p class="bub-text">The front desk should have them.</p><button type="button" class="say" data-say="The front desk should have them." aria-label="답변 듣기">🔊</button></div>
+      </div>
+      <p class="tip"><span class="k">왜 정답</span>장소를 직접 말하지 않고 '거기 있다'는 존재 표현으로 우회했습니다.</p>
+      <p class="trap"><span class="k">함정</span>"It's a blue badge." — Where에 색·모양으로 답하면 오답입니다.</p>
+    </article>
+
+    <article class="lc">
+      <div class="lc-head"><span class="lc-no">04</span><span class="lc-type">Why · 이유</span></div>
+      <div class="bubble bq">
+        <div class="bub-row"><span class="who">Q</span><p class="bub-text">Why was the meeting moved to Friday?</p><button type="button" class="say" data-say="Why was the meeting moved to Friday?" aria-label="질문 듣기">🔊</button></div>
+      </div>
+      <div class="bubble ba">
+        <div class="bub-row"><span class="who">A</span><p class="bub-text">The director is out of town until Thursday.</p><button type="button" class="say" data-say="The director is out of town until Thursday." aria-label="답변 듣기">🔊</button></div>
+      </div>
+      <p class="tip"><span class="k">왜 정답</span>because를 쓰지 않고 상황(책임자가 출장 중)으로 이유를 설명했습니다.</p>
+      <p class="trap"><span class="k">함정</span>"In the large conference room." — 이유(Why)에 장소로 답하는 함정.</p>
+    </article>
+
+    <article class="lc">
+      <div class="lc-head"><span class="lc-no">05</span><span class="lc-type">How · 방법</span></div>
+      <div class="bubble bq">
+        <div class="bub-row"><span class="who">Q</span><p class="bub-text">How do I get to the train station from here?</p><button type="button" class="say" data-say="How do I get to the train station from here?" aria-label="질문 듣기">🔊</button></div>
+      </div>
+      <div class="bubble ba">
+        <div class="bub-row"><span class="who">A</span><p class="bub-text">It's about a ten-minute walk.</p><button type="button" class="say" data-say="It's about a ten-minute walk." aria-label="답변 듣기">🔊</button></div>
+      </div>
+      <p class="tip"><span class="k">왜 정답</span>경로를 나열하지 않고 거리·시간으로 답해도 How 질문의 답이 됩니다.</p>
+      <p class="trap"><span class="k">함정</span>"Yes, it's a new station." — How 질문에 Yes/No로 답하면 오답.</p>
+    </article>
+
+    <article class="lc">
+      <div class="lc-head"><span class="lc-no">06</span><span class="lc-type">Have you · 완료</span></div>
+      <div class="bubble bq">
+        <div class="bub-row"><span class="who">Q</span><p class="bub-text">Have you finished the inventory check?</p><button type="button" class="say" data-say="Have you finished the inventory check?" aria-label="질문 듣기">🔊</button></div>
+      </div>
+      <div class="bubble ba">
+        <div class="bub-row"><span class="who">A</span><p class="bub-text">I'm still working on it.</p><button type="button" class="say" data-say="I'm still working on it." aria-label="답변 듣기">🔊</button></div>
+      </div>
+      <p class="tip"><span class="k">왜 정답</span>Yes/No 대신 진행 상황을 말하는 것이 가장 흔한 우회 정답입니다.</p>
+      <p class="trap"><span class="k">함정</span>"The inventory was checked by Tom." — 내가 끝냈는지에 답하지 않습니다.</p>
+    </article>
+
+    <article class="lc">
+      <div class="lc-head"><span class="lc-no">07</span><span class="lc-type">Would you like me to · 제안</span></div>
+      <div class="bubble bq">
+        <div class="bub-row"><span class="who">Q</span><p class="bub-text">Would you like me to book the conference room?</p><button type="button" class="say" data-say="Would you like me to book the conference room?" aria-label="질문 듣기">🔊</button></div>
+      </div>
+      <div class="bubble ba">
+        <div class="bub-row"><span class="who">A</span><p class="bub-text">That would be great, thanks.</p><button type="button" class="say" data-say="That would be great, thanks." aria-label="답변 듣기">🔊</button></div>
+      </div>
+      <p class="tip"><span class="k">왜 정답</span>제안 수락은 'Sure' 대신 'That would be great'로도 충분합니다.</p>
+      <p class="trap"><span class="k">함정</span>"No, the room is on the third floor." — 수락·거절이 아닌 엉뚱한 정보.</p>
+    </article>
+
+    <article class="lc">
+      <div class="lc-head"><span class="lc-no">08</span><span class="lc-type">Do you know if · 확인</span></div>
+      <div class="bubble bq">
+        <div class="bub-row"><span class="who">Q</span><p class="bub-text">Do you know if the shipment arrived?</p><button type="button" class="say" data-say="Do you know if the shipment arrived?" aria-label="질문 듣기">🔊</button></div>
+      </div>
+      <div class="bubble ba">
+        <div class="bub-row"><span class="who">A</span><p class="bub-text">Let me check with the warehouse.</p><button type="button" class="say" data-say="Let me check with the warehouse." aria-label="답변 듣기">🔊</button></div>
+      </div>
+      <p class="tip"><span class="k">왜 정답</span>'모른다'고 말하지 않고 확인해 보겠다고 답해도 정답입니다.</p>
+      <p class="trap"><span class="k">함정</span>"Yes, I know him." — know만 듣고 '사람'으로 넘어가는 동일어 함정.</p>
+    </article>
+
+    <article class="lc">
+      <div class="lc-head"><span class="lc-no">09</span><span class="lc-type">How many · 수량</span></div>
+      <div class="bubble bq">
+        <div class="bub-row"><span class="who">Q</span><p class="bub-text">How many copies should we print?</p><button type="button" class="say" data-say="How many copies should we print?" aria-label="질문 듣기">🔊</button></div>
+      </div>
+      <div class="bubble ba">
+        <div class="bub-row"><span class="who">A</span><p class="bub-text">Fifty should be enough.</p><button type="button" class="say" data-say="Fifty should be enough." aria-label="답변 듣기">🔊</button></div>
+      </div>
+      <p class="tip"><span class="k">왜 정답</span>정확한 수 대신 '50부면 충분하다'는 어림 표현으로 답합니다.</p>
+      <p class="trap"><span class="k">함정</span>"At the print shop." — 수량(How many)에 장소로 답하는 함정.</p>
+    </article>
+
+    <article class="lc">
+      <div class="lc-head"><span class="lc-no">10</span><span class="lc-type">Could you · 요청</span></div>
+      <div class="bubble bq">
+        <div class="bub-row"><span class="who">Q</span><p class="bub-text">Could you send me the updated price list?</p><button type="button" class="say" data-say="Could you send me the updated price list?" aria-label="질문 듣기">🔊</button></div>
+      </div>
+      <div class="bubble ba">
+        <div class="bub-row"><span class="who">A</span><p class="bub-text">It's in your inbox now.</p><button type="button" class="say" data-say="It's in your inbox now." aria-label="답변 듣기">🔊</button></div>
+      </div>
+      <p class="tip"><span class="k">왜 정답</span>'보냈다'고 말하지 않고 결과(메일함에 있음)로 답하는 우회.</p>
+      <p class="trap"><span class="k">함정</span>"I could, but it's expensive." — could를 조동사 의미로만 듣는 함정.</p>
+    </article>
+
+  </div>
+
+  <h3 class="subh">2. RC 파트 7 · 단골 패러프레이징 12쌍 <span class="subh-note">본문 → 보기</span></h3>
+  <p class="lead-note">보기에서 오른쪽 표현을 보면, 본문에서 왼쪽 표현을 찾아 그 문장으로 돌아가세요. 단어가 같아 보이는 보기보다 뜻이 같은 보기가 정답입니다.</p>
+
+  <ul class="pairs">
+    <li class="pair">
+      <span class="p-from">postpone</span>
+      <svg class="parrow" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><path d="M2 8H38"></path><path d="M32 3.4 40 8 32 12.6"></path></svg>
+      <span class="p-to">put off · delay</span>
+    </li>
+    <li class="pair">
+      <span class="p-from">complimentary</span>
+      <svg class="parrow" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><path d="M2 8H38"></path><path d="M32 3.4 40 8 32 12.6"></path></svg>
+      <span class="p-to">free of charge</span>
+    </li>
+    <li class="pair">
+      <span class="p-from">reimburse</span>
+      <svg class="parrow" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><path d="M2 8H38"></path><path d="M32 3.4 40 8 32 12.6"></path></svg>
+      <span class="p-to">pay back · refund</span>
+    </li>
+    <li class="pair">
+      <span class="p-from">mandatory</span>
+      <svg class="parrow" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><path d="M2 8H38"></path><path d="M32 3.4 40 8 32 12.6"></path></svg>
+      <span class="p-to">required</span>
+    </li>
+    <li class="pair">
+      <span class="p-from">adjacent to</span>
+      <svg class="parrow" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><path d="M2 8H38"></path><path d="M32 3.4 40 8 32 12.6"></path></svg>
+      <span class="p-to">next to</span>
+    </li>
+    <li class="pair">
+      <span class="p-from">vacant</span>
+      <svg class="parrow" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><path d="M2 8H38"></path><path d="M32 3.4 40 8 32 12.6"></path></svg>
+      <span class="p-to">available · unoccupied</span>
+    </li>
+    <li class="pair">
+      <span class="p-from">prior to</span>
+      <svg class="parrow" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><path d="M2 8H38"></path><path d="M32 3.4 40 8 32 12.6"></path></svg>
+      <span class="p-to">before</span>
+    </li>
+    <li class="pair">
+      <span class="p-from">due to</span>
+      <svg class="parrow" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><path d="M2 8H38"></path><path d="M32 3.4 40 8 32 12.6"></path></svg>
+      <span class="p-to">because of</span>
+    </li>
+    <li class="pair">
+      <span class="p-from">in the event that</span>
+      <svg class="parrow" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><path d="M2 8H38"></path><path d="M32 3.4 40 8 32 12.6"></path></svg>
+      <span class="p-to">if</span>
+    </li>
+    <li class="pair">
+      <span class="p-from">annually</span>
+      <svg class="parrow" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><path d="M2 8H38"></path><path d="M32 3.4 40 8 32 12.6"></path></svg>
+      <span class="p-to">every year</span>
+    </li>
+    <li class="pair">
+      <span class="p-from">approximately</span>
+      <svg class="parrow" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><path d="M2 8H38"></path><path d="M32 3.4 40 8 32 12.6"></path></svg>
+      <span class="p-to">about · roughly</span>
+    </li>
+    <li class="pair">
+      <span class="p-from">retain</span>
+      <svg class="parrow" viewBox="0 0 46 16" aria-hidden="true" focusable="false"><path d="M2 8H38"></path><path d="M32 3.4 40 8 32 12.6"></path></svg>
+      <span class="p-to">keep</span>
+    </li>
+  </ul>
+
+  <div class="tipcard">
+    <b>파트 7에서 시간을 아끼는 법 —</b> 지문을 다 읽고 보기를 보지 않습니다. 보기의 키워드를 먼저 훑어 이 12쌍 중 어떤 표현으로 바뀌었는지 찾고, 그 문장만 정확히 읽습니다. 같은 단어가 그대로 보이면 일단 의심하세요.
+  </div>
+</section>
+
+<!-- ══════════════════ 탭 3 : 타이머 · 함정 ══════════════════ -->
+<section class="sec" id="timer" data-cat="timer" aria-labelledby="h-timer">
+  <div class="sechead">
+    <h2 id="h-timer">⏱ RC 75분 페이스메이커 &amp; 함정 노트 <span class="count">배분 5 · 함정 10</span></h2>
+    <p>RC는 실력보다 시간에서 점수가 갈립니다. 파트별로 끊어 쓰는 감각을 몸에 붙이세요.</p>
+  </div>
+
+  <h3 class="subh">1. RC 75분 실전 시간 배분</h3>
+  <div class="chartcard">
+    <svg class="pace" viewBox="0 0 720 100" role="img" aria-label="RC 75분 배분 막대: 파트5 10분, 파트6 8분, 파트7 단일지문 27분, 파트7 이중삼중 25분, 마킹 5분">
+      <defs>
+        <clipPath id="paceClip"><rect x="10" y="16" width="700" height="52" rx="10"></rect></clipPath>
+      </defs>
+      <rect x="10" y="16" width="700" height="52" rx="10" fill="#f4f5f7"></rect>
+      <g clip-path="url(#paceClip)">
+        <rect x="10" y="16" width="93.3" height="52" fill="#3b6fd4"></rect>
+        <rect x="103.3" y="16" width="74.7" height="52" fill="#6d95e3"></rect>
+        <rect x="178" y="16" width="252" height="52" fill="#2b7f6c"></rect>
+        <rect x="430" y="16" width="233.3" height="52" fill="#5fa898"></rect>
+        <rect x="663.3" y="16" width="46.7" height="52" fill="#dcdee3"></rect>
+      </g>
+      <rect x="10" y="16" width="700" height="52" rx="10" fill="none" stroke="#e4e4e7"></rect>
+
+      <path class="mark" d="M430 12 V72"></path>
+
+      <text class="pnum" x="56.7" y="51">10</text>
+      <text class="pnum" x="140.7" y="51">8</text>
+      <text class="pnum" x="304" y="51">27</text>
+      <text class="pnum" x="546.7" y="51">25</text>
+      <text class="pnum dark" x="686.7" y="51">5</text>
+
+      <g>
+        <path class="tick" d="M10 76 V84"></path>
+        <path class="tick" d="M150 76 V84"></path>
+        <path class="tick" d="M290 76 V84"></path>
+        <path class="tick" d="M430 76 V84"></path>
+        <path class="tick" d="M570 76 V84"></path>
+        <path class="tick" d="M710 76 V84"></path>
+        <text class="tlabel start" x="10" y="97">0</text>
+        <text class="tlabel" x="150" y="97">15</text>
+        <text class="tlabel" x="290" y="97">30</text>
+        <text class="tlabel" x="430" y="97">45</text>
+        <text class="tlabel" x="570" y="97">60</text>
+        <text class="tlabel end" x="710" y="97">75</text>
+      </g>
+    </svg>
+
+    <ul class="legend">
+      <li><span class="dotc" style="background:#3b6fd4"></span>P5 · 10분</li>
+      <li><span class="dotc" style="background:#6d95e3"></span>P6 · 8분</li>
+      <li><span class="dotc" style="background:#2b7f6c"></span>P7 단일 · 27분</li>
+      <li><span class="dotc" style="background:#5fa898"></span>P7 이중·삼중 · 25분</li>
+      <li><span class="dotc" style="background:#dcdee3"></span>마킹·검토 · 5분</li>
+    </ul>
+
+    <ul class="pacelist">
+      <li>
+        <span class="pl-name"><span class="dotc" style="background:#3b6fd4"></span>Part 5</span>
+        <span class="pl-num">30문항 · 10분 · 20초/문항</span>
+        <span class="pl-sig">모르면 표시하고 즉시 넘김</span>
+      </li>
+      <li>
+        <span class="pl-name"><span class="dotc" style="background:#6d95e3"></span>Part 6</span>
+        <span class="pl-num">16문항 · 8분 · 지문당 2분</span>
+        <span class="pl-sig">지문 4개를 한 번에 훑고 빈칸 채우기</span>
+      </li>
+      <li>
+        <span class="pl-name"><span class="dotc" style="background:#2b7f6c"></span>Part 7 단일</span>
+        <span class="pl-num">29문항 · 27분 · 지문당 2.5분</span>
+        <span class="pl-sig">한 지문 3분 초과 금지</span>
+      </li>
+      <li>
+        <span class="pl-name"><span class="dotc" style="background:#5fa898"></span>Part 7 이중·삼중</span>
+        <span class="pl-num">25문항 · 25분 · 세트당 5분</span>
+        <span class="pl-sig">45분에 반드시 진입</span>
+      </li>
+      <li>
+        <span class="pl-name"><span class="dotc" style="background:#dcdee3"></span>마킹·검토</span>
+        <span class="pl-num">5분</span>
+        <span class="pl-sig">70분에 답안지 옮기기 시작</span>
+      </li>
+    </ul>
+    <p class="pace-note"><b>체크포인트 세 개만 기억하세요.</b> 18분에 파트 6 종료, 45분에 이중·삼중지문 진입, 70분에 마킹 시작. 이 시각을 넘겼다면 남은 문항 수를 보고 과감히 버릴 문제를 정합니다.</p>
+  </div>
+
+  <h3 class="subh">2. 실전 타이머 <span class="subh-note">전체 75분 또는 파트별</span></h3>
+  <div class="tm">
+    <div class="tm-head">
+      <span class="tm-title">RC Pace Timer</span>
+      <span class="tm-state" id="tmState">대기</span>
+    </div>
+    <div class="tm-clockwrap">
+      <div class="tm-clock" id="tmClock" role="timer" aria-live="off">75:00</div>
+      <div class="tm-lab" id="tmLab">RC 전체 · 75분</div>
+    </div>
+    <div class="tm-bar" aria-hidden="true"><div class="tm-fill" id="tmFill"></div></div>
+    <div class="tm-segs" role="group" aria-label="타이머 구간 선택">
+      <button type="button" class="seg" data-seg="full" aria-pressed="true">전체 75</button>
+      <button type="button" class="seg" data-seg="p5" aria-pressed="false">P5 · 10</button>
+      <button type="button" class="seg" data-seg="p6" aria-pressed="false">P6 · 8</button>
+      <button type="button" class="seg" data-seg="p7s" aria-pressed="false">P7 단일 · 27</button>
+      <button type="button" class="seg" data-seg="p7m" aria-pressed="false">P7 복수 · 25</button>
+    </div>
+    <div class="tm-btns">
+      <button type="button" class="tm-btn primary" id="tmStart">시작</button>
+      <button type="button" class="tm-btn" id="tmPause">일시정지</button>
+      <button type="button" class="tm-btn" id="tmReset">리셋</button>
+    </div>
+    <p class="tm-hint" id="tmHint">실제 시험은 75분. 18분에 파트6 종료, 45분에 이중·삼중지문, 70분에 마킹 시작이 기준입니다.</p>
+    <p class="tm-static">미리보기에서는 75분 표시만 보입니다. Safari에서 열면 시작·일시정지·구간 선택이 작동합니다.</p>
+  </div>
+
+  <h3 class="subh">3. 고득점 직결 오답 함정 10 <span class="subh-note">Safari: 체크가 이 기기에 저장</span></h3>
+  <div class="traps-panel">
+    <div class="tp-head">
+      <strong id="trapCount">0 / 10</strong>
+      <button type="button" class="ghost-btn" id="trapReset">모두 해제</button>
+    </div>
+    <div class="tp-bar" aria-hidden="true"><div class="tp-fill" id="trapFill"></div></div>
+    <ul class="traps">
+      <li>
+        <label class="trap-i">
+          <input class="trapbox" type="checkbox" data-trap="during-while">
+          <span class="tbox" aria-hidden="true"></span>
+          <span class="tbody"><b>during vs while</b><em>during + 명사 / while + 절 — during the meeting · while the meeting was going on</em></span>
+        </label>
+      </li>
+      <li>
+        <label class="trap-i">
+          <input class="trapbox" type="checkbox" data-trap="despite-of">
+          <span class="tbox" aria-hidden="true"></span>
+          <span class="tbody"><b>despite 뒤에 of 금지</b><em>despite the delay · despite of the delay (X) / although + 절</em></span>
+        </label>
+      </li>
+      <li>
+        <label class="trap-i">
+          <input class="trapbox" type="checkbox" data-trap="uncountable">
+          <span class="tbox" aria-hidden="true"></span>
+          <span class="tbody"><b>가산/불가산 명사</b><em>equipment · information · furniture · advice → 복수형·a/an 불가, much/little</em></span>
+        </label>
+      </li>
+      <li>
+        <label class="trap-i">
+          <input class="trapbox" type="checkbox" data-trap="participle">
+          <span class="tbox" aria-hidden="true"></span>
+          <span class="tbody"><b>감정분사 사람 vs 사물</b><em>사람 -ed (interested) / 사물 -ing (interesting)</em></span>
+        </label>
+      </li>
+      <li>
+        <label class="trap-i">
+          <input class="trapbox" type="checkbox" data-trap="tense-clause">
+          <span class="tbox" aria-hidden="true"></span>
+          <span class="tbody"><b>시간·조건 부사절은 현재시제</b><em>if · when · before · after + 현재형 → 미래 대신</em></span>
+        </label>
+      </li>
+      <li>
+        <label class="trap-i">
+          <input class="trapbox" type="checkbox" data-trap="by-until">
+          <span class="tbox" aria-hidden="true"></span>
+          <span class="tbody"><b>by vs until</b><em>by = 완료 기한 / until = 상태의 지속</em></span>
+        </label>
+      </li>
+      <li>
+        <label class="trap-i">
+          <input class="trapbox" type="checkbox" data-trap="relative">
+          <span class="tbox" aria-hidden="true"></span>
+          <span class="tbody"><b>관계대명사 뒤 불완전 vs 완전</b><em>주어·목적어 빠짐 → who/which · 완전하면 whose/what</em></span>
+        </label>
+      </li>
+      <li>
+        <label class="trap-i">
+          <input class="trapbox" type="checkbox" data-trap="agreement">
+          <span class="tbox" aria-hidden="true"></span>
+          <span class="tbody"><b>수일치</b><em>주어 — (전치사구) — 동사 / each·every·one of + 단수</em></span>
+        </label>
+      </li>
+      <li>
+        <label class="trap-i">
+          <input class="trapbox" type="checkbox" data-trap="modal-pp">
+          <span class="tbox" aria-hidden="true"></span>
+          <span class="tbody"><b>조동사 뒤 동사원형 · be + p.p.</b><em>will implement (O) · will implemented (X) · is occupied</em></span>
+        </label>
+      </li>
+      <li>
+        <label class="trap-i">
+          <input class="trapbox" type="checkbox" data-trap="prep-gerund">
+          <span class="tbox" aria-hidden="true"></span>
+          <span class="tbody"><b>전치사 + 동명사</b><em>before leaving (O) · before to leave (X) · without asking</em></span>
+        </label>
+      </li>
+    </ul>
+    <p class="tp-msg" id="trapMsg">체크한 항목은 이 기기에 저장됩니다.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>단일 HTML 파일 · 인터넷 없이 열립니다. Safari에서 체크한 함정 기록만 이 기기(localStorage)에 저장되며 다른 곳으로 전송되지 않습니다.</p>
+</footer>
+
+</div><!-- /wrap -->
+
+<nav class="bottombar" aria-label="하단 탭">
+  <button type="button" class="btab" data-goto="part5" aria-current="page"><span class="bi">⚡</span>파트 5</button>
+  <button type="button" class="btab" data-goto="part27"><span class="bi">🔄</span>파트 2·7</button>
+  <button type="button" class="btab" data-goto="timer"><span class="bi">⏱</span>75분</button>
+</nav>
+
+<script>
+(function () {
+  'use strict';
+
+  var body = document.body;
+  body.classList.add('js-ready');
+
+  /* ───────────────────────── 탭 / 점프 앵커 ───────────────────────── */
+  var secs = [].slice.call(document.querySelectorAll('section.sec'));
+  var navBtns = [].slice.call(document.querySelectorAll('.tab, .btab'));
+  var jumps = [].slice.call(document.querySelectorAll('.jumpbar a'));
+  var toolbar = document.querySelector('.toolbar');
+
+  function scrollToToolbar() {
+    if (!toolbar) { window.scrollTo(0, 0); return; }
+    var y = toolbar.getBoundingClientRect().top + window.pageYOffset;
+    y = Math.max(0, y - 6);
+    try {
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    } catch (e) {
+      window.scrollTo(0, y);
+    }
+  }
+
+  function showTab(id, doScroll) {
+    var found = false;
+    secs.forEach(function (s) {
+      var on = s.id === id;
+      s.classList.toggle('is-active', on);
+      if (on) { found = true; }
+    });
+    if (!found) { return; }
+    navBtns.forEach(function (b) {
+      var on = b.getAttribute('data-goto') === id;
+      if (b.classList.contains('tab')) {
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      } else if (on) {
+        b.setAttribute('aria-current', 'page');
+      } else {
+        b.removeAttribute('aria-current');
+      }
+    });
+    if (doScroll) { scrollToToolbar(); }
+  }
+
+  navBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      showTab(b.getAttribute('data-goto'), true);
+    });
+  });
+
+  jumps.forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var id = (a.getAttribute('href') || '').replace('#', '');
+      if (!id || !document.getElementById(id)) { return; }
+      ev.preventDefault();
+      showTab(id, true);
+    });
+  });
+
+  showTab('part5', false);
+
+  /* ───────────────────────── 3초 컷 퀴즈 ───────────────────────── */
+  var cards = [].slice.call(document.querySelectorAll('.q'));
+  var scoreOk = document.getElementById('scoreOk');
+  var scoreFast = document.getElementById('scoreFast');
+  var scoreDone = document.getElementById('scoreDone');
+  var stats = { ok: 0, fast: 0, done: 0 };
+
+  function paintScore() {
+    if (scoreOk) { scoreOk.textContent = String(stats.ok); }
+    if (scoreFast) { scoreFast.textContent = String(stats.fast); }
+    if (scoreDone) { scoreDone.textContent = String(stats.done); }
+  }
+
+  function makeCard(card) {
+    var answer = card.getAttribute('data-answer');
+    var opts = [].slice.call(card.querySelectorAll('.opt'));
+    var clockBtn = card.querySelector('.qclock');
+    var face = card.querySelector('.clockface');
+    var lab = card.querySelector('.clocklab');
+    var top = card.querySelector('.qtop');
+    var timer = { id: null, start: 0, running: false, used: false };
+
+    function stopTick() {
+      if (timer.id) { clearInterval(timer.id); timer.id = null; }
+    }
+
+    card._timerReset = function () {
+      stopTick();
+      timer.running = false;
+      timer.used = false;
+      timer.start = 0;
+    };
+
+    if (clockBtn) {
+      clockBtn.addEventListener('click', function () {
+        if (card.classList.contains('answered') || timer.running) { return; }
+        timer.running = true;
+        timer.used = true;
+        timer.start = (window.performance && performance.now) ? performance.now() : Date.now();
+        card.classList.add('timing');
+        card.classList.remove('overtime', 'fast', 'slow');
+        if (lab) { lab.textContent = '진행'; }
+        stopTick();
+        timer.id = setInterval(function () {
+          var now = (window.performance && performance.now) ? performance.now() : Date.now();
+          var left = 3 - (now - timer.start) / 1000;
+          if (left <= 0) {
+            stopTick();
+            timer.running = false;
+            card.classList.add('overtime');
+            card.classList.remove('timing');
+            if (face) { face.textContent = '0.0'; }
+            if (lab) { lab.textContent = '초과'; }
+          } else if (face) {
+            face.textContent = left.toFixed(1);
+          }
+        }, 50);
+      });
+    }
+
+    opts.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (card.classList.contains('answered')) { return; }
+        var picked = btn.getAttribute('data-opt');
+        var now = (window.performance && performance.now) ? performance.now() : Date.now();
+        var elapsed = timer.used ? (now - timer.start) / 1000 : null;
+
+        stopTick();
+        timer.running = false;
+        card.classList.remove('timing');
+        card.classList.add('answered', 'revealed');
+
+        opts.forEach(function (o) {
+          o.classList.add('locked');
+          if (o.getAttribute('data-opt') === answer) { o.classList.add('correct'); }
+        });
+        if (picked !== answer) { btn.classList.add('wrong'); }
+
+        if (elapsed !== null) {
+          if (face) { face.textContent = elapsed.toFixed(1); }
+          if (elapsed <= 3.05) {
+            stats.fast += 1;
+            card.classList.add('fast');
+            if (lab) { lab.textContent = '3초 컷'; }
+          } else {
+            card.classList.add('slow');
+            if (lab) { lab.textContent = '3초 초과'; }
+          }
+        }
+
+        stats.done += 1;
+        if (picked === answer) { stats.ok += 1; }
+        paintScore();
+
+        if (top && !card.querySelector('.qmark')) {
+          var mark = document.createElement('span');
+          mark.className = 'qmark ' + (picked === answer ? 'yes' : 'no');
+          mark.textContent = picked === answer ? '정답' : '오답';
+          top.insertBefore(mark, clockBtn || null);
+        }
+      });
+    });
+  }
+
+  cards.forEach(makeCard);
+  paintScore();
+
+  var quizReset = document.getElementById('quizReset');
+  if (quizReset) {
+    quizReset.addEventListener('click', function () {
+      stats = { ok: 0, fast: 0, done: 0 };
+      paintScore();
+      cards.forEach(function (card) {
+        card.classList.remove('answered', 'revealed', 'fast', 'slow', 'overtime', 'timing');
+        if (typeof card._timerReset === 'function') { card._timerReset(); }
+        [].slice.call(card.querySelectorAll('.opt')).forEach(function (o) {
+          o.classList.remove('correct', 'wrong', 'locked');
+        });
+        var m = card.querySelector('.qmark');
+        if (m && m.parentNode) { m.parentNode.removeChild(m); }
+        var f = card.querySelector('.clockface');
+        var l = card.querySelector('.clocklab');
+        if (f) { f.textContent = '3.0'; }
+        if (l) { l.textContent = '3초'; }
+      });
+    });
+  }
+
+  /* ───────────────────────── 영어 발음 듣기 ───────────────────────── */
+  var synth = window.speechSynthesis || null;
+  var voice = null;
+
+  function pickVoice() {
+    if (!synth || typeof synth.getVoices !== 'function') { return; }
+    var vs = synth.getVoices() || [];
+    var i;
+    for (i = 0; i < vs.length; i++) {
+      if (/^en[-_]US/i.test(vs[i].lang)) { voice = vs[i]; return; }
+    }
+    for (i = 0; i < vs.length; i++) {
+      if (/^en/i.test(vs[i].lang)) { voice = vs[i]; return; }
+    }
+  }
+
+  if (synth) {
+    pickVoice();
+    if (typeof synth.addEventListener === 'function') {
+      synth.addEventListener('voiceschanged', pickVoice);
+    } else {
+      synth.onvoiceschanged = pickVoice;
+    }
+  }
+
+  [].slice.call(document.querySelectorAll('.say')).forEach(function (b) {
+    b.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var text = b.getAttribute('data-say');
+      if (!text || !synth || typeof window.SpeechSynthesisUtterance !== 'function') { return; }
+      try {
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.86;
+        u.pitch = 1;
+        if (voice) { u.voice = voice; }
+        synth.speak(u);
+        b.textContent = '🔉';
+        setTimeout(function () { b.textContent = '🔊'; }, 900);
+      } catch (e) {}
+    });
+  });
+
+  /* ───────────────────────── 75분 타이머 ───────────────────────── */
+  var SEG = {
+    full: { sec: 75 * 60, label: 'RC 전체 · 75분',
+      hint: '실제 시험은 75분. 18분에 파트6 종료, 45분에 이중·삼중지문, 70분에 마킹 시작이 기준입니다.',
+      done: '종료 — 파트별로 어디서 시간이 밀렸는지 확인하세요.' },
+    p5: { sec: 10 * 60, label: 'Part 5 · 10분',
+      hint: '30문항 10분 — 문항당 20초. 3초 컷 도식으로 찍고 바로 넘어가세요.',
+      done: 'Part 5 종료 — 다음은 Part 6 · 8분.' },
+    p6: { sec: 8 * 60, label: 'Part 6 · 8분',
+      hint: '16문항 8분 — 지문당 2분. 빈칸 4개를 한 번에 훑은 뒤 채우세요.',
+      done: 'Part 6 종료 — 다음은 Part 7 단일지문 · 27분.' },
+    p7s: { sec: 27 * 60, label: 'Part 7 단일 · 27분',
+      hint: '29문항 27분 — 지문당 약 2분 30초. 한 지문 3분을 넘기지 마세요.',
+      done: '단일지문 종료 — 지금 45분. 다음은 이중·삼중 · 25분.' },
+    p7m: { sec: 25 * 60, label: 'Part 7 이중·삼중 · 25분',
+      hint: '25문항 25분 — 지문 2~3개를 묶어 읽고, 마지막 5분은 마킹에 씁니다.',
+      done: '종료 — 남은 5분은 마킹·검토. 답안지 옮기기를 시작하세요.' }
+  };
+
+  var segBtns = [].slice.call(document.querySelectorAll('.seg'));
+  var tmClock = document.getElementById('tmClock');
+  var tmLab = document.getElementById('tmLab');
+  var tmFill = document.getElementById('tmFill');
+  var tmState = document.getElementById('tmState');
+  var tmHint = document.getElementById('tmHint');
+  var tmStart = document.getElementById('tmStart');
+  var tmPause = document.getElementById('tmPause');
+  var tmReset = document.getElementById('tmReset');
+
+  var cur = 'full';
+  var total = SEG.full.sec;
+  var remain = total;
+  var running = false;
+  var endAt = 0;
+  var tickId = null;
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function paintClock() {
+    if (!tmClock) { return; }
+    var m = Math.floor(remain / 60);
+    var s = remain % 60;
+    tmClock.textContent = pad2(m) + ':' + pad2(s);
+    tmClock.classList.toggle('warn', remain <= 60 && remain > 0);
+  }
+
+  function paintFill() {
+    if (!tmFill) { return; }
+    var pct = total ? (remain / total) * 100 : 0;
+    tmFill.style.width = pct + '%';
+    tmFill.classList.toggle('low', pct <= 20);
+  }
+
+  function paintAll() {
+    paintClock();
+    paintFill();
+  }
+
+  function setState(txt) {
+    if (tmState) { tmState.textContent = txt; }
+  }
+
+  function stopTick() {
+    if (tickId) { clearInterval(tickId); tickId = null; }
+  }
+
+  function finish() {
+    running = false;
+    stopTick();
+    remain = 0;
+    paintAll();
+    setState('종료');
+    if (tmHint) { tmHint.textContent = SEG[cur].done; }
+    if (tmStart) { tmStart.textContent = '다시 시작'; }
+    if (tmClock) {
+      tmClock.classList.add('done');
+      setTimeout(function () { tmClock.classList.remove('done'); }, 2600);
+    }
+  }
+
+  function tick() {
+    var ms = endAt - Date.now();
+    if (ms <= 0) { finish(); return; }
+    remain = Math.ceil(ms / 1000);
+    paintAll();
+  }
+
+  function startTimer() {
+    if (running) { return; }
+    if (remain <= 0) { remain = total; }
+    running = true;
+    endAt = Date.now() + remain * 1000;
+    stopTick();
+    tickId = setInterval(tick, 200);
+    paintAll();
+    setState('진행 중');
+    if (tmStart) { tmStart.textContent = '계속'; }
+    if (tmClock) { tmClock.classList.remove('done'); }
+  }
+
+  function pauseTimer() {
+    if (!running) { return; }
+    running = false;
+    stopTick();
+    remain = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+    paintAll();
+    setState(remain <= 0 ? '종료' : '일시정지');
+  }
+
+  function resetTimer() {
+    running = false;
+    stopTick();
+    remain = total;
+    paintAll();
+    setState('대기');
+    if (tmStart) { tmStart.textContent = '시작'; }
+    if (tmHint) { tmHint.textContent = SEG[cur].hint; }
+    if (tmClock) { tmClock.classList.remove('done'); }
+  }
+
+  segBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var key = b.getAttribute('data-seg');
+      if (!SEG[key]) { return; }
+      cur = key;
+      total = SEG[key].sec;
+      remain = total;
+      running = false;
+      stopTick();
+      segBtns.forEach(function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      if (tmLab) { tmLab.textContent = SEG[key].label; }
+      if (tmStart) { tmStart.textContent = '시작'; }
+      if (tmClock) { tmClock.classList.remove('done'); }
+      setState('대기');
+      if (tmHint) { tmHint.textContent = SEG[key].hint; }
+      paintAll();
+    });
+  });
+
+  if (tmStart) { tmStart.addEventListener('click', startTimer); }
+  if (tmPause) { tmPause.addEventListener('click', pauseTimer); }
+  if (tmReset) { tmReset.addEventListener('click', resetTimer); }
+  if (tmHint) { tmHint.textContent = SEG[cur].hint; }
+  paintAll();
+
+  /* ───────────────────────── 함정 체크리스트 ───────────────────────── */
+  var TRAP_KEY = 'toeic.traps.v1';
+  var boxes = [].slice.call(document.querySelectorAll('.trapbox'));
+  var trapCount = document.getElementById('trapCount');
+  var trapFill = document.getElementById('trapFill');
+  var trapMsg = document.getElementById('trapMsg');
+
+  function checkedBoxes() {
+    return boxes.filter(function (b) { return b.checked; });
+  }
+
+  function saveTraps() {
+    try {
+      localStorage.setItem(TRAP_KEY, JSON.stringify(checkedBoxes().map(function (b) {
+        return b.getAttribute('data-trap');
+      })));
+    } catch (e) {}
+  }
+
+  function paintTraps() {
+    var n = checkedBoxes().length;
+    if (trapCount) { trapCount.textContent = n + ' / ' + boxes.length; }
+    if (trapFill) { trapFill.style.width = (boxes.length ? (n / boxes.length) * 100 : 0) + '%'; }
+    if (trapMsg) {
+      if (n === 0) {
+        trapMsg.textContent = '체크한 항목은 이 기기에 저장됩니다.';
+      } else if (n === boxes.length) {
+        trapMsg.textContent = boxes.length + '개 모두 확인 끝 — 시험 전날 한 번만 다시 보세요.';
+      } else {
+        trapMsg.textContent = '남은 ' + (boxes.length - n) + '개 — 헷갈리는 것부터 확인하세요.';
+      }
+    }
+  }
+
+  try {
+    var raw = localStorage.getItem(TRAP_KEY);
+    if (raw) {
+      var arr = JSON.parse(raw);
+      if (arr && arr.length) {
+        boxes.forEach(function (b) {
+          b.checked = arr.indexOf(b.getAttribute('data-trap')) > -1;
+        });
+      }
+    }
+  } catch (e) {}
+
+  boxes.forEach(function (b) {
+    b.addEventListener('change', function () {
+      saveTraps();
+      paintTraps();
+    });
+  });
+
+  var trapReset = document.getElementById('trapReset');
+  if (trapReset) {
+    trapReset.addEventListener('click', function () {
+      boxes.forEach(function (b) { b.checked = false; });
+      saveTraps();
+      paintTraps();
+    });
+  }
+
+  paintTraps();
+})();
+</script>
+</body>
+</html>

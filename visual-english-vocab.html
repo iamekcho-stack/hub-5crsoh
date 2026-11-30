@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="그림단어">
+<title>🎨 그림으로 외우는 영어단어 · 일상·토익·비즈니스·여행</title>
+<style>
+  :root{
+    --bg:#f8f9fa;
+    --card:#ffffff;
+    --ink:#18181b;
+    --muted:#6b6b74;
+    --line:#e4e4e7;
+    --line-strong:#d4d4d8;
+    --soft:#f1f1f4;
+    --shadow:0 1px 2px rgba(24,24,27,.04), 0 6px 16px rgba(24,24,27,.05);
+    --radius:16px;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:16px;line-height:1.55;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+
+  /* ── 헤더 ── */
+  .hero{padding:4px 2px 2px}
+  .kicker{margin:0 0 8px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#9a9aa3;font-weight:700}
+  h1{margin:0;font-size:27px;line-height:1.25;letter-spacing:-.03em;font-weight:800}
+  .lede{margin:10px 0 0;color:var(--muted);font-size:14.5px;max-width:52ch}
+  .metas{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+  .metas span{font-size:12px;color:#52525b;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+  /* ── 진행률 카드 ── */
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin:16px 0 4px}
+  .prow{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted)}
+  .prow strong{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .bar{height:9px;background:#f1f1f4;border-radius:999px;overflow:hidden;margin:10px 0 9px;border:1px solid var(--line)}
+  .bfill{height:100%;width:0%;background:linear-gradient(90deg,#a9c6f2,#4b7bd6);border-radius:999px;transition:width .4s ease}
+  .pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:#9a9aa3}
+  .pactions{display:none;gap:8px;margin-top:11px;flex-wrap:wrap}
+  .js-ready .pactions{display:flex}
+  .pill-btn{font:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#3f3f46;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .pill-btn .dot{width:9px;height:9px;border-radius:999px;background:#d4d4d8;display:inline-block;transition:background .2s}
+  .pill-btn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .pill-btn[aria-pressed="true"] .dot{background:#8ef0c4}
+  .pill-btn.subtle{color:#9a9aa3}
+
+  /* ── 툴바 : 앵커 / 탭 ── */
+  .toolbar{position:sticky;top:0;z-index:30;background:rgba(248,249,250,.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:10px 0 8px;margin:14px 0 2px;border-bottom:1px solid var(--line)}
+  .jumpbar{display:flex;gap:6px;flex-wrap:wrap}
+  .jumpbar a{flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:600;color:#3f3f46;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+  .tabs{display:none;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+  .tabs::-webkit-scrollbar{display:none}
+  .js-ready .tabs{display:flex}
+  .js-ready .jumpbar{display:none}
+  .tab{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#3f3f46;cursor:pointer;white-space:nowrap}
+  .tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tab .tabn{font-size:11px;font-weight:700;opacity:.5;margin-left:2px}
+  .tab[aria-selected="true"] .tabn{opacity:.8}
+
+  /* ── 섹션 ── */
+  .sec{margin:22px 0 0;scroll-margin-top:96px}
+  .sec[data-cat="daily"]{--tone:#4b7bd6;--tint:#f4f8fe;--tone-soft:#e8f0fd}
+  .sec[data-cat="toeic"]{--tone:#b7791f;--tint:#fdf9f0;--tone-soft:#fbeed6}
+  .sec[data-cat="business"]{--tone:#6d5bd0;--tint:#f7f5fe;--tone-soft:#eeeafc}
+  .sec[data-cat="travel"]{--tone:#2f8f7a;--tint:#f3faf7;--tone-soft:#e3f4ed}
+  .sechead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:0 2px}
+  .sechead h2{font-size:18px;margin:0;letter-spacing:-.02em;font-weight:800}
+  .sechead p{margin:0;font-size:12.5px;color:var(--muted)}
+  .sechead .count{margin-left:auto;font-size:12px;color:#9a9aa3;font-variant-numeric:tabular-nums}
+
+  /* ── 단어 카드 ── */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:var(--shadow);margin:0 0 13px;display:grid;gap:13px}
+  @media (min-width:620px){
+    .card{grid-template-columns:252px minmax(0,1fr);align-items:start;padding:16px;gap:18px}
+  }
+  .art{position:relative;background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:7px}
+  .art svg{display:block;width:100%;height:auto}
+  .art-tag{position:absolute;top:8px;left:10px;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--tone);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 7px;opacity:.9}
+  .body{min-width:0}
+  .word{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:0}
+  .word h3{margin:0;font-size:25px;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+  .ipa{font-size:12.5px;color:var(--muted);font-family:ui-sans-serif,-apple-system,sans-serif}
+  .ko{font-size:12.5px;color:var(--tone);font-weight:700;background:var(--tone-soft);border-radius:6px;padding:1px 6px}
+  .say{display:none;width:32px;height:32px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;cursor:pointer;align-items:center;justify-content:center;line-height:1;padding:0;align-self:center}
+  .js-ready .say{display:inline-flex}
+  .say:active{background:var(--soft)}
+  .answer{margin-top:6px}
+  .gloss{margin:0;font-size:15.5px;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+  .gloss em{font-style:normal;color:var(--tone)}
+  .tip{margin:9px 0 0;font-size:13.5px;color:#3f3f46;background:var(--soft);border-radius:10px;padding:8px 11px}
+  .tip b{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tone);font-weight:800;margin-bottom:1px}
+  .ex{margin:10px 0 0;font-size:14.5px;color:var(--ink)}
+  .ex b{color:var(--tone);font-weight:700}
+  .ex-ko{margin:1px 0 0;font-size:13px;color:var(--muted)}
+  .pairs{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .pair{font-size:11.5px;color:#52525b;border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:#fff}
+  .pair.opp{color:#a1554f;border-color:#f0d8d5;background:#fdf5f4}
+  .pair.sim{color:#3d6a8a;border-color:#d9e6f0;background:#f5fafd}
+  .reveal{display:none;margin-top:11px;width:100%;padding:10px;border-radius:11px;border:1px dashed var(--line-strong);background:#fff;color:#52525b;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+  .check{display:none;margin-top:10px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#3f3f46;font:inherit;font-size:13px;font-weight:600;cursor:pointer;align-items:center;gap:6px}
+  .js-ready .check{display:inline-flex}
+  .card.done{border-color:#d9ebe4}
+  .card.done .check{background:#eef8f4;border-color:#bfe3d5;color:#1d6b56}
+  .js-ready.quiz-mode .card:not(.revealed) .answer{display:none}
+  .js-ready.quiz-mode .card:not(.revealed) .reveal{display:block}
+  .js-ready.quiz-mode .card:not(.revealed){cursor:pointer}
+  @keyframes flipIn{from{opacity:0;transform:rotateX(-72deg)}to{opacity:1;transform:rotateX(0)}}
+  .js-ready.quiz-mode .card.revealed .answer{transform-origin:50% 0;animation:flipIn .34s cubic-bezier(.2,.8,.3,1)}
+  .body{perspective:700px}
+
+  /* ── 연결망(마인드맵) 카드 ── */
+  .mapcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow);margin:16px 0 0}
+  .mapcard .maptop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+  .mapcard h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+  .mapcard .maptop span{font-size:11.5px;color:#9a9aa3}
+  .map-holder{background:#fcfcfd;border:1px solid var(--line);border-radius:14px;padding:8px 6px}
+  .map-holder svg{display:block;width:100%;height:auto}
+  .mapnote{margin:10px 2px 0;font-size:12.5px;color:var(--muted)}
+
+  /* ── 하단 탭 (Safari) ── */
+  .bottombar{display:none}
+  .js-ready .bottombar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:7px 6px calc(7px + env(safe-area-inset-bottom));justify-content:space-around;gap:4px}
+  .btab{flex:1 1 0;border:0;background:none;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;color:#9a9aa3;font-size:10.5px;font-weight:600;padding:3px 0;cursor:pointer;border-radius:10px}
+  .btab .bi{font-size:17px;line-height:1.1}
+  .btab[aria-selected="true"]{color:var(--ink);background:#f1f1f4}
+  .js-ready .wrap{padding-bottom:96px}
+
+  /* ── 하단 ── */
+  .foot{margin:34px 0 0;padding:18px 2px 0;border-top:1px solid var(--line);font-size:12px;color:#9a9aa3;line-height:1.7}
+  .foot b{color:#52525b}
+  .noscript-note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--muted);margin:14px 0 0}
+  @media print{.toolbar{position:static}.card{break-inside:avoid}.bottombar{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Picture it, then say it</p>
+  <h1>🎨 그림으로 외우는 영어단어</h1>
+  <p class="lede">철자로 외우면 금방 잊혀요. 그림 한 장을 머리에 넣어 두면, 말할 때 그림이 먼저 떠오릅니다. 상황별 4개 묶음, 48개 단어.</p>
+  <div class="metas">
+    <span>48개 단어 · 4개 테마</span>
+    <span>Safari: 탭 전환 · 발음 · 퀴즈</span>
+    <span>미리보기: 전체 펼침</span>
+  </div>
+</header>
+
+<div class="pcard">
+  <div class="prow"><span>외운 단어</span><strong id="pcount">0 / 48</strong></div>
+  <div class="bar" role="progressbar" aria-label="학습 진행률" aria-valuemin="0" aria-valuemax="48" aria-valuenow="0"><div class="bfill" id="pfill"></div></div>
+  <div class="pfoot">
+    <span id="pmsg">Safari에서 체크한 단어가 이 기기에 저장됩니다.</span>
+  </div>
+  <div class="pactions">
+    <button class="pill-btn" id="quizBtn" aria-pressed="false"><span class="dot"></span>퀴즈 모드 (뜻 가리기)</button>
+    <button class="pill-btn subtle" id="resetBtn">기록 지우기</button>
+  </div>
+</div>
+
+<noscript>
+  <div class="noscript-note">📖 지금은 미리보기 모드예요 — 4개 테마가 모두 아래로 펼쳐져 있습니다. 위 점프 링크로 이동하세요. Safari에서 열면 탭 전환·발음 듣기·뜻 가리기 퀴즈·외움 체크가 켜집니다.</div>
+</noscript>
+
+<div class="toolbar">
+  <nav class="jumpbar" aria-label="테마 바로가기">
+    <a href="#daily">💬 일상 필수 회화</a>
+    <a href="#toeic">📝 토익 대비</a>
+    <a href="#business">💼 비즈니스</a>
+    <a href="#travel">✈️ 여행</a>
+  </nav>
+  <div class="tabs" role="tablist" aria-label="테마 탭">
+    <button class="tab" role="tab" data-filter="daily" aria-selected="true">💬 일상 <span class="tabn">12</span></button>
+    <button class="tab" role="tab" data-filter="toeic" aria-selected="false">📝 토익 <span class="tabn">12</span></button>
+    <button class="tab" role="tab" data-filter="business" aria-selected="false">💼 비즈니스 <span class="tabn">12</span></button>
+    <button class="tab" role="tab" data-filter="travel" aria-selected="false">✈️ 여행 <span class="tabn">12</span></button>
+  </div>
+</div>
+
+<!-- ══════════ 1. 일상 ══════════ -->
+<section class="sec" id="daily" data-cat="daily">
+  <div class="sechead">
+    <h2>💬 일상 필수 회화</h2>
+    <p>동작·감정·시간 뉘앙스를 그림 한 장으로</p>
+    <span class="count">12단어</span>
+  </div>
+
+  <article class="card" data-word="gather">
+    <div class="art">
+      <span class="art-tag">동작</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="흩어진 점들이 가운데로 모여드는 그림">
+        <defs><marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8fb0e8"/></marker></defs>
+        <circle cx="130" cy="76" r="31" fill="#ffffff" stroke="#c9d9f5" stroke-width="1.6" stroke-dasharray="4 5"/>
+        <g fill="#4b7bd6">
+          <circle cx="125" cy="69" r="6.2"/><circle cx="136" cy="73" r="6.2"/><circle cx="130" cy="82" r="6.2"/><circle cx="120" cy="80" r="5.4"/><circle cx="140" cy="82" r="5.2"/>
+        </g>
+        <g fill="#b9cdf3">
+          <circle cx="26" cy="32" r="5"/><circle cx="52" cy="118" r="5"/><circle cx="214" cy="28" r="5"/><circle cx="236" cy="104" r="5"/><circle cx="24" cy="82" r="4.4"/><circle cx="196" cy="132" r="4.4"/>
+        </g>
+        <g stroke="#8fb0e8" stroke-width="2" fill="none" marker-end="url(#arG)">
+          <path d="M40 42 Q78 56 100 67"/><path d="M58 112 Q86 98 102 87"/><path d="M206 38 Q172 55 158 67"/><path d="M224 102 Q190 94 160 86"/>
+        </g>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>gather</h3><span class="ipa">/ˈɡæðər/</span><span class="ko">개더</span><button class="say" data-say="gather" aria-label="gather 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>모으다</em> — 흩어져 있던 사람·물건을 한곳에 모으다</p>
+        <p class="tip"><b>그림 연상</b>사방에 흩어져 있던 점들이 가운데로 빨려 들어오죠? 그게 gather.</p>
+        <p class="ex">Can you <b>gather</b> the kids for dinner?</p>
+        <p class="ex-ko">애들 저녁 먹으라고 모아 줄래?</p>
+        <div class="pairs"><span class="pair opp">반대 scatter</span><span class="pair sim">비슷 collect</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="scatter">
+    <div class="art">
+      <span class="art-tag">동작</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="가운데 뭉친 점들이 사방으로 흩어지는 그림">
+        <defs><marker id="arS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8fb0e8"/></marker></defs>
+        <circle cx="130" cy="76" r="25" fill="#ffffff" stroke="#c9d9f5" stroke-width="1.6" stroke-dasharray="4 5"/>
+        <g fill="#4b7bd6"><circle cx="125" cy="72" r="5.6"/><circle cx="135" cy="77" r="5.6"/><circle cx="128" cy="81" r="5"/></g>
+        <g stroke="#8fb0e8" stroke-width="2" fill="none" marker-end="url(#arS)">
+          <path d="M110 62 Q80 42 46 30"/><path d="M108 90 Q74 108 48 122"/><path d="M150 62 Q186 40 216 28"/><path d="M152 90 Q188 110 216 118"/>
+        </g>
+        <g fill="#b9cdf3"><circle cx="34" cy="22" r="5"/><circle cx="36" cy="130" r="5"/><circle cx="228" cy="20" r="5"/><circle cx="228" cy="126" r="5"/></g>
+        <g fill="#dbe6f8"><circle cx="70" cy="74" r="3.4"/><circle cx="196" cy="74" r="3.4"/><circle cx="130" cy="32" r="3.4"/><circle cx="130" cy="122" r="3.4"/></g>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>scatter</h3><span class="ipa">/ˈskætər/</span><span class="ko">스캐터</span><button class="say" data-say="scatter" aria-label="scatter 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>흩뿌리다</em> — 모여 있던 것이 사방으로 흩어지게 하다</p>
+        <p class="tip"><b>그림 연상</b>가운데 뭉친 점들이 튕겨 나가 사방에 깔리죠. gather의 정반대 장면.</p>
+        <p class="ex">The wind <b>scattered</b> the papers everywhere.</p>
+        <p class="ex-ko">바람에 서류가 사방으로 흩날렸어.</p>
+        <div class="pairs"><span class="pair opp">반대 gather</span><span class="pair sim">비슷 spread out</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="spill">
+    <div class="art">
+      <span class="art-tag">동작</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="기울어진 컵에서 물이 쏟아져 바닥에 고이는 그림">
+        <line x1="18" y1="128" x2="242" y2="128" stroke="#e4e4e7" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="182" cy="128" rx="46" ry="8.5" fill="#dbe9fb"/>
+        <ellipse cx="182" cy="128" rx="28" ry="4.6" fill="#c3d9f7"/>
+        <path d="M152 119 q7 -6 13 -1" stroke="#8fb0e8" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M206 120 q6 -5 11 0" stroke="#8fb0e8" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <g transform="rotate(38 96 62)">
+          <path d="M70 38 h52 l-7 44 a19 19 0 0 1 -38 0 Z" fill="#f4f8ff" stroke="#4b7bd6" stroke-width="2.4" stroke-linejoin="round"/>
+          <ellipse cx="96" cy="38" rx="26" ry="6.6" fill="#dfebfb" stroke="#4b7bd6" stroke-width="2.4"/>
+        </g>
+        <path d="M130 62 Q159 74 167 100" stroke="#7db4e8" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+        <g fill="#7db4e8"><circle cx="147" cy="84" r="3.6"/><circle cx="158" cy="94" r="3.2"/><circle cx="165" cy="107" r="3"/></g>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>spill</h3><span class="ipa">/spɪl/</span><span class="ko">스필</span><button class="say" data-say="spill" aria-label="spill 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>쏟다</em> — 액체가 넘쳐흘러 바닥으로 쏟아지다</p>
+        <p class="tip"><b>그림 연상</b>컵이 기울고 물이 왈칵 — 엎지른 뒤엔 되돌릴 수 없죠.</p>
+        <p class="ex">I <b>spilled</b> coffee on my shirt this morning.</p>
+        <p class="ex-ko">아침에 셔츠에 커피를 쏟았어.</p>
+        <div class="pairs"><span class="pair sim">비슷 pour</span><span class="pair sim">비슷 overflow</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="relieved">
+    <div class="art">
+      <span class="art-tag">감정</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="구름이 걷히고 편안한 표정으로 한숨을 내쉬는 그림">
+        <g transform="translate(14,10)">
+          <path d="M18 40 a13 13 0 0 1 6 -24 a17 17 0 0 1 30 -6 a14 14 0 0 1 16 12 a11 11 0 0 1 -4 18 Z" fill="#eef1f6" stroke="#d4d4d8" stroke-width="2" stroke-linejoin="round"/>
+        </g>
+        <path d="M56 22 q10 -4 16 2" stroke="#c9c9d1" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M62 48 q10 -3 15 3" stroke="#c9c9d1" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="152" cy="78" r="38" fill="#ffe6d5" stroke="#3f3f46" stroke-width="2.4"/>
+        <path d="M136 70 q7 -9 14 0" stroke="#3f3f46" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M160 70 q7 -9 14 0" stroke="#3f3f46" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M141 94 q11 10 23 0" stroke="#3f3f46" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M186 96 q11 6 6 15" stroke="#b9cdf3" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M196 84 q10 1 12 8" stroke="#c9d9f5" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M112 58 q-8 -8 -2 -16" stroke="#c9d9f5" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <circle cx="222" cy="38" r="10" fill="#fff6dd"/>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>relieved</h3><span class="ipa">/rɪˈliːvd/</span><span class="ko">릴리브드</span><button class="say" data-say="relieved" aria-label="relieved 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>안도하는</em> — 걱정이 걷히고 어깨에서 힘이 빠지는 느낌</p>
+        <p class="tip"><b>그림 연상</b>무거운 구름이 멀어지고 표정이 풀리며 한숨 — 긴장이 풀린 순간.</p>
+        <p class="ex">I was so <b>relieved</b> to hear you're okay.</p>
+        <p class="ex-ko">네가 괜찮다니 정말 다행이야.</p>
+        <div class="pairs"><span class="pair opp">반대 anxious</span><span class="pair sim">비슷 reassured</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="barely">
+    <div class="art">
+      <span class="art-tag">정도</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="게이지가 한계선에 간신히 닿는 그림">
+        <rect x="26" y="62" width="196" height="26" rx="13" fill="#f1f1f4" stroke="#e4e4e7" stroke-width="2"/>
+        <rect x="26" y="62" width="182" height="26" rx="13" fill="#dbe7f9"/>
+        <rect x="26" y="62" width="182" height="26" rx="13" fill="none" stroke="#a9c6f2" stroke-width="1.4"/>
+        <line x1="216" y1="46" x2="216" y2="104" stroke="#d9645c" stroke-width="2.4" stroke-dasharray="5 4"/>
+        <text x="216" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#d9645c" font-family="inherit">한계</text>
+        <text x="196" y="132" font-size="11" fill="#c98a88" font-family="inherit">겨우</text>
+        <text x="26" y="132" font-size="11.5" fill="#8b8b93" font-family="inherit">아슬아슬하게 통과</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>barely</h3><span class="ipa">/ˈberli/</span><span class="ko">베어리</span><button class="say" data-say="barely" aria-label="barely 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>간신히, 겨우</em> — 모자라면 안 될 만큼 딱 걸쳐서</p>
+        <p class="tip"><b>그림 연상</b>게이지가 한계선에 닿을락 말락 — 한 발짝만 늦었으면 끝.</p>
+        <p class="ex">I <b>barely</b> caught the last train.</p>
+        <p class="ex-ko">겨우 막차를 탔어.</p>
+        <div class="pairs"><span class="pair sim">비슷 hardly</span><span class="pair opp">반대 easily</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="instantly">
+    <div class="art">
+      <span class="art-tag">시간</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="스위치를 켜자 전구가 즉시 번쩍 켜지는 그림">
+        <circle cx="158" cy="62" r="26" fill="#fffaea" stroke="#e0a93f" stroke-width="2.4"/>
+        <path d="M152 88 h12 M154 96 h8" stroke="#e0a93f" stroke-width="2.4" stroke-linecap="round"/>
+        <g stroke="#f0b74e" stroke-width="2.4" stroke-linecap="round">
+          <line x1="158" y1="22" x2="158" y2="12"/><line x1="126" y1="34" x2="118" y2="26"/><line x1="190" y1="34" x2="198" y2="26"/>
+          <line x1="122" y1="62" x2="112" y2="62"/><line x1="194" y1="62" x2="204" y2="62"/>
+        </g>
+        <path d="M74 34 L54 78 h18 L60 116 L96 62 H76 Z" fill="#fbe3a3" stroke="#d99b2b" stroke-width="2.2" stroke-linejoin="round"/>
+        <g transform="translate(0,0)">
+          <rect x="196" y="104" width="38" height="16" rx="8" fill="#fff" stroke="#c9c9d1" stroke-width="2"/>
+          <circle cx="222" cy="112" r="6" fill="#a9c6f2" stroke="#8fb0e8" stroke-width="1.5"/>
+          <text x="215" y="140" font-size="11" fill="#9a9aa3" font-family="inherit">0.1s</text>
+        </g>
+        <path d="M104 46 q10 -8 20 -4" stroke="#f0b74e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>instantly</h3><span class="ipa">/ˈɪnstəntli/</span><span class="ko">인스턴틀리</span><button class="say" data-say="instantly" aria-label="instantly 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>즉시, 순식간에</em> — 사이에 아무 틈도 없이</p>
+        <p class="tip"><b>그림 연상</b>스위치를 딱 켜는 순간 불이 번쩍 — 기다림 0초.</p>
+        <p class="ex">My phone died <b>instantly</b> in the cold.</p>
+        <p class="ex-ko">추위에 핸드폰이 순식간에 꺼졌어.</p>
+        <div class="pairs"><span class="pair sim">비슷 immediately</span><span class="pair opp">반대 gradually</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="gradually">
+    <div class="art">
+      <span class="art-tag">시간</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="계단을 한 칸씩 올라가며 서서히 높아지는 그림">
+        <path d="M24 128 h36 v-16 h34 v-16 h34 v-16 h34 v-16 h34 v-16 h28" fill="none" stroke="#dcdce2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#eef7f2" stroke="#2f8f7a" stroke-width="1.6">
+          <path d="M60 128 h34 v-16 h-34 Z"/><path d="M94 112 h34 v-16 h-34 Z"/><path d="M128 96 h34 v-16 h-34 Z"/><path d="M162 80 h34 v-16 h-34 Z"/><path d="M196 64 h34 v-16 h-34 Z"/>
+        </g>
+        <path d="M28 116 C66 108 96 96 126 82 C158 68 190 52 228 36" fill="none" stroke="#2f8f7a" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round"/>
+        <circle cx="52" cy="110" r="6" fill="#2f8f7a"/>
+        <circle cx="52" cy="110" r="2.4" fill="#fff"/>
+        <path d="M220 30 l10 -3 -3 10" fill="none" stroke="#2f8f7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="30" y="30" font-size="11.5" fill="#8b8b93" font-family="inherit">한 칸씩</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>gradually</h3><span class="ipa">/ˈɡrædʒuəli/</span><span class="ko">그래주얼리</span><button class="say" data-say="gradually" aria-label="gradually 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>서서히, 점차</em> — 한 번에 뚝이 아니라 조금씩 오랜 시간에 걸쳐</p>
+        <p class="tip"><b>그림 연상</b>계단을 한 칸씩 오르는 선 — 어느새 많이 올라와 있죠.</p>
+        <p class="ex">The pain <b>gradually</b> went away.</p>
+        <p class="ex-ko">통증이 서서히 사라졌어.</p>
+        <div class="pairs"><span class="pair sim">비슷 little by little</span><span class="pair opp">반대 suddenly</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="eventually">
+    <div class="art">
+      <span class="art-tag">시간</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="구불구불한 길을 지나 마침내 깃발에 도착하는 그림">
+        <path d="M22 130 C66 130 58 100 96 100 C132 100 116 66 152 66 C184 66 178 44 206 40" fill="none" stroke="#d4d4d8" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round"/>
+        <line x1="206" y1="40" x2="206" y2="10" stroke="#2f8f7a" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M206 12 h26 l-8 8 8 8 h-26 Z" fill="#bfe6d8" stroke="#2f8f7a" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="22" cy="130" r="6.5" fill="#2f8f7a"/>
+        <circle cx="22" cy="130" r="2.6" fill="#fff"/>
+        <g fill="#b9cdd6"><circle cx="96" cy="100" r="3.4"/><circle cx="152" cy="66" r="3.4"/></g>
+        <text x="26" y="120" font-size="11" fill="#9a9aa3" font-family="inherit">돌아돌아</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>eventually</h3><span class="ipa">/ɪˈventʃuəli/</span><span class="ko">이벤츄얼리</span><button class="say" data-say="eventually" aria-label="eventually 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>결국, 마침내</em> — 우여곡절 끝에 (꽤 시간이 지나) 도달하는</p>
+        <p class="tip"><b>그림 연상</b>구불구불한 길 끝에 깃발 — 빨리 온 건 아니지만 도착은 했다.</p>
+        <p class="ex"><b>Eventually</b>, everything worked out.</p>
+        <p class="ex-ko">결국 모든 게 잘 풀렸어.</p>
+        <div class="pairs"><span class="pair sim">비슷 in the end</span><span class="pair sim">비슷 finally</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="hesitate">
+    <div class="art">
+      <span class="art-tag">감정 · 동작</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="갈림길 표지판 앞에서 멈춰 망설이는 그림">
+        <path d="M130 132 L130 92 L76 52 M130 92 L184 52" stroke="#c9d9f5" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <circle cx="130" cy="96" r="14" fill="#eef4ff" stroke="#4b7bd6" stroke-width="2" stroke-dasharray="3 3"/>
+        <circle cx="130" cy="70" r="8" fill="#4b7bd6"/>
+        <path d="M118 96 Q130 82 142 96" stroke="#4b7bd6" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <rect x="48" y="32" width="46" height="22" rx="6" fill="#fff" stroke="#8fb0e8" stroke-width="1.6"/>
+        <text x="71" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4b7bd6" font-family="inherit">A</text>
+        <rect x="166" y="32" width="46" height="22" rx="6" fill="#fff" stroke="#8fb0e8" stroke-width="1.6"/>
+        <text x="189" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4b7bd6" font-family="inherit">B</text>
+        <circle cx="130" cy="36" r="14" fill="#fff" stroke="#4b7bd6" stroke-width="1.8"/>
+        <text x="130" y="41" text-anchor="middle" font-size="15" font-weight="800" fill="#4b7bd6" font-family="inherit">?</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>hesitate</h3><span class="ipa">/ˈhezɪteɪt/</span><span class="ko">헤지테이트</span><button class="say" data-say="hesitate" aria-label="hesitate 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>망설이다, 주저하다</em> — 선뜻 결정 못 하고 발을 멈추다</p>
+        <p class="tip"><b>그림 연상</b>A로 갈지 B로 갈지 갈림길 한가운데 멈춰 서서 '?' 띄우는 모습이에요.</p>
+        <p class="ex">Don't <b>hesitate</b> to ask me anytime.</p>
+        <p class="ex-ko">언제든 망설이지 말고 물어보세요.</p>
+        <div class="pairs"><span class="pair sim">비슷 pause</span><span class="pair opp">반대 rush</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+  <article class="card" data-word="peek">
+    <div class="art">
+      <span class="art-tag">시선 · 동작</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="반쯤 열린 문틈 사이로 두 눈이 빼꼼 들여다보는 그림">
+        <rect x="64" y="24" width="132" height="104" rx="8" fill="#eef4ff" stroke="#8fb0e8" stroke-width="2"/>
+        <path d="M64 24 L116 32 L116 120 L64 128 Z" fill="#fff" stroke="#4b7bd6" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="104" cy="78" r="3.5" fill="#4b7bd6"/>
+        <ellipse cx="144" cy="68" rx="9" ry="6" fill="#fff" stroke="#4b7bd6" stroke-width="2"/>
+        <circle cx="146" cy="68" r="2.8" fill="#4b7bd6"/>
+        <ellipse cx="170" cy="68" rx="9" ry="6" fill="#fff" stroke="#4b7bd6" stroke-width="2"/>
+        <circle cx="172" cy="68" r="2.8" fill="#4b7bd6"/>
+        <path d="M132 52 L124 44 M156 49 L156 40 M180 52 L188 44" stroke="#8fb0e8" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>peek</h3><span class="ipa">/piːk/</span><span class="ko">피크</span><button class="say" data-say="peek" aria-label="peek 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>슬쩍 들여다보다, 빼꼼 보다</em> — 들키지 않게 잠깐만 훔쳐보다</p>
+        <p class="tip"><b>그림 연상</b>닫힌 문을 살짝만 열어 두고 그 틈 사이로 두 눈만 내밀어 빼꼼 보는 모습이에요.</p>
+        <p class="ex">She <b>peeked</b> through the door to check on the baby.</p>
+        <p class="ex-ko">그녀는 아기를 확인하려고 문틈으로 슬쩍 들여다봤다.</p>
+        <div class="pairs"><span class="pair sim">비슷 glance</span><span class="pair opp">반대 stare</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+  <article class="card" data-word="wrap">
+    <div class="art">
+      <span class="art-tag">동작 · 포장</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="상자 둘레를 포장지와 리본으로 감싸 묶는 그림">
+        <rect x="86" y="48" width="88" height="68" rx="8" fill="#eef4ff" stroke="#4b7bd6" stroke-width="2.2"/>
+        <rect x="122" y="48" width="16" height="68" fill="#8fb0e8"/>
+        <rect x="86" y="74" width="88" height="16" fill="#8fb0e8"/>
+        <path d="M130 48 C114 26 92 34 108 48 C116 54 126 52 130 48 Z" fill="#fff" stroke="#4b7bd6" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M130 48 C146 26 168 34 152 48 C144 54 134 52 130 48 Z" fill="#fff" stroke="#4b7bd6" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M64 62 Q52 82 64 102 M196 62 Q208 82 196 102" fill="none" stroke="#8fb0e8" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>wrap</h3><span class="ipa">/ræp/</span><span class="ko">랩</span><button class="say" data-say="wrap" aria-label="wrap 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>감싸다, 포장하다</em> — 종이나 천으로 겉을 빙 둘러 덮다</p>
+        <p class="tip"><b>그림 연상</b>선물 상자 사방을 포장지로 감싸고 리본까지 꽉 묶어 마무리하는 모습이에요(회의를 '마무리하다'도 wrap up!).</p>
+        <p class="ex">Could you <b>wrap</b> this gift for me?</p>
+        <p class="ex-ko">이 선물 좀 포장해 주실 수 있나요?</p>
+        <div class="pairs"><span class="pair sim">비슷 pack</span><span class="pair opp">반대 unwrap</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="borrow">
+    <div class="art">
+      <span class="art-tag">동작 · 빌리기</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="오른쪽 사람이 왼쪽 사람에게 책을 건네고, 나중에 돌려주는 점선 화살표가 함께 그려진 그림">
+        <defs>
+          <marker id="arBwSolid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8fb0e8"/></marker>
+          <marker id="arBwDash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b9cdf3"/></marker>
+        </defs>
+        <rect x="38" y="80" width="30" height="28" rx="12" fill="#e8f0fd" stroke="#4b7bd6" stroke-width="2"/>
+        <circle cx="53" cy="65" r="12" fill="#ffffff" stroke="#4b7bd6" stroke-width="2"/>
+        <rect x="192" y="80" width="30" height="28" rx="12" fill="#e8f0fd" stroke="#4b7bd6" stroke-width="2"/>
+        <circle cx="207" cy="65" r="12" fill="#ffffff" stroke="#4b7bd6" stroke-width="2"/>
+        <rect x="112" y="62" width="40" height="30" rx="3" fill="#eef4ff" stroke="#4b7bd6" stroke-width="2"/>
+        <line x1="125" y1="62" x2="125" y2="92" stroke="#8fb0e8" stroke-width="2"/>
+        <line x1="132" y1="71" x2="146" y2="71" stroke="#8fb0e8" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="132" y1="81" x2="146" y2="81" stroke="#8fb0e8" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M198 46 Q146 20 80 48" fill="none" stroke="#8fb0e8" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arBwSolid)"/>
+        <text x="142" y="17" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4b7bd6" font-family="inherit">빌려 감</text>
+        <path d="M68 116 Q130 134 192 116" fill="none" stroke="#b9cdf3" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round" marker-end="url(#arBwDash)"/>
+        <text x="130" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9aa9c4" font-family="inherit">나중에 돌려줌</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>borrow</h3><span class="ipa">/ˈbɒrəʊ/</span><span class="ko">보로우</span><button class="say" data-say="borrow" aria-label="borrow 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>빌리다</em> — 남의 물건을 잠시 가져다 쓰고, 나중에 돌려주는 것</p>
+        <p class="tip"><b>그림 연상</b>책이 오른쪽 사람 손에서 왼쪽으로 건너가고, 아래 점선 화살표가 '언젠가 돌려준다'를 알려 줘요. 빌려주는 쪽은 lend.</p>
+        <p class="ex">Can I <b>borrow</b> this book for a few days?</p>
+        <p class="ex-ko">이 책 며칠만 빌려도 될까?</p>
+        <div class="pairs"><span class="pair opp">반대 lend</span><span class="pair sim">비슷 take out</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <div class="mapcard">
+    <div class="maptop"><h3>🕸️ 한눈에 보는 연결망 — 시간과 정도</h3><span>instantly · gradually · eventually · barely</span></div>
+    <div class="map-holder">
+      <svg viewBox="0 0 460 330" role="img" aria-label="시간의 흐름과 정도의 스펙트럼 도표">
+        <defs><marker id="axD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d4d4d8"/></marker></defs>
+        <text x="26" y="26" font-size="12.5" font-weight="700" fill="#9a9aa3" font-family="inherit">시간의 흐름</text>
+        <line x1="30" y1="98" x2="440" y2="98" stroke="#d4d4d8" stroke-width="2" marker-end="url(#axD)"/>
+        <text x="440" y="86" text-anchor="end" font-size="10.5" fill="#b4b4bc" font-family="inherit">시간 →</text>
+        <g font-family="inherit">
+          <rect x="44" y="76" width="110" height="44" rx="22" fill="#fff" stroke="#4b7bd6" stroke-width="2"/>
+          <text x="99" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#18181b">instantly</text>
+          <text x="99" y="140" text-anchor="middle" font-size="11.5" fill="#6b6b74">즉시 · 0초</text>
+
+          <rect x="184" y="76" width="132" height="44" rx="22" fill="#fff" stroke="#4b7bd6" stroke-width="2"/>
+          <text x="250" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#18181b">gradually</text>
+          <text x="250" y="140" text-anchor="middle" font-size="11.5" fill="#6b6b74">서서히 · 조금씩</text>
+
+          <rect x="346" y="76" width="104" height="44" rx="22" fill="#fff" stroke="#4b7bd6" stroke-width="2"/>
+          <text x="398" y="104" text-anchor="middle" font-size="17" font-weight="700" fill="#18181b">eventually</text>
+          <text x="398" y="140" text-anchor="middle" font-size="11.5" fill="#6b6b74">결국 · 마침내</text>
+        </g>
+
+        <text x="26" y="196" font-size="12.5" font-weight="700" fill="#9a9aa3" font-family="inherit">정도의 스펙트럼</text>
+        <rect x="30" y="216" width="360" height="18" rx="9" fill="#f1f1f4" stroke="#e4e4e7" stroke-width="1.5"/>
+        <rect x="30" y="216" width="348" height="18" rx="9" fill="#dbe7f9"/>
+        <line x1="392" y1="204" x2="392" y2="246" stroke="#d9645c" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="392" y="200" text-anchor="middle" font-size="11" fill="#d9645c" font-family="inherit">한계</text>
+        <g font-family="inherit">
+          <text x="30" y="266" font-size="16" font-weight="700" fill="#18181b">barely</text>
+          <text x="106" y="266" font-size="12.5" fill="#6b6b74">겨우 · 아슬아슬하게</text>
+          <text x="30" y="300" font-size="11.5" fill="#9a9aa3">한계선에 딱 닿을락 말락 — '겨우 해냈다'는 느낌.</text>
+        </g>
+      </svg>
+    </div>
+    <p class="mapnote">'언제'를 말할 땐 <b>instantly → gradually → eventually</b>, '얼마나 겨우'를 말할 땐 <b>barely</b>. 셋을 한 문장에 섞으면 이렇게: "It was <b>gradually</b> getting worse, but I <b>eventually</b> got used to it." 그리고 <b>gather ↔ scatter</b>는 같은 동작의 두 방향 — 한곳으로 모으기와 사방으로 흩뿌리기, <b>spill</b>은 그 사이에서 넘쳐흐른 것.</p>
+  </div>
+</section>
+
+<!-- ══════════ 2. 토익 ══════════ -->
+<section class="sec" id="toeic" data-cat="toeic">
+  <div class="sechead">
+    <h2>📝 토익 대비</h2>
+    <p>빈출 어휘를 도표·흐름·비교 그림으로</p>
+    <span class="count">12단어</span>
+  </div>
+
+  <article class="card" data-word="postpone">
+    <div class="art">
+      <span class="art-tag">일정</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="일정 블록이 아래 칸으로 밀려 연기되는 그림">
+        <defs><marker id="arP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b7791f"/></marker></defs>
+        <g font-family="inherit">
+          <rect x="62" y="24" width="122" height="24" rx="7" fill="#f7f7f9" stroke="#e4e4e7"/>
+          <text x="123" y="40" text-anchor="middle" font-size="10.5" fill="#b4b4bc">9월 3일 (화)</text>
+          <rect x="62" y="62" width="122" height="26" rx="7" fill="none" stroke="#c9c9d1" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="123" y="79" text-anchor="middle" font-size="10.5" fill="#9a9aa3">회의 — 원래 이 날</text>
+          <rect x="62" y="104" width="122" height="26" rx="7" fill="#fbeed6" stroke="#b7791f" stroke-width="2"/>
+          <text x="123" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a12">회의 — 연기된 날</text>
+        </g>
+        <path d="M192 76 C214 86 214 102 194 110" fill="none" stroke="#b7791f" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arP)"/>
+        <text x="212" y="56" font-size="10.5" fill="#b7791f" font-family="inherit">뒤로</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>postpone</h3><span class="ipa">/poʊstˈpoʊn/</span><span class="ko">포스트폰</span><button class="say" data-say="postpone" aria-label="postpone 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>연기하다, 미루다</em> — 정해진 일정을 뒤 날짜로 밀다</p>
+        <p class="tip"><b>그림 연상</b>일정 블록이 아래 칸으로 밀려 내려가죠. 취소가 아니라 '나중으로'.</p>
+        <p class="ex">The meeting has been <b>postponed</b> until Friday.</p>
+        <p class="ex-ko">회의가 금요일로 연기됐습니다.</p>
+        <div class="pairs"><span class="pair opp">반대 bring forward</span><span class="pair sim">비슷 put off</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="exceed">
+    <div class="art">
+      <span class="art-tag">수치</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="막대그래프가 목표 기준선을 뚫고 올라가는 그림">
+        <line x1="24" y1="72" x2="236" y2="72" stroke="#b7791f" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="24" y="64" font-size="10.5" fill="#b7791f" font-family="inherit">목표</text>
+        <line x1="24" y1="124" x2="236" y2="124" stroke="#e4e4e7" stroke-width="2"/>
+        <g>
+          <rect x="46" y="96" width="30" height="28" rx="4" fill="#e9e9ee" stroke="#c9c9d1" stroke-width="1.5"/>
+          <rect x="96" y="86" width="30" height="38" rx="4" fill="#e9e9ee" stroke="#c9c9d1" stroke-width="1.5"/>
+          <rect x="146" y="40" width="30" height="84" rx="4" fill="#f6d99a" stroke="#b7791f" stroke-width="2"/>
+          <rect x="196" y="94" width="30" height="30" rx="4" fill="#e9e9ee" stroke="#c9c9d1" stroke-width="1.5"/>
+        </g>
+        <path d="M161 30 v-14" stroke="#b7791f" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M155 22 l6 -8 6 8" fill="none" stroke="#b7791f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="176" y="26" font-size="10.5" fill="#8a5a12" font-family="inherit">초과</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>exceed</h3><span class="ipa">/ɪkˈsiːd/</span><span class="ko">익시드</span><button class="say" data-say="exceed" aria-label="exceed 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>초과하다</em> — 정해진 기준·한도를 넘어서다</p>
+        <p class="tip"><b>그림 연상</b>막대 하나가 목표선을 뚫고 위로 솟죠. 넘으면 좋을 때도(매출), 나쁠 때도(예산).</p>
+        <p class="ex">Sales <b>exceeded</b> our target last quarter.</p>
+        <p class="ex-ko">지난 분기 매출이 목표를 초과했습니다.</p>
+        <div class="pairs"><span class="pair opp">반대 fall short of</span><span class="pair sim">비슷 surpass</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="mandatory">
+    <div class="art">
+      <span class="art-tag">비교</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="필수 항목에 별표와 체크가 찍힌 신청서 그림">
+        <rect x="34" y="20" width="192" height="110" rx="10" fill="#fff" stroke="#d4d4d8" stroke-width="2"/>
+        <rect x="34" y="20" width="192" height="26" rx="10" fill="#f7f7f9"/>
+        <line x1="34" y1="46" x2="226" y2="46" stroke="#e4e4e7"/>
+        <g font-family="inherit">
+          <text x="48" y="38" font-size="10.5" fill="#8b8b93">신청서</text>
+          <text x="52" y="72" font-size="11.5" font-weight="700" fill="#8a5a12">이름</text>
+          <text x="80" y="72" font-size="13" font-weight="700" fill="#d9645c">*</text>
+          <rect x="50" y="79" width="14" height="14" rx="4" fill="#fbeed6" stroke="#b7791f" stroke-width="2"/>
+          <path d="M53 86 l4 4 6 -8" fill="none" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="72" y="90" font-size="10.5" fill="#8a5a12">필수 — 안 쓰면 제출 불가</text>
+
+          <text x="52" y="114" font-size="11.5" fill="#9a9aa3">메모</text>
+          <rect x="50" y="118" width="14" height="14" rx="4" fill="none" stroke="#d4d4d8" stroke-width="1.8" stroke-dasharray="3 3"/>
+          <text x="72" y="129" font-size="10.5" fill="#b4b4bc">선택</text>
+        </g>
+        <rect x="150" y="104" width="62" height="20" rx="10" fill="#f1f1f4" stroke="#e4e4e7"/>
+        <text x="181" y="118" text-anchor="middle" font-size="10" fill="#9a9aa3" font-family="inherit">제출</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>mandatory</h3><span class="ipa">/ˈmændətɔːri/</span><span class="ko">맨더토리</span><button class="say" data-say="mandatory" aria-label="mandatory 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>의무적인, 필수의</em> — 안 하면 안 되는</p>
+        <p class="tip"><b>그림 연상</b>별표 붙은 칸은 비우면 다음으로 못 넘어가죠. 그게 mandatory.</p>
+        <p class="ex">Safety training is <b>mandatory</b> for all employees.</p>
+        <p class="ex-ko">안전 교육은 전 직원 필수입니다.</p>
+        <div class="pairs"><span class="pair opp">반대 optional</span><span class="pair sim">비슷 required</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="optional">
+    <div class="art">
+      <span class="art-tag">비교</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="선택 항목이 점선 체크박스로 표시된 신청서 그림">
+        <rect x="34" y="20" width="192" height="110" rx="10" fill="#fff" stroke="#d4d4d8" stroke-width="2"/>
+        <rect x="34" y="20" width="192" height="26" rx="10" fill="#f7f7f9"/>
+        <line x1="34" y1="46" x2="226" y2="46" stroke="#e4e4e7"/>
+        <g font-family="inherit">
+          <text x="48" y="38" font-size="10.5" fill="#8b8b93">신청서</text>
+          <text x="52" y="72" font-size="11.5" fill="#b4b4bc">이름</text>
+          <rect x="50" y="79" width="14" height="14" rx="4" fill="#f1f1f4" stroke="#d4d4d8" stroke-width="1.6"/>
+          <text x="72" y="90" font-size="10.5" fill="#c1c1c8">이미 채워진 필수 항목</text>
+
+          <text x="52" y="114" font-size="11.5" font-weight="700" fill="#2f8f7a">메모</text>
+          <text x="80" y="114" font-size="9.5" fill="#2f8f7a">(선택)</text>
+          <rect x="50" y="118" width="14" height="14" rx="4" fill="#f3faf7" stroke="#2f8f7a" stroke-width="1.8" stroke-dasharray="3 3"/>
+          <text x="72" y="129" font-size="10.5" fill="#2f8f7a">써도 되고, 안 써도 됨</text>
+        </g>
+        <path d="M150 112 q10 -4 14 2" stroke="#bfe6d8" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>optional</h3><span class="ipa">/ˈɑːpʃənl/</span><span class="ko">옵셔널</span><button class="say" data-say="optional" aria-label="optional 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>선택적인, 임의의</em> — 해도 되고 안 해도 되는</p>
+        <p class="tip"><b>그림 연상</b>점선 체크박스는 비워 둬도 그냥 넘어갑니다. mandatory의 반대 칸.</p>
+        <p class="ex">Attendance at the workshop is <b>optional</b>.</p>
+        <p class="ex-ko">워크숍 참석은 선택 사항입니다.</p>
+        <div class="pairs"><span class="pair opp">반대 mandatory</span><span class="pair sim">비슷 elective</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="eligible">
+    <div class="art">
+      <span class="art-tag">자격</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="조건 세 가지를 갖춘 사람이 관문을 통과하는 그림">
+        <g font-family="inherit">
+          <rect x="14" y="18" width="88" height="21" rx="6" fill="#fdf7ea" stroke="#e6d3ae"/>
+          <text x="24" y="33" font-size="9.5" fill="#8a5a12">경력 3년 이상 ✓</text>
+          <rect x="14" y="46" width="88" height="21" rx="6" fill="#fdf7ea" stroke="#e6d3ae"/>
+          <text x="24" y="61" font-size="9.5" fill="#8a5a12">정규직 ✓</text>
+          <rect x="14" y="74" width="88" height="21" rx="6" fill="#fdf7ea" stroke="#e6d3ae"/>
+          <text x="24" y="89" font-size="9.5" fill="#8a5a12">서류 완비 ✓</text>
+        </g>
+        <path d="M108 58 h16" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M121 53 l6 5 -6 5" fill="none" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="132" y="26" width="9" height="82" rx="4" fill="#efe4cf" stroke="#c9b489" stroke-width="1.6"/>
+        <rect x="186" y="26" width="9" height="82" rx="4" fill="#efe4cf" stroke="#c9b489" stroke-width="1.6"/>
+        <rect x="132" y="26" width="63" height="9" rx="4" fill="#efe4cf" stroke="#c9b489" stroke-width="1.6"/>
+        <circle cx="163" cy="62" r="9" fill="#fff" stroke="#3f3f46" stroke-width="2"/>
+        <path d="M163 72 v16 M163 77 l-9 6 M163 77 l9 6 M163 88 l-7 14 M163 88 l7 14" stroke="#3f3f46" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="216" cy="106" r="15" fill="#e3f4ed" stroke="#2f8f7a" stroke-width="2"/>
+        <path d="M209 106 l5 5 9 -11" fill="none" stroke="#2f8f7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="216" y="136" text-anchor="middle" font-size="9.5" fill="#2f8f7a" font-family="inherit">통과</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>eligible</h3><span class="ipa">/ˈelɪdʒəbl/</span><span class="ko">엘리저블</span><button class="say" data-say="eligible" aria-label="eligible 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>자격이 있는</em> — 조건을 다 갖춰 지원·수령할 수 있는</p>
+        <p class="tip"><b>그림 연상</b>조건 세 개를 통과해 관문을 지나면 초록 체크 — 자격 획득.</p>
+        <p class="ex">Only full-time staff are <b>eligible</b> for the bonus.</p>
+        <p class="ex-ko">정규직만 보너스 대상입니다.</p>
+        <div class="pairs"><span class="pair opp">반대 ineligible</span><span class="pair sim">비슷 qualified</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="implement">
+    <div class="art">
+      <span class="art-tag">절차</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="설계도가 실제로 돌아가는 톱니바퀴가 되는 그림">
+        <rect x="20" y="26" width="82" height="96" rx="7" fill="#fff" stroke="#b7791f" stroke-width="2"/>
+        <g stroke="#e6d3ae" stroke-width="1.6" fill="none">
+          <path d="M30 44 h62 M30 58 h62 M30 72 h44"/>
+          <rect x="30" y="84" width="30" height="24" rx="3"/>
+          <path d="M68 96 h24 M68 104 h16"/>
+        </g>
+        <text x="61" y="118" text-anchor="middle" font-size="8.5" fill="#b4a179" font-family="inherit">plan</text>
+        <path d="M110 74 h22" stroke="#b7791f" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M128 68 l7 6 -7 6" fill="none" stroke="#b7791f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(190,62)">
+          <g fill="#fdf7ea" stroke="#b7791f" stroke-width="1.8">
+            <rect x="-4.5" y="-29" width="9" height="10" rx="2"/>
+            <rect x="-4.5" y="-29" width="9" height="10" rx="2" transform="rotate(45)"/>
+            <rect x="-4.5" y="-29" width="9" height="10" rx="2" transform="rotate(90)"/>
+            <rect x="-4.5" y="-29" width="9" height="10" rx="2" transform="rotate(135)"/>
+            <rect x="-4.5" y="-29" width="9" height="10" rx="2" transform="rotate(180)"/>
+            <rect x="-4.5" y="-29" width="9" height="10" rx="2" transform="rotate(225)"/>
+            <rect x="-4.5" y="-29" width="9" height="10" rx="2" transform="rotate(270)"/>
+            <rect x="-4.5" y="-29" width="9" height="10" rx="2" transform="rotate(315)"/>
+          </g>
+          <circle r="22" fill="#fdf7ea" stroke="#b7791f" stroke-width="2"/>
+          <circle r="9" fill="#fff" stroke="#b7791f" stroke-width="2"/>
+        </g>
+        <g transform="translate(219,104)">
+          <g fill="#fdf7ea" stroke="#b7791f" stroke-width="1.6">
+            <rect x="-3.5" y="-20" width="7" height="8" rx="1.6"/>
+            <rect x="-3.5" y="-20" width="7" height="8" rx="1.6" transform="rotate(60)"/>
+            <rect x="-3.5" y="-20" width="7" height="8" rx="1.6" transform="rotate(120)"/>
+            <rect x="-3.5" y="-20" width="7" height="8" rx="1.6" transform="rotate(180)"/>
+            <rect x="-3.5" y="-20" width="7" height="8" rx="1.6" transform="rotate(240)"/>
+            <rect x="-3.5" y="-20" width="7" height="8" rx="1.6" transform="rotate(300)"/>
+          </g>
+          <circle r="15" fill="#fdf7ea" stroke="#b7791f" stroke-width="1.8"/>
+          <circle r="6" fill="#fff" stroke="#b7791f" stroke-width="1.6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>implement</h3><span class="ipa">/ˈɪmplɪment/</span><span class="ko">임플리먼트</span><button class="say" data-say="implement" aria-label="implement 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>시행하다</em> — 계획·방침을 실제로 실행에 옮기다</p>
+        <p class="tip"><b>그림 연상</b>종이 위 설계도가 톱니바퀴로 바뀌어 돌아가기 시작 — 그게 시행.</p>
+        <p class="ex">We'll <b>implement</b> the new policy next month.</p>
+        <p class="ex-ko">다음 달에 새 방침을 시행할 겁니다.</p>
+        <div class="pairs"><span class="pair sim">비슷 carry out</span><span class="pair opp">반대 scrap</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="fluctuate">
+    <div class="art">
+      <span class="art-tag">수치</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="그래프 선이 위아래로 오르내리는 그림">
+        <line x1="26" y1="122" x2="234" y2="122" stroke="#e4e4e7" stroke-width="2"/>
+        <line x1="26" y1="30" x2="26" y2="122" stroke="#e4e4e7" stroke-width="2"/>
+        <line x1="26" y1="74" x2="234" y2="74" stroke="#c9c9d1" stroke-width="1.6" stroke-dasharray="5 5"/>
+        <path d="M30 88 C44 56 56 104 70 80 C86 50 98 96 112 74 C128 48 140 100 156 82 C172 64 186 36 202 62 C212 78 220 70 230 64" fill="none" stroke="#b7791f" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="70" cy="80" r="3.6" fill="#b7791f"/><circle cx="112" cy="74" r="3.6" fill="#b7791f"/><circle cx="156" cy="82" r="3.6" fill="#b7791f"/><circle cx="202" cy="62" r="3.6" fill="#b7791f"/>
+        <text x="30" y="24" font-size="10.5" fill="#9a9aa3" font-family="inherit">가격</text>
+        <text x="230" y="140" text-anchor="end" font-size="10.5" fill="#9a9aa3" font-family="inherit">시간</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>fluctuate</h3><span class="ipa">/ˈflʌktʃueɪt/</span><span class="ko">플럭추에이트</span><button class="say" data-say="fluctuate" aria-label="fluctuate 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>오르내리다, 변동하다</em> — 한 방향이 아니라 위아래로 들썩이다</p>
+        <p class="tip"><b>그림 연상</b>선이 계속 오르락내리락 — 한쪽으로만 가면 rise/fall, 이건 출렁임.</p>
+        <p class="ex">Prices <b>fluctuate</b> with the exchange rate.</p>
+        <p class="ex-ko">가격은 환율에 따라 오르내립니다.</p>
+        <div class="pairs"><span class="pair sim">비슷 vary</span><span class="pair opp">반대 stabilize</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="comply">
+    <div class="art">
+      <span class="art-tag">규정</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="규정 목록을 모두 체크하고 도장을 찍는 그림">
+        <rect x="34" y="16" width="140" height="112" rx="9" fill="#fff" stroke="#d4d4d8" stroke-width="2"/>
+        <rect x="76" y="8" width="56" height="16" rx="6" fill="#f1f1f4" stroke="#d4d4d8" stroke-width="1.6"/>
+        <g font-family="inherit">
+          <rect x="48" y="36" width="13" height="13" rx="3" fill="#fdf7ea" stroke="#b7791f" stroke-width="1.8"/>
+          <path d="M51 42 l3.5 3.5 5.5 -7" fill="none" stroke="#b7791f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="70" y="47" font-size="10" fill="#52525b">안전 규정 준수</text>
+          <rect x="48" y="62" width="13" height="13" rx="3" fill="#fdf7ea" stroke="#b7791f" stroke-width="1.8"/>
+          <path d="M51 68 l3.5 3.5 5.5 -7" fill="none" stroke="#b7791f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="70" y="73" font-size="10" fill="#52525b">보고서 제출</text>
+          <rect x="48" y="88" width="13" height="13" rx="3" fill="#fdf7ea" stroke="#b7791f" stroke-width="1.8"/>
+          <path d="M51 94 l3.5 3.5 5.5 -7" fill="none" stroke="#b7791f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="70" y="99" font-size="10" fill="#52525b">교육 이수</text>
+        </g>
+        <circle cx="200" cy="94" r="26" fill="none" stroke="#2f8f7a" stroke-width="2.6"/>
+        <circle cx="200" cy="94" r="21" fill="none" stroke="#2f8f7a" stroke-width="1.4"/>
+        <path d="M190 94 l7 8 14 -16" fill="none" stroke="#2f8f7a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="200" y="132" text-anchor="middle" font-size="9.5" fill="#2f8f7a" font-family="inherit">COMPLIED</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>comply</h3><span class="ipa">/kəmˈplaɪ/</span><span class="ko">컴플라이</span><button class="say" data-say="comply" aria-label="comply 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>준수하다</em> — 규정·요구에 따라 (with와 함께) 따르다</p>
+        <p class="tip"><b>그림 연상</b>규정 체크리스트를 하나씩 체크하고 도장까지 — 빠짐없이 따랐다는 표시.</p>
+        <p class="ex">All branches must <b>comply with</b> the new rules.</p>
+        <p class="ex-ko">모든 지점은 새 규정을 준수해야 합니다.</p>
+        <div class="pairs"><span class="pair sim">비슷 adhere to</span><span class="pair opp">반대 violate</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="substantial">
+    <div class="art">
+      <span class="art-tag">정도 · 빈출</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="작은 막대 옆에 묵직하고 큰 막대가 솟아 있는 비교 그래프">
+        <line x1="34" y1="122" x2="226" y2="122" stroke="#d4d4d8" stroke-width="2" stroke-linecap="round"/>
+        <rect x="58" y="96" width="38" height="26" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="77" y="138" text-anchor="middle" font-size="10" fill="#9a9aa3" font-family="inherit">minor</text>
+        <rect x="132" y="30" width="68" height="92" rx="9" fill="#d97706" fill-opacity="0.16" stroke="#d97706" stroke-width="2.2"/>
+        <text x="166" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309" font-family="inherit">+42%</text>
+        <text x="166" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309" font-family="inherit">substantial</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>substantial</h3><span class="ipa">/səbˈstænʃl/</span><span class="ko">서브스탠셜</span><button class="say" data-say="substantial" aria-label="substantial 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>상당한, 꽤 큰</em> — 눈에 띄게 양·규모가 큰</p>
+        <p class="tip"><b>그림 연상</b>조그만 막대 옆에 묵직하고 두꺼운 큰 막대가 우뚝 서 있죠? 그게 substantial.</p>
+        <p class="ex">Sales showed a <b>substantial</b> increase this quarter.</p>
+        <p class="ex-ko">이번 분기 매출이 상당한 증가를 보였어요.</p>
+        <div class="pairs"><span class="pair sim">비슷 significant</span><span class="pair opp">반대 minor</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+  <article class="card" data-word="adjacent">
+    <div class="art">
+      <span class="art-tag">위치 · 빈출</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="나란히 딱 붙어 서 있는 두 건물과 인접 화살표 그림">
+        <line x1="28" y1="122" x2="232" y2="122" stroke="#d4d4d8" stroke-width="2" stroke-linecap="round"/>
+        <rect x="46" y="42" width="68" height="80" rx="6" fill="#fef3c7" stroke="#b7791f" stroke-width="2"/>
+        <text x="80" y="78" text-anchor="middle" font-size="14" font-weight="800" fill="#b7791f" font-family="inherit">A</text>
+        <text x="80" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" font-family="inherit">본관</text>
+        <rect x="132" y="62" width="76" height="60" rx="6" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+        <text x="170" y="90" text-anchor="middle" font-size="14" font-weight="800" fill="#b7791f" font-family="inherit">B</text>
+        <text x="170" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e" font-family="inherit">주차장</text>
+        <path d="M117 82 H129 M120 79 L116 82 L120 85 M126 79 L130 82 L126 85" stroke="#b7791f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>adjacent</h3><span class="ipa">/əˈdʒeɪsənt/</span><span class="ko">어제이슨트</span><button class="say" data-say="adjacent" aria-label="adjacent 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>인접한, 바로 옆의</em> — 경계를 맞대고 나란히 붙어 있는</p>
+        <p class="tip"><b>그림 연상</b>건물 A와 B가 담장 하나 사이로 어깨를 맞대고 나란히 붙어 있는 그림이에요(늘 adjacent to와 함께!).</p>
+        <p class="ex">The parking lot is <b>adjacent</b> to the main building.</p>
+        <p class="ex-ko">주차장은 본관 바로 옆에 인접해 있다.</p>
+        <div class="pairs"><span class="pair sim">비슷 nearby</span><span class="pair opp">반대 remote</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+  <article class="card" data-word="renovate">
+    <div class="art">
+      <span class="art-tag">시설 · 공사</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="낡은 건물이 화살표를 거쳐 반짝이는 새 건물로 개조되는 그림">
+        <rect x="34" y="54" width="58" height="64" rx="5" fill="#f1f1f4" stroke="#9a9aa3" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M48 72 L60 84 M60 72 L48 84" stroke="#9a9aa3" stroke-width="1.8" stroke-linecap="round"/>
+        <text x="63" y="132" text-anchor="middle" font-size="10" font-weight="700" fill="#9a9aa3" font-family="inherit">낡은 시설</text>
+        <path d="M104 86 H146 M138 79 L147 86 L138 93" fill="none" stroke="#b7791f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="160" y="40" width="66" height="78" rx="6" fill="#fef3c7" stroke="#b7791f" stroke-width="2.2"/>
+        <rect x="174" y="54" width="14" height="14" rx="2" fill="#fff" stroke="#b7791f" stroke-width="1.5"/>
+        <rect x="198" y="54" width="14" height="14" rx="2" fill="#fff" stroke="#b7791f" stroke-width="1.5"/>
+        <path d="M216 28 L219 35 L226 38 L219 41 L216 48 L213 41 L206 38 L213 35 Z" fill="#f59e0b"/>
+        <text x="193" y="132" text-anchor="middle" font-size="10" font-weight="800" fill="#b7791f" font-family="inherit">새 단장</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>renovate</h3><span class="ipa">/ˈrenəveɪt/</span><span class="ko">레노베이트</span><button class="say" data-say="renovate" aria-label="renovate 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>개조하다, 리모델링하다</em> — 낡은 건물·시설을 수리해 새것처럼 고치다</p>
+        <p class="tip"><b>그림 연상</b>빛바랜 낡은 건물을 뜯어고쳐 반짝이는 새 단장 건물로 바꾸는 모습이에요(토익 Part 1·7 단골 어휘!).</p>
+        <p class="ex">The lobby will be <b>renovated</b> next month.</p>
+        <p class="ex-ko">로비는 다음 달에 개조될 예정이다.</p>
+        <div class="pairs"><span class="pair sim">비슷 refurbish</span><span class="pair opp">반대 demolish</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="approximately">
+    <div class="art">
+      <span class="art-tag">정도 · 수치</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="수직선 위 100 근처에 옅은 띠가 둘러진 '대략' 표시 그림">
+        <ellipse cx="124" cy="96" rx="38" ry="24" fill="#fdf9f0" fill-opacity="0.95" stroke="#e6d3ae" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <line x1="28" y1="96" x2="234" y2="96" stroke="#d4d4d8" stroke-width="2" stroke-linecap="round"/>
+        <g stroke="#d4d4d8" stroke-width="1.6">
+          <line x1="52" y1="91" x2="52" y2="101"/><line x1="88" y1="91" x2="88" y2="101"/><line x1="124" y1="91" x2="124" y2="101"/><line x1="160" y1="91" x2="160" y2="101"/><line x1="196" y1="91" x2="196" y2="101"/>
+        </g>
+        <line x1="124" y1="66" x2="124" y2="72" stroke="#e6d3ae" stroke-width="1.6"/>
+        <circle cx="124" cy="96" r="5" fill="#b7791f"/>
+        <text x="124" y="60" text-anchor="middle" font-size="16" font-weight="800" fill="#8a5a12" font-family="inherit">≈ 100</text>
+        <text x="124" y="142" text-anchor="middle" font-size="10" font-weight="600" fill="#a58a5c" font-family="inherit">정확한 값이 아니라 이 근처</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>approximately</h3><span class="ipa">/əˈprɒksɪmətli/</span><span class="ko">어프록시멋리</span><button class="say" data-say="approximately" aria-label="approximately 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>대략, 약</em> — 딱 맞는 값이 아니라 그 근처쯤이라는 뜻</p>
+        <p class="tip"><b>그림 연상</b>눈금 위 '100' 자리에 점이 찍혀 있고 그 둘레로 옅은 띠가 둘러져 있어요. 띠 안 어디든 '대략 100'이라고 말하는 거예요.</p>
+        <p class="ex">The train takes <b>approximately</b> 40 minutes.</p>
+        <p class="ex-ko">기차로 대략 40분 걸려요.</p>
+        <div class="pairs"><span class="pair sim">비슷 roughly</span><span class="pair opp">반대 exactly</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <div class="mapcard">
+    <div class="maptop"><h3>🕸️ 한눈에 보는 연결망 — 기준선과 의무</h3><span>fall short · meet · exceed / mandatory · optional</span></div>
+    <div class="map-holder">
+      <svg viewBox="0 0 460 330" role="img" aria-label="기준선 대비 미달·충족·초과 그래프와 필수·선택 비교 도표">
+        <defs><marker id="axT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d4d4d8"/></marker></defs>
+        <text x="26" y="24" font-size="12.5" font-weight="700" fill="#9a9aa3" font-family="inherit">기준선을 넘었나?</text>
+        <line x1="34" y1="96" x2="430" y2="96" stroke="#b7791f" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="34" y="88" font-size="11" fill="#b7791f" font-family="inherit">목표 · 기준</text>
+        <line x1="34" y1="170" x2="442" y2="170" stroke="#d4d4d8" stroke-width="2" marker-end="url(#axT)"/>
+        <g font-family="inherit">
+          <rect x="58" y="134" width="48" height="36" rx="4" fill="#e9e9ee" stroke="#c9c9d1" stroke-width="1.6"/>
+          <rect x="154" y="96" width="48" height="74" rx="4" fill="#fbeed6" stroke="#b7791f" stroke-width="2"/>
+          <rect x="250" y="48" width="48" height="122" rx="4" fill="#f6d99a" stroke="#b7791f" stroke-width="2"/>
+          <text x="82" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#52525b">fall short</text>
+          <text x="82" y="206" text-anchor="middle" font-size="10.5" fill="#9a9aa3">미달</text>
+          <text x="178" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a12">meet</text>
+          <text x="178" y="206" text-anchor="middle" font-size="10.5" fill="#9a9aa3">충족</text>
+          <text x="274" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a12">exceed</text>
+          <text x="274" y="206" text-anchor="middle" font-size="10.5" fill="#9a9aa3">초과</text>
+          <text x="358" y="140" font-size="11" fill="#b4b4bc">exceed = 넘어서다</text>
+          <text x="358" y="158" font-size="11" fill="#b4b4bc">meet = 딱 맞추다</text>
+        </g>
+
+        <text x="26" y="244" font-size="12.5" font-weight="700" fill="#9a9aa3" font-family="inherit">꼭 해야 하나?</text>
+        <g font-family="inherit">
+          <rect x="34" y="258" width="176" height="54" rx="12" fill="#fdf7ea" stroke="#b7791f" stroke-width="2"/>
+          <text x="50" y="282" font-size="15" font-weight="700" fill="#8a5a12">★ mandatory</text>
+          <text x="50" y="300" font-size="11" fill="#8a5a12">필수 — 안 하면 안 됨</text>
+          <text x="228" y="292" font-size="18" fill="#c9c9d1">↔</text>
+          <rect x="252" y="258" width="176" height="54" rx="12" fill="#fff" stroke="#c9c9d1" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="268" y="282" font-size="15" font-weight="700" fill="#18181b">optional</text>
+          <text x="268" y="300" font-size="11" fill="#8b8b93">선택 — 해도 되고 안 해도</text>
+        </g>
+      </svg>
+    </div>
+    <p class="mapnote">토익은 이 두 축으로 자주 헷갈립니다. <b>exceed</b>(초과) ↔ <b>fall short of</b>(미달), <b>mandatory</b>(필수) ↔ <b>optional</b>(선택). 문제에 <b>eligible</b>이 나오면 '조건을 갖춘', <b>comply with</b>가 나오면 '규정을 따르는' 그림을 떠올리세요.</p>
+  </div>
+</section>
+
+<!-- ══════════ 3. 비즈니스 ══════════ -->
+<section class="sec" id="business" data-cat="business">
+  <div class="sechead">
+    <h2>💼 비즈니스</h2>
+    <p>업무·메일·회의·재무 어휘를 도식으로</p>
+    <span class="count">12단어</span>
+  </div>
+
+  <article class="card" data-word="approve">
+    <div class="art">
+      <span class="art-tag">결재</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="서류 위에 승인 도장이 찍히는 그림">
+        <rect x="44" y="14" width="118" height="120" rx="8" fill="#fff" stroke="#d4d4d8" stroke-width="2"/>
+        <g stroke="#e4e4e7" stroke-width="2" stroke-linecap="round">
+          <line x1="60" y1="38" x2="146" y2="38"/><line x1="60" y1="54" x2="146" y2="54"/><line x1="60" y1="70" x2="124" y2="70"/><line x1="60" y1="86" x2="136" y2="86"/>
+        </g>
+        <rect x="60" y="104" width="52" height="14" rx="3" fill="#f1f1f4" stroke="#e4e4e7"/>
+        <g transform="rotate(-13 176 100)">
+          <rect x="126" y="76" width="88" height="44" rx="10" fill="#ffffff" stroke="#6d5bd0" stroke-width="3"/>
+          <rect x="132" y="82" width="76" height="32" rx="7" fill="none" stroke="#6d5bd0" stroke-width="1.2"/>
+          <text x="170" y="105" text-anchor="middle" font-size="17" font-weight="800" fill="#6d5bd0" font-family="inherit">승인</text>
+        </g>
+        <path d="M196 34 v10 M191 39 h10" stroke="#c3b7f2" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>approve</h3><span class="ipa">/əˈpruːv/</span><span class="ko">어프루브</span><button class="say" data-say="approve" aria-label="approve 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>승인하다</em> — 결재권자가 '좋다'며 도장을 찍어 주다</p>
+        <p class="tip"><b>그림 연상</b>서류 위에 도장이 쿵 — 이제 공식적으로 진행해도 된다는 표시.</p>
+        <p class="ex">Could you <b>approve</b> the budget by Thursday?</p>
+        <p class="ex-ko">목요일까지 예산 승인해 주실 수 있나요?</p>
+        <div class="pairs"><span class="pair opp">반대 reject</span><span class="pair sim">비슷 sign off</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="clarify">
+    <div class="art">
+      <span class="art-tag">커뮤니케이션</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="흐릿한 말풍선이 또렷한 말풍선으로 바뀌는 그림">
+        <path d="M16 30 h92 a10 10 0 0 1 10 10 v40 a10 10 0 0 1 -10 10 h-52 l-13 13 v-13 h-27 a10 10 0 0 1 -10 -10 V40 a10 10 0 0 1 10 -10 Z" fill="#f4f4f6" stroke="#d4d4d8" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.85"/>
+        <g stroke="#b4b4bc" stroke-width="2.4" stroke-linecap="round" opacity="0.7">
+          <path d="M32 52 q10 -7 20 0 t20 0"/><path d="M32 68 q10 7 20 0 t20 0"/>
+        </g>
+        <path d="M128 62 h20" stroke="#6d5bd0" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M144 56 l7 6 -7 6" fill="none" stroke="#6d5bd0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M154 26 h76 a10 10 0 0 1 10 10 v42 a10 10 0 0 1 -10 10 h-40 l-13 13 v-13 h-23 a10 10 0 0 1 -10 -10 V36 a10 10 0 0 1 10 -10 Z" fill="#fff" stroke="#6d5bd0" stroke-width="2"/>
+        <g stroke="#6d5bd0" stroke-width="2.6" stroke-linecap="round">
+          <line x1="168" y1="48" x2="222" y2="48"/><line x1="168" y1="64" x2="206" y2="64"/>
+        </g>
+        <path d="M232 22 v10 M227 27 h10" stroke="#c3b7f2" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="130" y="126" text-anchor="middle" font-size="10.5" fill="#9a9aa3" font-family="inherit">뿌옇다 → 또렷하다</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>clarify</h3><span class="ipa">/ˈklærəfaɪ/</span><span class="ko">클래러파이</span><button class="say" data-say="clarify" aria-label="clarify 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>명확히 하다</em> — 흐릿한 말·내용을 또렷하게 만들어 주다</p>
+        <p class="tip"><b>그림 연상</b>지저분한 말풍선이 깔끔한 말풍선으로 — 같은 말도 이렇게 하면 오해가 줄죠.</p>
+        <p class="ex">Could you <b>clarify</b> what you mean by "soon"?</p>
+        <p class="ex-ko">'곧'이 언제인지 명확히 해 주시겠어요?</p>
+        <div class="pairs"><span class="pair sim">비슷 make clear</span><span class="pair opp">반대 confuse</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="negotiate">
+    <div class="art">
+      <span class="art-tag">회의</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="양쪽 화살표가 가운데 한 점에서 만나는 그림">
+        <g font-family="inherit">
+          <rect x="10" y="50" width="76" height="50" rx="11" fill="#f7f5fe" stroke="#6d5bd0" stroke-width="2"/>
+          <text x="48" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#4b3ba8">우리</text>
+          <text x="48" y="88" text-anchor="middle" font-size="10" fill="#6b6b74">1,000</text>
+          <rect x="174" y="50" width="76" height="50" rx="11" fill="#fff" stroke="#c9c9d1" stroke-width="2"/>
+          <text x="212" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#52525b">상대</text>
+          <text x="212" y="88" text-anchor="middle" font-size="10" fill="#6b6b74">1,400</text>
+        </g>
+        <path d="M90 75 h26" stroke="#6d5bd0" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M111 69 l8 6 -8 6" fill="none" stroke="#6d5bd0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M170 75 h-26" stroke="#c9c9d1" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M149 69 l-8 6 8 6" fill="none" stroke="#c9c9d1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="130" cy="75" r="12" fill="#6d5bd0"/>
+        <circle cx="130" cy="75" r="4" fill="#fff"/>
+        <text x="130" y="118" text-anchor="middle" font-size="10.5" fill="#9a9aa3" font-family="inherit">가운데서 만나는 지점 = 합의</text>
+        <path d="M130 60 v-16" stroke="#c3b7f2" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>negotiate</h3><span class="ipa">/nɪˈɡoʊʃieɪt/</span><span class="ko">니고시에이트</span><button class="say" data-say="negotiate" aria-label="negotiate 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>협상하다</em> — 서로 다른 조건을 조정해 중간점을 찾다</p>
+        <p class="tip"><b>그림 연상</b>양쪽 화살표가 가운데 한 점에서 만나죠. 한쪽이 이기는 게 아니라 합의점.</p>
+        <p class="ex">We're still <b>negotiating</b> the price with the supplier.</p>
+        <p class="ex-ko">공급사와 아직 가격 협상 중입니다.</p>
+        <div class="pairs"><span class="pair sim">비슷 bargain</span><span class="pair sim">관련 compromise</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="attach">
+    <div class="art">
+      <span class="art-tag">메일</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="문서 모서리에 클립이 집히는 그림">
+        <rect x="52" y="18" width="112" height="112" rx="8" fill="#fff" stroke="#d4d4d8" stroke-width="2"/>
+        <g stroke="#e4e4e7" stroke-width="2" stroke-linecap="round">
+          <line x1="68" y1="60" x2="148" y2="60"/><line x1="68" y1="76" x2="148" y2="76"/><line x1="68" y1="92" x2="124" y2="92"/>
+        </g>
+        <rect x="68" y="34" width="44" height="12" rx="3" fill="#f1f1f4"/>
+        <path d="M160 96 V44 a10 10 0 0 1 20 0 v56 a14 14 0 0 1 -28 0 V56 a7 7 0 0 1 14 0 v20" fill="none" stroke="#6d5bd0" stroke-width="3.2" stroke-linecap="round"/>
+        <g>
+          <rect x="184" y="76" width="58" height="38" rx="6" fill="#fff" stroke="#6d5bd0" stroke-width="2"/>
+          <path d="M187 81 L213 100 L239 81" fill="none" stroke="#6d5bd0" stroke-width="2" stroke-linejoin="round"/>
+        </g>
+        <text x="213" y="132" text-anchor="middle" font-size="9.5" fill="#6d5bd0" font-family="inherit">첨부</text>
+        <path d="M188 42 l7 -7 M196 50 l9 -3" stroke="#c3b7f2" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>attach</h3><span class="ipa">/əˈtætʃ/</span><span class="ko">어태치</span><button class="say" data-say="attach" aria-label="attach 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>첨부하다, 붙이다</em> — 메일에 파일을 함께 매달아 보내다</p>
+        <p class="tip"><b>그림 연상</b>문서 모서리에 클립이 딱 — 파일이 메일에 매달린 모습.</p>
+        <p class="ex">I've <b>attached</b> the invoice to this email.</p>
+        <p class="ex-ko">인보이스를 메일에 첨부했습니다.</p>
+        <div class="pairs"><span class="pair opp">반대 detach</span><span class="pair sim">비슷 enclose</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="delegate">
+    <div class="art">
+      <span class="art-tag">업무</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="한 사람의 업무가 여러 사람에게 나뉘어 가는 그림">
+        <circle cx="40" cy="56" r="13" fill="#fff" stroke="#6d5bd0" stroke-width="2.2"/>
+        <path d="M20 92 q20 -16 40 0" fill="none" stroke="#6d5bd0" stroke-width="2.2"/>
+        <rect x="24" y="20" width="20" height="14" rx="3" fill="#f7f5fe" stroke="#6d5bd0" stroke-width="1.6"/>
+        <g stroke="#c3b7f2" stroke-width="2.2" fill="none" stroke-linecap="round">
+          <path d="M64 60 Q104 30 150 32"/><path d="M64 64 H150"/><path d="M64 68 Q104 100 150 104"/>
+        </g>
+        <g fill="#6d5bd0"><circle cx="152" cy="32" r="2.6"/><circle cx="152" cy="64" r="2.6"/><circle cx="152" cy="104" r="2.6"/></g>
+        <g>
+          <circle cx="182" cy="26" r="10" fill="#fff" stroke="#6d5bd0" stroke-width="2"/><rect x="172" y="40" width="24" height="12" rx="3" fill="#f7f5fe" stroke="#6d5bd0" stroke-width="1.6"/>
+          <circle cx="182" cy="72" r="10" fill="#fff" stroke="#6d5bd0" stroke-width="2"/><rect x="172" y="86" width="24" height="12" rx="3" fill="#f7f5fe" stroke="#6d5bd0" stroke-width="1.6"/>
+          <circle cx="182" cy="118" r="10" fill="#fff" stroke="#6d5bd0" stroke-width="2"/><rect x="172" y="132" width="24" height="12" rx="3" fill="#f7f5fe" stroke="#6d5bd0" stroke-width="1.6"/>
+        </g>
+        <text x="214" y="74" font-size="10.5" fill="#9a9aa3" font-family="inherit">1 → 3</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>delegate</h3><span class="ipa">/ˈdelɪɡeɪt/</span><span class="ko">델리게이트</span><button class="say" data-say="delegate" aria-label="delegate 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>위임하다</em> — 내 일을 다른 사람에게 맡기다</p>
+        <p class="tip"><b>그림 연상</b>한 사람에게 몰려 있던 업무가 셋으로 나뉘어 가죠. 혼자 다 하지 않는 것.</p>
+        <p class="ex">You don't have to do it all — <b>delegate</b> some tasks.</p>
+        <p class="ex-ko">다 혼자 할 필요 없어, 몇 개는 위임해.</p>
+        <div class="pairs"><span class="pair sim">비슷 assign</span><span class="pair opp">반대 take on</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="budget">
+    <div class="art">
+      <span class="art-tag">재무</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="예산이 항목별로 나뉜 파이차트와 막대 그림">
+        <circle cx="76" cy="72" r="44" fill="#fff" stroke="#e4e4e7" stroke-width="1.5"/>
+        <path d="M76 72 L76 28 A44 44 0 0 1 111.6 107.6 Z" fill="#ded7fa" stroke="#6d5bd0" stroke-width="1.6"/>
+        <path d="M76 72 L111.6 107.6 A44 44 0 0 1 32 72 Z" fill="#fbeed6" stroke="#b7791f" stroke-width="1.6"/>
+        <path d="M76 72 L32 72 A44 44 0 0 1 76 28 Z" fill="#e3f4ed" stroke="#2f8f7a" stroke-width="1.6"/>
+        <g stroke="#e4e4e7" stroke-width="1.6">
+          <rect x="144" y="34" width="96" height="14" rx="7" fill="#f1f1f4"/>
+          <rect x="144" y="34" width="70" height="14" rx="7" fill="#ded7fa" stroke="#6d5bd0"/>
+          <rect x="144" y="62" width="96" height="14" rx="7" fill="#f1f1f4"/>
+          <rect x="144" y="62" width="46" height="14" rx="7" fill="#fbeed6" stroke="#b7791f"/>
+          <rect x="144" y="90" width="96" height="14" rx="7" fill="#f1f1f4"/>
+          <rect x="144" y="90" width="28" height="14" rx="7" fill="#e3f4ed" stroke="#2f8f7a"/>
+        </g>
+        <text x="144" y="124" font-size="10" fill="#9a9aa3" font-family="inherit">인건비 · 운영 · 마케팅</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>budget</h3><span class="ipa">/ˈbʌdʒɪt/</span><span class="ko">버짓</span><button class="say" data-say="budget" aria-label="budget 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>예산</em> — 쓸 수 있다고 정해 둔 돈의 총액과 배분</p>
+        <p class="tip"><b>그림 연상</b>파이 한 조각이 항목별 몫 — 이 조각들을 넘으면 'over budget'.</p>
+        <p class="ex">The project is over <b>budget</b>.</p>
+        <p class="ex-ko">프로젝트가 예산을 초과했어요.</p>
+        <div class="pairs"><span class="pair sim">비슷 funds</span><span class="pair sim">관련 cost</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="escalate">
+    <div class="art">
+      <span class="art-tag">보고</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="업무가 위 단계로 올라가는 그림">
+        <g font-family="inherit">
+          <rect x="52" y="30" width="146" height="26" rx="7" fill="#ded7fa" stroke="#6d5bd0" stroke-width="2"/>
+          <text x="66" y="48" font-size="11" font-weight="700" fill="#4b3ba8">임원</text>
+          <text x="186" y="48" text-anchor="end" font-size="9" fill="#6d5bd0">최종 결재</text>
+          <rect x="52" y="66" width="146" height="26" rx="7" fill="#fff" stroke="#c3b7f2" stroke-width="1.8"/>
+          <text x="66" y="84" font-size="11" fill="#52525b">팀장</text>
+          <rect x="52" y="102" width="146" height="26" rx="7" fill="#fff" stroke="#c3b7f2" stroke-width="1.8"/>
+          <text x="66" y="120" font-size="11" fill="#52525b">팀원</text>
+        </g>
+        <path d="M216 130 V36" stroke="#6d5bd0" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+        <path d="M209 45 l7 -11 7 11" fill="none" stroke="#6d5bd0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="12" y="96" width="26" height="36" rx="4" fill="#fff" stroke="#6d5bd0" stroke-width="1.6"/>
+        <path d="M18 105 h14 M18 111 h14 M18 117 h9" stroke="#c3b7f2" stroke-width="1.6" stroke-linecap="round"/>
+        <text x="12" y="88" font-size="9" fill="#9a9aa3" font-family="inherit">문서</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>escalate</h3><span class="ipa">/ˈeskəleɪt/</span><span class="ko">에스컬레이트</span><button class="say" data-say="escalate" aria-label="escalate 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>상사에게 올리다</em> — 내 선에서 안 되면 윗단계로 넘기다 / (문제가) 확대되다</p>
+        <p class="tip"><b>그림 연상</b>단계가 한 칸씩 위로 — 팀원 → 팀장 → 임원.</p>
+        <p class="ex">If it's urgent, <b>escalate</b> it to the manager.</p>
+        <p class="ex-ko">급하면 매니저에게 올려.</p>
+        <div class="pairs"><span class="pair sim">비슷 refer up</span><span class="pair opp">반대 de-escalate</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="deadline">
+    <div class="art">
+      <span class="art-tag">일정</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="달력의 마감 날짜가 빨갛게 표시된 그림">
+        <rect x="32" y="16" width="134" height="116" rx="9" fill="#fff" stroke="#d4d4d8" stroke-width="2"/>
+        <path d="M40 16 H158 A8 8 0 0 1 166 24 V38 H32 V24 A8 8 0 0 1 40 16 Z" fill="#f1f1f4" stroke="#d4d4d8" stroke-width="1.2"/>
+        <text x="44" y="32" font-size="8.4" font-weight="700" fill="#6b6b74" font-family="inherit">10월</text>
+        <g font-family="inherit" font-size="7.2" fill="#b4b4bc" text-anchor="middle">
+          <text x="48" y="58">M</text><text x="67" y="58">T</text><text x="86" y="58">W</text><text x="105" y="58">T</text><text x="124" y="58">F</text><text x="143" y="58">S</text>
+        </g>
+        <g fill="#ececf0">
+          <rect x="41" y="64" width="14" height="12" rx="3"/><rect x="60" y="64" width="14" height="12" rx="3"/><rect x="79" y="64" width="14" height="12" rx="3"/><rect x="98" y="64" width="14" height="12" rx="3"/><rect x="117" y="64" width="14" height="12" rx="3"/><rect x="136" y="64" width="14" height="12" rx="3"/>
+          <rect x="41" y="82" width="14" height="12" rx="3"/><rect x="60" y="82" width="14" height="12" rx="3"/><rect x="79" y="82" width="14" height="12" rx="3"/><rect x="98" y="82" width="14" height="12" rx="3"/><rect x="117" y="82" width="14" height="12" rx="3"/><rect x="136" y="82" width="14" height="12" rx="3"/>
+          <rect x="41" y="100" width="14" height="12" rx="3"/><rect x="60" y="100" width="14" height="12" rx="3"/><rect x="79" y="100" width="14" height="12" rx="3"/><rect x="98" y="100" width="14" height="12" rx="3"/><rect x="117" y="100" width="14" height="12" rx="3"/>
+        </g>
+        <rect x="134" y="98" width="20" height="18" rx="5" fill="#fdf5f4" stroke="#d9645c" stroke-width="2.2"/>
+        <circle cx="144" cy="107" r="3.2" fill="#d9645c"/>
+        <circle cx="208" cy="84" r="24" fill="#fff" stroke="#d4d4d8" stroke-width="2"/>
+        <path d="M208 70 v14" stroke="#52525b" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M208 84 h9" stroke="#52525b" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="208" y="126" text-anchor="middle" font-size="9.5" fill="#9a9aa3" font-family="inherit">마감</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>deadline</h3><span class="ipa">/ˈdedlaɪn/</span><span class="ko">데드라인</span><button class="say" data-say="deadline" aria-label="deadline 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>마감 기한</em> — 이 선을 넘으면 안 되는 마지막 시각</p>
+        <p class="tip"><b>그림 연상</b>달력 위에 그어진 빨간 선 — 넘으면 끝(dead)인 선(line).</p>
+        <p class="ex">The <b>deadline</b> is this Friday.</p>
+        <p class="ex-ko">마감은 이번 금요일이야.</p>
+        <div class="pairs"><span class="pair sim">비슷 due date</span><span class="pair sim">관련 extension</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="acknowledge">
+    <div class="art">
+      <span class="art-tag">메일 · 확인</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="받은 메일에 확인 체크 도장이 찍힌 그림">
+        <rect x="44" y="34" width="124" height="84" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+        <path d="M46 40 L106 84 L166 40" fill="none" stroke="#c4b5fd" stroke-width="2"/>
+        <circle cx="176" cy="96" r="24" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2.2"/>
+        <path d="M165 96 L173 104 L188 88" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="176" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6d28d9" font-family="inherit">수신 확인</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>acknowledge</h3><span class="ipa">/əkˈnɒlɪdʒ/</span><span class="ko">어크놀리지</span><button class="say" data-say="acknowledge" aria-label="acknowledge 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>확인하다, (수신을) 알리다</em> — 잘 받았다고 답하거나 사실을 인정하다</p>
+        <p class="tip"><b>그림 연상</b>받은 메일 봉투에 보라색 '✓ 수신 확인' 도장을 꾹 찍어 회신하는 장면이에요.</p>
+        <p class="ex">Please <b>acknowledge</b> receipt of this email.</p>
+        <p class="ex-ko">이 메일 수신을 확인해 주세요.</p>
+        <div class="pairs"><span class="pair sim">비슷 confirm</span><span class="pair opp">반대 ignore</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+  <article class="card" data-word="merge">
+    <div class="art">
+      <span class="art-tag">조직 · 통합</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="두 개의 흐름이 한 지점에서 하나로 합쳐지는 합병 그림">
+        <circle cx="58" cy="46" r="18" fill="#ede9fe" stroke="#6d5bd0" stroke-width="2"/>
+        <text x="58" y="51" text-anchor="middle" font-size="11" font-weight="800" fill="#6d5bd0" font-family="inherit">A사</text>
+        <circle cx="58" cy="104" r="18" fill="#ede9fe" stroke="#6d5bd0" stroke-width="2"/>
+        <text x="58" y="109" text-anchor="middle" font-size="11" font-weight="800" fill="#6d5bd0" font-family="inherit">B사</text>
+        <path d="M78 46 Q116 46 134 75 M78 104 Q116 104 134 75" stroke="#c4b5fd" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M134 75 H182 M175 68 L184 75 L175 82" stroke="#6d5bd0" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="208" cy="75" r="22" fill="#6d5bd0"/>
+        <text x="208" y="79" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff" font-family="inherit">ONE</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>merge</h3><span class="ipa">/mɜːrdʒ/</span><span class="ko">머지</span><button class="say" data-say="merge" aria-label="merge 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>합병하다, 하나로 합치다</em> — 두 조직·도로·파일이 한 줄기로 모이다</p>
+        <p class="tip"><b>그림 연상</b>따로 달리던 A사와 B사 두 갈래 길이 가운데서 만나 굵은 하나의 길로 합쳐지는 모습이에요.</p>
+        <p class="ex">The two companies decided to <b>merge</b> next year.</p>
+        <p class="ex-ko">두 회사는 내년에 합병하기로 결정했다.</p>
+        <div class="pairs"><span class="pair sim">비슷 combine</span><span class="pair opp">반대 split</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+  <article class="card" data-word="allocate">
+    <div class="art">
+      <span class="art-tag">예산 · 자원</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="전체 예산을 세 개 부서 상자에 나누어 배분하는 그림">
+        <rect x="92" y="20" width="76" height="30" rx="8" fill="#6d5bd0"/>
+        <text x="130" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="inherit">전체 예산</text>
+        <path d="M110 50 L56 88 M130 50 L130 88 M150 50 L204 88" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="28" y="90" width="56" height="36" rx="7" fill="#ede9fe" stroke="#6d5bd0" stroke-width="1.8"/>
+        <text x="56" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4b3ba8" font-family="inherit">마케팅</text>
+        <rect x="102" y="90" width="56" height="36" rx="7" fill="#ede9fe" stroke="#6d5bd0" stroke-width="1.8"/>
+        <text x="130" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4b3ba8" font-family="inherit">개발</text>
+        <rect x="176" y="90" width="56" height="36" rx="7" fill="#ede9fe" stroke="#6d5bd0" stroke-width="1.8"/>
+        <text x="204" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4b3ba8" font-family="inherit">운영</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>allocate</h3><span class="ipa">/ˈæləkeɪt/</span><span class="ko">앨로케이트</span><button class="say" data-say="allocate" aria-label="allocate 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>배분하다, 할당하다</em> — 예산·시간·인력을 목적에 맞게 나누어 주다</p>
+        <p class="tip"><b>그림 연상</b>위쪽 큰 예산 주머니에서 마케팅·개발·운영 칸으로 몫을 딱딱 나누어 내려보내는 그림이에요.</p>
+        <p class="ex">We need to <b>allocate</b> more budget to marketing.</p>
+        <p class="ex-ko">우리는 마케팅에 더 많은 예산을 배분해야 한다.</p>
+        <div class="pairs"><span class="pair sim">비슷 assign</span><span class="pair opp">반대 withhold</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="invoice">
+    <div class="art">
+      <span class="art-tag">문서 · 청구</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="품목과 합계가 적힌 청구서가 봉투에 담겨 거래처로 보내지는 그림">
+        <defs><marker id="arInv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b4a6ee"/></marker></defs>
+        <rect x="34" y="26" width="98" height="98" rx="6" fill="#ffffff" stroke="#6d5bd0" stroke-width="2"/>
+        <text x="83" y="46" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="1" fill="#4b3ba8" font-family="inherit">INVOICE</text>
+        <line x1="48" y1="53" x2="118" y2="53" stroke="#e4e4e7" stroke-width="1.6"/>
+        <g fill="#e4e4e7">
+          <rect x="48" y="61" width="54" height="5" rx="2.5"/>
+          <rect x="48" y="72" width="66" height="5" rx="2.5"/>
+          <rect x="48" y="83" width="42" height="5" rx="2.5"/>
+        </g>
+        <line x1="48" y1="94" x2="118" y2="94" stroke="#c9c9d1" stroke-width="1.6"/>
+        <text x="83" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#6d5bd0" font-family="inherit">₩1,200,000</text>
+        <path d="M137 76 H164" stroke="#b4a6ee" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arInv)"/>
+        <rect x="168" y="54" width="70" height="48" rx="5" fill="#f7f5fe" stroke="#6d5bd0" stroke-width="2"/>
+        <path d="M168 54 L203 80 L238 54" fill="none" stroke="#6d5bd0" stroke-width="2" stroke-linejoin="round"/>
+        <text x="203" y="120" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8b8b93" font-family="inherit">보내고 → 입금</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>invoice</h3><span class="ipa">/ˈɪnvɔɪs/</span><span class="ko">인보이스</span><button class="say" data-say="invoice" aria-label="invoice 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>청구서, 계산서</em> — 물건이나 서비스를 준 뒤 값을 달라고 보내는 문서</p>
+        <p class="tip"><b>그림 연상</b>품목과 합계가 적힌 종이가 봉투에 담겨 거래처로 날아가요. 받은 쪽은 이 금액을 보고 입금합니다.</p>
+        <p class="ex">We'll send the <b>invoice</b> by the end of the month.</p>
+        <p class="ex-ko">월말까지 청구서를 보내 드리겠습니다.</p>
+        <div class="pairs"><span class="pair sim">비슷 bill</span><span class="pair sim">비슷 statement</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <div class="mapcard">
+    <div class="maptop"><h3>🕸️ 한눈에 보는 연결망 — 일이 흘러가는 순서</h3><span>clarify → negotiate → approve → delegate → deadline</span></div>
+    <div class="map-holder">
+      <svg viewBox="0 0 460 340" role="img" aria-label="업무 처리 흐름 도표">
+        <defs><marker id="axB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b4a6ee"/></marker></defs>
+        <g font-family="inherit">
+          <rect x="18" y="22" width="150" height="52" rx="11" fill="#fff" stroke="#c9c9d1" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <text x="34" y="44" font-size="14" font-weight="700" fill="#18181b">clarify</text>
+          <text x="34" y="62" font-size="10.5" fill="#8b8b93">먼저 '무엇을' 명확히</text>
+
+          <rect x="300" y="22" width="142" height="52" rx="11" fill="#f7f5fe" stroke="#6d5bd0" stroke-width="1.8"/>
+          <text x="316" y="44" font-size="14" font-weight="700" fill="#4b3ba8">escalate</text>
+          <text x="316" y="62" font-size="10.5" fill="#6b6b74">막히면 위로 올리기</text>
+        </g>
+        <path d="M93 74 v44" stroke="#b4a6ee" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#axB)"/>
+        <path d="M330 122 v-44" stroke="#b4a6ee" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#axB)"/>
+
+        <g font-family="inherit" font-size="10.5">
+          <rect x="18" y="122" width="88" height="62" rx="11" fill="#fff" stroke="#6d5bd0" stroke-width="2"/>
+          <text x="62" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#18181b">negotiate</text>
+          <text x="62" y="166" text-anchor="middle" fill="#6b6b74">조건 맞추기</text>
+
+          <rect x="128" y="122" width="88" height="62" rx="11" fill="#fff" stroke="#6d5bd0" stroke-width="2"/>
+          <text x="172" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#18181b">approve</text>
+          <text x="172" y="166" text-anchor="middle" fill="#6b6b74">승인 도장</text>
+
+          <rect x="238" y="122" width="88" height="62" rx="11" fill="#fff" stroke="#6d5bd0" stroke-width="2"/>
+          <text x="282" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#18181b">delegate</text>
+          <text x="282" y="166" text-anchor="middle" fill="#6b6b74">나눠 맡기기</text>
+
+          <rect x="348" y="122" width="94" height="62" rx="11" fill="#f7f5fe" stroke="#6d5bd0" stroke-width="2"/>
+          <text x="395" y="147" text-anchor="middle" font-size="13" font-weight="700" fill="#4b3ba8">deadline</text>
+          <text x="395" y="166" text-anchor="middle" fill="#6b6b74">마감까지</text>
+        </g>
+        <g stroke="#b4a6ee" stroke-width="2.2" marker-end="url(#axB)">
+          <line x1="106" y1="153" x2="122" y2="153"/>
+          <line x1="216" y1="153" x2="232" y2="153"/>
+          <line x1="326" y1="153" x2="342" y2="153"/>
+        </g>
+
+        <rect x="18" y="222" width="424" height="88" rx="12" fill="#fcfcfd" stroke="#e4e4e7" stroke-width="1.6"/>
+        <g font-family="inherit">
+          <text x="34" y="248" font-size="13" font-weight="700" fill="#18181b">budget</text>
+          <text x="96" y="248" font-size="10.5" fill="#8b8b93">이 흐름 전체를 감싸는 돈의 한도</text>
+          <rect x="34" y="262" width="300" height="16" rx="8" fill="#f1f1f4" stroke="#e4e4e7"/>
+          <rect x="34" y="262" width="236" height="16" rx="8" fill="#ded7fa"/>
+          <line x1="300" y1="254" x2="300" y2="286" stroke="#d9645c" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="300" y="300" text-anchor="middle" font-size="10" fill="#d9645c">한도</text>
+          <text x="344" y="276" font-size="10.5" fill="#8b8b93">넘으면 over budget</text>
+        </g>
+      </svg>
+    </div>
+    <p class="mapnote">회의 한 건도 이 순서로 흐릅니다. <b>clarify</b>로 요구를 또렷하게 → <b>negotiate</b>로 조건을 맞추고 → <b>approve</b>로 도장을 받고 → <b>delegate</b>로 나눠 맡기고 → <b>deadline</b>까지 끝내기. 막히면 <b>escalate</b>, 돈이 걸리면 <b>budget</b>. 결과물은 <b>attach</b>로 메일에 붙여 보내면 한 바퀴가 끝납니다.</p>
+  </div>
+</section>
+
+<!-- ══════════ 4. 여행 ══════════ -->
+<section class="sec" id="travel" data-cat="travel">
+  <div class="sechead">
+    <h2>✈️ 여행</h2>
+    <p>공항·호텔·식당에서 바로 쓰는 그림</p>
+    <span class="count">12단어</span>
+  </div>
+
+  <article class="card" data-word="board">
+    <div class="art">
+      <span class="art-tag">탑승</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="탑승구에서 비행기 문으로 걸어 들어가는 그림">
+        <rect x="10" y="30" width="64" height="26" rx="7" fill="#fff" stroke="#2f8f7a" stroke-width="1.8"/>
+        <text x="42" y="47" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d6b56" font-family="inherit">GATE 12</text>
+        <path d="M118 58 L104 32 h16 L138 58 Z" fill="#e3f4ed" stroke="#2f8f7a" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M158 88 L142 114 h22 L186 88 Z" fill="#e3f4ed" stroke="#2f8f7a" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M106 58 H196 L234 73 L196 88 H106 a15 15 0 0 1 0 -30 Z" fill="#fff" stroke="#2f8f7a" stroke-width="2.2" stroke-linejoin="round"/>
+        <g fill="#cfe9df"><circle cx="178" cy="68" r="2.6"/><circle cx="190" cy="68" r="2.6"/><circle cx="202" cy="68" r="2.6"/></g>
+        <rect x="138" y="62" width="15" height="22" rx="4" fill="#e3f4ed" stroke="#2f8f7a" stroke-width="1.6"/>
+        <path d="M14 136 C50 132 100 114 132 90" fill="none" stroke="#2f8f7a" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+        <path d="M125 94 l7 -4 1 7" fill="none" stroke="#2f8f7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="57" cy="98" r="9" fill="#fff" stroke="#3f3f46" stroke-width="2.2"/>
+        <path d="M57 107 v16 M57 112 l-8 7 M57 112 l8 7 M57 123 l-6 12 M57 123 l6 12" stroke="#3f3f46" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>board</h3><span class="ipa">/bɔːrd/</span><span class="ko">보드</span><button class="say" data-say="board" aria-label="board 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>탑승하다</em> — 비행기·배에 올라타다</p>
+        <p class="tip"><b>그림 연상</b>탑승구를 지나 기내 문으로 걸어 들어가는 사람 — 그 동작이 board.</p>
+        <p class="ex">We <b>board</b> in twenty minutes.</p>
+        <p class="ex-ko">20분 뒤에 탑승해요.</p>
+        <div class="pairs"><span class="pair opp">반대 disembark</span><span class="pair sim">관련 boarding pass</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="transfer">
+    <div class="art">
+      <span class="art-tag">이동</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="두 노선이 역에서 만나 갈아타는 그림">
+        <path d="M18 62 H242" stroke="#2f8f7a" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+        <path d="M58 130 L196 12" stroke="#7db4e8" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+        <circle cx="138" cy="62" r="13" fill="#fff" stroke="#2f8f7a" stroke-width="3.5"/>
+        <circle cx="138" cy="62" r="4.5" fill="#2f8f7a"/>
+        <text x="18" y="50" font-size="10" fill="#9a9aa3" font-family="inherit">2호선</text>
+        <text x="62" y="146" font-size="9.5" fill="#9a9aa3" font-family="inherit">공항철도</text>
+        <path d="M145 72 L158 88" stroke="#bfe6d8" stroke-width="2" stroke-dasharray="3 3"/>
+        <rect x="140" y="88" width="102" height="24" rx="12" fill="#fff" stroke="#bfe6d8" stroke-width="1.6"/>
+        <text x="191" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#1d6b56" font-family="inherit">여기서 환승</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>transfer</h3><span class="ipa">/trænsˈfɜːr/</span><span class="ko">트랜스퍼</span><button class="say" data-say="transfer" aria-label="transfer 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>갈아타다, 환승하다</em> — 한 노선·편에서 다른 것으로 옮겨 타다</p>
+        <p class="tip"><b>그림 연상</b>두 노선이 한 역에서 만나고, 그 점에서 선을 바꿔 타죠.</p>
+        <p class="ex"><b>Transfer</b> to Line 2 at City Hall.</p>
+        <p class="ex-ko">시청역에서 2호선으로 갈아타세요.</p>
+        <div class="pairs"><span class="pair sim">비슷 change</span><span class="pair sim">관련 layover</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="reserve">
+    <div class="art">
+      <span class="art-tag">예약</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="달력의 한 날짜가 자물쇠로 잠겨 예약된 그림">
+        <rect x="32" y="16" width="134" height="116" rx="9" fill="#fff" stroke="#d4d4d8" stroke-width="2"/>
+        <path d="M40 16 H158 A8 8 0 0 1 166 24 V38 H32 V24 A8 8 0 0 1 40 16 Z" fill="#f1f1f4" stroke="#d4d4d8" stroke-width="1.2"/>
+        <text x="44" y="32" font-size="8.4" font-weight="700" fill="#6b6b74" font-family="inherit">10월</text>
+        <g font-family="inherit" font-size="7.2" fill="#b4b4bc" text-anchor="middle">
+          <text x="48" y="58">M</text><text x="67" y="58">T</text><text x="86" y="58">W</text><text x="105" y="58">T</text><text x="124" y="58">F</text><text x="143" y="58">S</text>
+        </g>
+        <g fill="#ececf0">
+          <rect x="41" y="64" width="14" height="12" rx="3"/><rect x="60" y="64" width="14" height="12" rx="3"/><rect x="79" y="64" width="14" height="12" rx="3"/><rect x="98" y="64" width="14" height="12" rx="3"/><rect x="117" y="64" width="14" height="12" rx="3"/><rect x="136" y="64" width="14" height="12" rx="3"/>
+          <rect x="41" y="82" width="14" height="12" rx="3"/><rect x="60" y="82" width="14" height="12" rx="3"/><rect x="79" y="82" width="14" height="12" rx="3"/><rect x="98" y="82" width="14" height="12" rx="3"/><rect x="117" y="82" width="14" height="12" rx="3"/><rect x="136" y="82" width="14" height="12" rx="3"/>
+          <rect x="41" y="100" width="14" height="12" rx="3"/><rect x="60" y="100" width="14" height="12" rx="3"/>
+        </g>
+        <rect x="92" y="98" width="60" height="26" rx="8" fill="#e3f4ed" stroke="#2f8f7a" stroke-width="2"/>
+        <path d="M115 105 v-4 a7 7 0 0 1 14 0 v4" fill="none" stroke="#2f8f7a" stroke-width="2"/>
+        <rect x="111" y="105" width="22" height="15" rx="4" fill="#fff" stroke="#2f8f7a" stroke-width="2"/>
+        <circle cx="122" cy="111" r="2.2" fill="#2f8f7a"/>
+        <path d="M156 111 h18" stroke="#bfe6d8" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="180" y="115" font-size="9.5" fill="#1d6b56" font-family="inherit">예약 완료</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>reserve</h3><span class="ipa">/rɪˈzɜːrv/</span><span class="ko">리저브</span><button class="say" data-say="reserve" aria-label="reserve 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>예약하다</em> — 자리·방·표를 미리 잡아 두다</p>
+        <p class="tip"><b>그림 연상</b>달력의 그 날짜에 자물쇠가 채워져 있죠. 이제 다른 사람은 못 잡음.</p>
+        <p class="ex">I'd like to <b>reserve</b> a table for two at seven.</p>
+        <p class="ex-ko">7시에 두 명 예약하고 싶어요.</p>
+        <div class="pairs"><span class="pair sim">비슷 book</span><span class="pair opp">반대 cancel</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="currency">
+    <div class="art">
+      <span class="art-tag">환전</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="달러와 원화가 화살표로 서로 바뀌는 그림">
+        <circle cx="62" cy="76" r="34" fill="#f3faf7" stroke="#2f8f7a" stroke-width="2.4"/>
+        <text x="62" y="88" text-anchor="middle" font-size="30" font-weight="700" fill="#2f8f7a" font-family="inherit">$</text>
+        <circle cx="198" cy="76" r="34" fill="#fff" stroke="#c9c9d1" stroke-width="2.4"/>
+        <text x="198" y="88" text-anchor="middle" font-size="27" font-weight="700" fill="#52525b" font-family="inherit">₩</text>
+        <path d="M104 58 Q130 40 156 58" fill="none" stroke="#2f8f7a" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M150 50 l7 8 -10 2" fill="none" stroke="#2f8f7a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M156 96 Q130 114 104 96" fill="none" stroke="#c9c9d1" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M110 104 l-7 -8 10 -2" fill="none" stroke="#c9c9d1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="130" y="132" text-anchor="middle" font-size="9.5" fill="#9a9aa3" font-family="inherit">환율 exchange rate</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>currency</h3><span class="ipa">/ˈkɜːrənsi/</span><span class="ko">커런시</span><button class="say" data-say="currency" aria-label="currency 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>통화, 화폐</em> — 나라별로 쓰는 돈의 종류</p>
+        <p class="tip"><b>그림 연상</b>달러와 원 사이를 오가는 화살표 — 돈의 '단위'가 바뀌는 것.</p>
+        <p class="ex">Where can I exchange <b>currency</b>?</p>
+        <p class="ex-ko">환전은 어디서 해요?</p>
+        <div class="pairs"><span class="pair sim">관련 exchange rate</span><span class="pair sim">비슷 cash</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="receipt">
+    <div class="art">
+      <span class="art-tag">증빙</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="항목과 합계가 찍힌 영수증 종이 그림">
+        <path d="M84 16 H188 V116 L178 110 L168 116 L158 110 L148 116 L138 110 L128 116 L118 110 L108 116 L98 110 L88 116 L84 113 Z" fill="#fff" stroke="#d4d4d8" stroke-width="2" stroke-linejoin="round"/>
+        <g stroke="#e4e4e7" stroke-width="1.6">
+          <line x1="98" y1="34" x2="174" y2="34"/>
+          <line x1="98" y1="50" x2="160" y2="50"/><line x1="98" y1="64" x2="166" y2="64"/><line x1="98" y1="78" x2="152" y2="78"/>
+          <line x1="98" y1="92" x2="174" y2="92" stroke="#c9c9d1" stroke-width="2"/>
+        </g>
+        <rect x="98" y="26" width="34" height="4" rx="2" fill="#c9c9d1"/>
+        <rect x="146" y="88" width="28" height="6" rx="3" fill="#2f8f7a" opacity="0.6"/>
+        <circle cx="206" cy="66" r="22" fill="#f3faf7" stroke="#2f8f7a" stroke-width="1.8"/>
+        <path d="M197 66 l6 7 12 -14" fill="none" stroke="#2f8f7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="206" y="108" text-anchor="middle" font-size="9" fill="#9a9aa3" font-family="inherit">증거</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>receipt</h3><span class="ipa">/rɪˈsiːt/</span><span class="ko">리시트</span><button class="say" data-say="receipt" aria-label="receipt 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>영수증</em> — 무엇을 얼마에 샀는지 찍힌 종이</p>
+        <p class="tip"><b>그림 연상</b>항목이 줄줄이, 끝에 합계. 환불·정산할 때 이 종이가 증거가 됩니다.</p>
+        <p class="ex">Can I have a <b>receipt</b>, please?</p>
+        <p class="ex-ko">영수증 주시겠어요?</p>
+        <div class="pairs"><span class="pair sim">비슷 proof of purchase</span><span class="pair sim">관련 refund</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="refund">
+    <div class="art">
+      <span class="art-tag">환불</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="동전이 지갑으로 되돌아오는 그림">
+        <path d="M62 82 h116 a10 10 0 0 1 10 10 v26 a10 10 0 0 1 -10 10 H62 a10 10 0 0 1 -10 -10 V92 a10 10 0 0 1 10 -10 Z" fill="#f3faf7" stroke="#2f8f7a" stroke-width="2.2"/>
+        <rect x="96" y="72" width="48" height="16" rx="4" fill="#fff" stroke="#2f8f7a" stroke-width="1.8"/>
+        <rect x="146" y="96" width="30" height="12" rx="6" fill="#2f8f7a" opacity="0.15" stroke="#2f8f7a" stroke-width="1.4"/>
+        <circle cx="120" cy="36" r="15" fill="#fff" stroke="#2f8f7a" stroke-width="2.2"/>
+        <text x="120" y="43" text-anchor="middle" font-size="15" font-weight="700" fill="#2f8f7a" font-family="inherit">₩</text>
+        <path d="M168 44 Q196 56 178 82" fill="none" stroke="#2f8f7a" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>
+        <path d="M172 76 l6 8 -10 1" fill="none" stroke="#2f8f7a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="202" y="34" font-size="9.5" fill="#9a9aa3" font-family="inherit">돈이</text>
+        <text x="202" y="47" font-size="9.5" fill="#9a9aa3" font-family="inherit">되돌아옴</text>
+        <path d="M62 118 h30" stroke="#bfe6d8" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>refund</h3><span class="ipa">/ˈriːfʌnd/</span><span class="ko">리펀드</span><button class="say" data-say="refund" aria-label="refund 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>환불(금)</em> — 낸 돈을 돌려받는 것 / 돌려주는 것</p>
+        <p class="tip"><b>그림 연상</b>동전이 지갑으로 다시 굴러 들어오죠. 물건은 돌려주고 돈은 받는 장면.</p>
+        <p class="ex">I'd like a <b>refund</b> for this jacket.</p>
+        <p class="ex-ko">이 재킷 환불하고 싶어요.</p>
+        <div class="pairs"><span class="pair opp">반대 charge</span><span class="pair sim">비슷 money back</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="delayed">
+    <div class="art">
+      <span class="art-tag">지연</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="출발 안내판의 한 항목이 지연으로 바뀐 그림">
+        <rect x="18" y="18" width="190" height="114" rx="9" fill="#fff" stroke="#d4d4d8" stroke-width="2"/>
+        <path d="M26 18 H200 A8 8 0 0 1 208 26 V38 H18 V26 A8 8 0 0 1 26 18 Z" fill="#f1f1f4" stroke="#d4d4d8" stroke-width="1.2"/>
+        <g font-family="inherit" font-size="8" fill="#9a9aa3">
+          <text x="30" y="32">TIME</text><text x="76" y="32">DESTINATION</text><text x="150" y="32">STATUS</text>
+        </g>
+        <g font-family="inherit" font-size="9.2" fill="#6b6b74">
+          <text x="30" y="56">09:10</text><text x="76" y="56">Tokyo</text><text x="150" y="56">On time</text>
+          <text x="30" y="112">12:00</text><text x="76" y="112">Singapore</text><text x="150" y="112">Boarding</text>
+        </g>
+        <rect x="22" y="66" width="182" height="28" rx="6" fill="#fbeed6" stroke="#b7791f"/>
+        <g font-family="inherit" font-size="9.2" font-weight="700" fill="#8a5a12">
+          <text x="30" y="84">10:35</text><text x="76" y="84">Bangkok</text><text x="150" y="84">DELAYED</text>
+        </g>
+        <circle cx="232" cy="62" r="16" fill="#fff" stroke="#b7791f" stroke-width="2"/>
+        <path d="M232 52 v10" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M232 62 h7" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round"/>
+        <text x="232" y="96" text-anchor="middle" font-size="9" fill="#b7791f" font-family="inherit">+2h</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>delayed</h3><span class="ipa">/dɪˈleɪd/</span><span class="ko">딜레이드</span><button class="say" data-say="delayed" aria-label="delayed 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>지연된</em> — 예정보다 늦어지는</p>
+        <p class="tip"><b>그림 연상</b>안내판의 그 줄만 노랗게 DELAYED — 다른 편은 정시인데 얘만.</p>
+        <p class="ex">My flight is <b>delayed</b> by two hours.</p>
+        <p class="ex-ko">비행기가 두 시간 지연됐어요.</p>
+        <div class="pairs"><span class="pair sim">비슷 postponed</span><span class="pair opp">반대 on time</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="customs">
+    <div class="art">
+      <span class="art-tag">입국</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="가방을 들고 세관의 초록 통로를 지나는 그림">
+        <rect x="14" y="62" width="76" height="60" rx="9" fill="#f3faf7" stroke="#2f8f7a" stroke-width="2"/>
+        <path d="M44 62 v-8 a8 8 0 0 1 16 0 v8" fill="none" stroke="#2f8f7a" stroke-width="2.2"/>
+        <line x1="14" y1="86" x2="90" y2="86" stroke="#bfe6d8" stroke-width="2"/>
+        <circle cx="52" cy="106" r="4" fill="#2f8f7a" opacity="0.5"/>
+        <rect x="112" y="24" width="9" height="106" rx="4" fill="#f1f1f4" stroke="#d4d4d8" stroke-width="1.6"/>
+        <g font-family="inherit">
+          <rect x="128" y="34" width="112" height="42" rx="8" fill="#e3f4ed" stroke="#2f8f7a" stroke-width="2"/>
+          <text x="140" y="53" font-size="10.5" font-weight="700" fill="#1d6b56">신고 없음</text>
+          <text x="140" y="68" font-size="9" fill="#3d8b74">Nothing to declare</text>
+          <path d="M128 84 h112" stroke="#bfe6d8" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <rect x="128" y="92" width="112" height="42" rx="8" fill="#fdf5f4" stroke="#e2b8b3" stroke-width="2"/>
+          <text x="140" y="111" font-size="10.5" font-weight="700" fill="#a1554f">신고 있음</text>
+          <text x="140" y="126" font-size="9" fill="#b57d78">Goods to declare</text>
+        </g>
+        <path d="M96 92 h24" stroke="#2f8f7a" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M115 86 l7 6 -7 6" fill="none" stroke="#2f8f7a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>customs</h3><span class="ipa">/ˈkʌstəmz/</span><span class="ko">커스텀즈</span><button class="say" data-say="customs" aria-label="customs 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>세관</em> — 입국할 때 짐을 검사하고 신고받는 곳</p>
+        <p class="tip"><b>그림 연상</b>가방을 들고 통로를 고르죠. 신고할 것 없으면 초록, 있으면 빨강.</p>
+        <p class="ex">Do I need to declare this at <b>customs</b>?</p>
+        <p class="ex-ko">세관에 이걸 신고해야 하나요?</p>
+        <div class="pairs"><span class="pair sim">관련 declare</span><span class="pair sim">관련 baggage</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="itinerary">
+    <div class="art">
+      <span class="art-tag">계획 · 일정</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="Day 1부터 Day 3까지 점선으로 이어진 여행 일정표">
+        <rect x="44" y="22" width="172" height="108" rx="12" fill="#fff" stroke="#2f8f7a" stroke-width="2"/>
+        <line x1="78" y1="46" x2="78" y2="110" stroke="#8ecdb9" stroke-width="2" stroke-dasharray="4 4"/>
+        <circle cx="78" cy="46" r="5.5" fill="#2f8f7a"/>
+        <circle cx="78" cy="78" r="5.5" fill="#2f8f7a"/>
+        <circle cx="78" cy="110" r="5.5" fill="#2f8f7a"/>
+        <text x="94" y="50" font-size="11" font-weight="700" fill="#18181b" font-family="inherit">Day 1 · 공항 도착</text>
+        <text x="94" y="82" font-size="11" font-weight="700" fill="#18181b" font-family="inherit">Day 2 · 시내 투어</text>
+        <text x="94" y="114" font-size="11" font-weight="700" fill="#18181b" font-family="inherit">Day 3 · 귀국</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>itinerary</h3><span class="ipa">/aɪˈtɪnəreri/</span><span class="ko">아이티너러리</span><button class="say" data-say="itinerary" aria-label="itinerary 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>여행 일정표</em> — 날짜별 이동 경로와 방문 계획</p>
+        <p class="tip"><b>그림 연상</b>Day 1 → Day 2 → Day 3이 점선으로 쭉 이어진 종이 일정표가 itinerary예요.</p>
+        <p class="ex">I'll send you our travel <b>itinerary</b>.</p>
+        <p class="ex-ko">우리 여행 일정표 보내드릴게요.</p>
+        <div class="pairs"><span class="pair sim">비슷 schedule</span><span class="pair rel">관련 route</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+  <article class="card" data-word="layover">
+    <div class="art">
+      <span class="art-tag">공항 · 환승</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="출발지에서 중간 공항에 잠시 머물렀다 목적지로 가는 경유 그림">
+        <path d="M36 94 Q82 48 130 78 Q178 48 224 94" fill="none" stroke="#8ecdb9" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <circle cx="36" cy="94" r="7" fill="#2f8f7a"/>
+        <text x="36" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#2f8f7a" font-family="inherit">출발</text>
+        <circle cx="130" cy="78" r="18" fill="#e6f4f0" stroke="#2f8f7a" stroke-width="2"/>
+        <path d="M130 69 V78 L136 82" stroke="#2f8f7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <text x="130" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="#2f8f7a" font-family="inherit">경유 대기</text>
+        <circle cx="224" cy="94" r="7" fill="#2f8f7a"/>
+        <text x="224" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#2f8f7a" font-family="inherit">도착</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>layover</h3><span class="ipa">/ˈleɪoʊvər/</span><span class="ko">레이오버</span><button class="say" data-say="layover" aria-label="layover 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>경유, 환승 대기</em> — 목적지까지 가는 길에 중간 공항에서 잠시 기다리는 시간</p>
+        <p class="tip"><b>그림 연상</b>출발지와 도착지 한가운데 공항에 잠시 내려 시계를 보며 다음 비행기를 기다리는 모습이에요.</p>
+        <p class="ex">We have a three-hour <b>layover</b> in Tokyo.</p>
+        <p class="ex-ko">우리는 도쿄에서 3시간 경유 대기가 있다.</p>
+        <div class="pairs"><span class="pair sim">비슷 stopover</span><span class="pair opp">반대 direct</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+  <article class="card" data-word="depart">
+    <div class="art">
+      <span class="art-tag">출발 · 비행</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="터미널 출발선에서 비행기가 하늘로 날아오르는 그림">
+        <line x1="28" y1="114" x2="232" y2="114" stroke="#8ecdb9" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="52" cy="114" r="6" fill="#2f8f7a"/>
+        <text x="52" y="132" text-anchor="middle" font-size="10" font-weight="800" fill="#2f8f7a" font-family="inherit">출발지</text>
+        <path d="M58 108 Q128 84 206 38" fill="none" stroke="#2f8f7a" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>
+        <path d="M188 34 L216 32 L202 52 L198 43 Z" fill="#2f8f7a"/>
+        <text x="184" y="76" font-size="10.5" font-weight="800" fill="#1d6b56" font-family="inherit">10:30 출발</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>depart</h3><span class="ipa">/dɪˈpɑːrt/</span><span class="ko">디파트</span><button class="say" data-say="depart" aria-label="depart 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>출발하다, 떠나다</em> — 비행기·기차 등이 정해진 시각에 출발지를 떠나다</p>
+        <p class="tip"><b>그림 연상</b>공항 출발선(Departure)에서 비행기가 궤적을 그리며 하늘로 힘차게 날아오르는 모습이에요.</p>
+        <p class="ex">Our flight will <b>depart</b> from Gate 12 at 10:30.</p>
+        <p class="ex-ko">우리 비행기는 10시 30분에 12번 게이트에서 출발한다.</p>
+        <div class="pairs"><span class="pair sim">비슷 leave</span><span class="pair opp">반대 arrive</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <article class="card" data-word="souvenir">
+    <div class="art">
+      <span class="art-tag">여행 · 기념품</span>
+      <svg viewBox="0 0 260 150" role="img" aria-label="랜드마크가 들어 있는 스노우볼과 기념품 이름표 그림">
+        <path d="M166 58 Q152 52 148 42" fill="none" stroke="#8ecdb9" stroke-width="1.8" stroke-linecap="round"/>
+        <g transform="rotate(-7 192 66)">
+          <rect x="166" y="52" width="54" height="28" rx="5" fill="#ffffff" stroke="#2f8f7a" stroke-width="1.8"/>
+          <text x="193" y="71" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1d6b56" font-family="inherit">기념품</text>
+        </g>
+        <circle cx="110" cy="60" r="36" fill="#ffffff" stroke="#2f8f7a" stroke-width="2.4"/>
+        <g fill="#cfeade">
+          <circle cx="90" cy="44" r="2.2"/><circle cx="128" cy="40" r="2"/><circle cx="132" cy="66" r="2.2"/><circle cx="92" cy="70" r="1.9"/><circle cx="112" cy="30" r="1.8"/>
+        </g>
+        <path d="M102 78 L110 38 L118 78" fill="none" stroke="#2f8f7a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <line x1="98" y1="64" x2="122" y2="64" stroke="#2f8f7a" stroke-width="1.8"/>
+        <line x1="96" y1="78" x2="124" y2="78" stroke="#2f8f7a" stroke-width="2"/>
+        <rect x="86" y="96" width="48" height="15" rx="4" fill="#2f8f7a"/>
+        <rect x="82" y="109" width="56" height="9" rx="4" fill="#8ecdb9"/>
+        <text x="126" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3d8b74" font-family="inherit">여행지에서 산 작은 선물</text>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="word"><h3>souvenir</h3><span class="ipa">/ˌsuːvəˈnɪr/</span><span class="ko">수버니어</span><button class="say" data-say="souvenir" aria-label="souvenir 발음 듣기">🔊</button></div>
+      <div class="answer">
+        <p class="gloss"><em>기념품</em> — 여행지에서 사 와서 그곳을 떠올리게 하는 작은 물건</p>
+        <p class="tip"><b>그림 연상</b>스노우볼 안에 그 도시의 랜드마크가 들어 있고 옆에 '기념품' 이름표가 달려 있어요. 집에 두면 그 여행이 다시 떠오르죠.</p>
+        <p class="ex">I bought a small <b>souvenir</b> for my daughter.</p>
+        <p class="ex-ko">딸에게 줄 작은 기념품을 샀어.</p>
+        <div class="pairs"><span class="pair sim">비슷 keepsake</span><span class="pair sim">비슷 memento</span></div>
+      </div>
+      <button class="reveal">뜻 보기</button>
+      <button class="check" aria-pressed="false"><span class="check-label">외웠어요</span></button>
+    </div>
+  </article>
+
+  <div class="mapcard">
+    <div class="maptop"><h3>🕸️ 한눈에 보는 연결망 — 공항에서 호텔까지</h3><span>board → transfer → customs → reserve → receipt · refund</span></div>
+    <div class="map-holder">
+      <svg viewBox="0 0 460 340" role="img" aria-label="여행 여정 흐름 도표">
+        <defs><marker id="axV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8ecdb9"/></marker></defs>
+        <text x="18" y="22" font-size="11.5" font-weight="700" fill="#9a9aa3" font-family="inherit">가는 길</text>
+        <g font-family="inherit">
+          <rect x="16" y="34" width="98" height="56" rx="11" fill="#fff" stroke="#2f8f7a" stroke-width="2"/>
+          <text x="65" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#18181b">board</text>
+          <text x="65" y="76" text-anchor="middle" font-size="10" fill="#6b6b74">탑승</text>
+
+          <rect x="140" y="34" width="112" height="56" rx="11" fill="#fff" stroke="#2f8f7a" stroke-width="2"/>
+          <text x="196" y="58" text-anchor="middle" font-size="13.5" font-weight="700" fill="#18181b">transfer</text>
+          <text x="196" y="76" text-anchor="middle" font-size="10" fill="#6b6b74">환승</text>
+
+          <circle cx="404" cy="62" r="32" fill="#f3faf7" stroke="#2f8f7a" stroke-width="2"/>
+          <text x="404" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#1d6b56">도착</text>
+          <text x="404" y="76" text-anchor="middle" font-size="9.5" fill="#3d8b74">arrive</text>
+        </g>
+        <g stroke="#8ecdb9" stroke-width="2.2" marker-end="url(#axV)">
+          <line x1="116" y1="62" x2="136" y2="62"/>
+          <line x1="254" y1="62" x2="366" y2="62"/>
+        </g>
+        <g font-family="inherit">
+          <rect x="16" y="108" width="124" height="34" rx="9" fill="#fdf9f0" stroke="#e6d3ae" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <text x="28" y="129" font-size="10.5" font-weight="700" fill="#8a5a12">delayed</text>
+          <text x="82" y="129" font-size="10" fill="#a58a5c">지연되면 여기서 대기</text>
+        </g>
+
+        <text x="18" y="172" font-size="11.5" font-weight="700" fill="#9a9aa3" font-family="inherit">도착한 뒤</text>
+        <g font-family="inherit">
+          <rect x="16" y="184" width="112" height="56" rx="11" fill="#fff" stroke="#2f8f7a" stroke-width="2"/>
+          <text x="72" y="208" text-anchor="middle" font-size="13.5" font-weight="700" fill="#18181b">customs</text>
+          <text x="72" y="226" text-anchor="middle" font-size="10" fill="#6b6b74">세관</text>
+
+          <rect x="160" y="184" width="112" height="56" rx="11" fill="#fff" stroke="#2f8f7a" stroke-width="2"/>
+          <text x="216" y="208" text-anchor="middle" font-size="13.5" font-weight="700" fill="#18181b">reserve</text>
+          <text x="216" y="226" text-anchor="middle" font-size="10" fill="#6b6b74">숙소 예약</text>
+
+          <rect x="304" y="184" width="112" height="56" rx="11" fill="#fff" stroke="#2f8f7a" stroke-width="2"/>
+          <text x="360" y="208" text-anchor="middle" font-size="13.5" font-weight="700" fill="#18181b">currency</text>
+          <text x="360" y="226" text-anchor="middle" font-size="10" fill="#6b6b74">환전</text>
+        </g>
+        <g stroke="#8ecdb9" stroke-width="2.2" marker-end="url(#axV)">
+          <line x1="130" y1="212" x2="156" y2="212"/>
+          <line x1="274" y1="212" x2="300" y2="212"/>
+        </g>
+
+        <text x="18" y="278" font-size="11.5" font-weight="700" fill="#9a9aa3" font-family="inherit">돈이 오가는 자리</text>
+        <g font-family="inherit">
+          <rect x="16" y="290" width="130" height="40" rx="10" fill="#f3faf7" stroke="#2f8f7a" stroke-width="1.8"/>
+          <text x="81" y="315" text-anchor="middle" font-size="13" font-weight="700" fill="#1d6b56">receipt</text>
+          <text x="168" y="306" font-size="16" fill="#8ecdb9">→</text>
+          <rect x="190" y="290" width="130" height="40" rx="10" fill="#f3faf7" stroke="#2f8f7a" stroke-width="1.8"/>
+          <text x="255" y="315" text-anchor="middle" font-size="13" font-weight="700" fill="#1d6b56">refund</text>
+          <text x="334" y="315" font-size="10" fill="#9a9aa3">영수증이 있어야 환불</text>
+        </g>
+      </svg>
+    </div>
+    <p class="mapnote">공항에서의 하루가 그대로 순서가 됩니다. <b>board</b>(탑승) → <b>transfer</b>(환승) → <b>customs</b>(세관) → <b>reserve</b>(숙소) → <b>currency</b>(환전) → <b>receipt</b>는 꼭 받아 두고, 문제가 생기면 <b>refund</b>. 비행기가 <b>delayed</b>면 그만큼 일정이 밀리죠.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <p><b>이렇게 쓰세요.</b> ① 그림을 먼저 보고 뜻을 맞혀 보기 → ② 뜻과 예문 확인 → ③ 🔊로 소리 내어 따라 읽기 → ④ 외웠으면 체크. 체크는 이 기기 브라우저에만 저장되고 어디로도 전송되지 않습니다.</p>
+  <p><b>아이폰 파일 앱 미리보기(QuickLook)</b>에서는 JavaScript가 실행되지 않아, 네 테마가 모두 위에서 아래로 펼쳐진 채 그림·뜻·예문이 그대로 보입니다. 위쪽 점프 링크로 테마를 바로 찾아가세요. 탭 전환·발음 듣기·뜻 가리기 퀴즈는 Safari에서 열면 작동합니다.</p>
+  <p>48단어 · 일상 12 / 토익 12 / 비즈니스 12 / 여행 12</p>
+</footer>
+
+</div><!-- /wrap -->
+
+<nav class="bottombar" aria-label="하단 테마 탭">
+  <button type="button" class="btab" data-filter="daily" aria-selected="true"><span class="bi">💬</span>일상</button>
+  <button type="button" class="btab" data-filter="toeic" aria-selected="false"><span class="bi">📝</span>토익</button>
+  <button type="button" class="btab" data-filter="business" aria-selected="false"><span class="bi">💼</span>비즈니스</button>
+  <button type="button" class="btab" data-filter="travel" aria-selected="false"><span class="bi">✈️</span>여행</button>
+</nav>
+
+<script>
+(function () {
+  var body = document.body;
+  body.classList.add('js-ready');
+
+  var KEY = 'vev.words.v2';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var total = cards.length;
+  var learned = {};
+
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var arr = JSON.parse(raw);
+      if (arr && arr.length) arr.forEach(function (w) { learned[w] = 1; });
+    }
+  } catch (e) {}
+
+  var pcount = document.getElementById('pcount');
+  var pfill = document.getElementById('pfill');
+  var pmsg = document.getElementById('pmsg');
+  var bar = document.querySelector('.bar');
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(Object.keys(learned))); } catch (e) {}
+  }
+
+  function render() {
+    var n = 0;
+    cards.forEach(function (c) {
+      var w = c.getAttribute('data-word');
+      var on = !!learned[w];
+      if (on) n++;
+      c.classList.toggle('done', on);
+      var b = c.querySelector('.check');
+      if (b) {
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var lab = b.querySelector('.check-label');
+        if (lab) lab.textContent = on ? '외웠어요 ✓' : '외웠어요';
+      }
+    });
+    var pct = total ? Math.round((n / total) * 100) : 0;
+    pcount.textContent = n + ' / ' + total;
+    pfill.style.width = pct + '%';
+    if (bar) bar.setAttribute('aria-valuenow', String(n));
+    if (n === 0) {
+      pmsg.textContent = '체크한 단어는 이 기기에 저장됩니다.';
+    } else if (n === total) {
+      pmsg.textContent = total + '개 전부 끝냈어요. 퀴즈 모드로 복습해 보세요.';
+    } else {
+      pmsg.textContent = pct + '% 외웠어요 · 남은 ' + (total - n) + '개';
+    }
+  }
+
+  /* ── 외웠어요 체크 ── */
+  cards.forEach(function (c) {
+    var b = c.querySelector('.check');
+    if (!b) return;
+    b.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var w = c.getAttribute('data-word');
+      if (learned[w]) { delete learned[w]; } else { learned[w] = 1; }
+      save();
+      render();
+    });
+  });
+
+  /* ── 탭 전환 ── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var btabs = Array.prototype.slice.call(document.querySelectorAll('.btab'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section.sec'));
+
+  function show(filter, doScroll) {
+    secs.forEach(function (s) {
+      s.style.display = (s.getAttribute('data-cat') === filter) ? '' : 'none';
+    });
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-selected', t.getAttribute('data-filter') === filter ? 'true' : 'false');
+    });
+    btabs.forEach(function (t) {
+      t.setAttribute('aria-selected', t.getAttribute('data-filter') === filter ? 'true' : 'false');
+    });
+    if (doScroll) {
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-filter'), true); });
+  });
+  btabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-filter'), true); });
+  });
+  show('daily', false);
+
+  /* ── 퀴즈 모드(뜻 가리기) ── */
+  var quizBtn = document.getElementById('quizBtn');
+  quizBtn.addEventListener('click', function () {
+    var on = !body.classList.contains('quiz-mode');
+    body.classList.toggle('quiz-mode', on);
+    quizBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) {
+      cards.forEach(function (c) { c.classList.remove('revealed'); });
+      quizBtn.innerHTML = '<span class="dot"></span>퀴즈 모드 켜짐';
+    } else {
+      quizBtn.innerHTML = '<span class="dot"></span>퀴즈 모드 (뜻 가리기)';
+    }
+  });
+
+  function reveal(c) {
+    if (!body.classList.contains('quiz-mode')) return;
+    if (!c.classList.contains('revealed')) c.classList.add('revealed');
+  }
+
+  cards.forEach(function (c) {
+    c.addEventListener('click', function (ev) {
+      if (ev.target.closest && ev.target.closest('button, a')) return;
+      reveal(c);
+    });
+    var r = c.querySelector('.reveal');
+    if (r) r.addEventListener('click', function (ev) { ev.stopPropagation(); reveal(c); });
+  });
+
+  /* ── 기록 지우기 ── */
+  var resetBtn = document.getElementById('resetBtn');
+  resetBtn.addEventListener('click', function () {
+    if (!window.confirm('외움 체크 기록을 모두 지울까요?')) return;
+    learned = {};
+    save();
+    render();
+  });
+
+  /* ── 발음 듣기 ── */
+  var synth = window.speechSynthesis || null;
+  var voice = null;
+
+  function pickVoice() {
+    if (!synth) return;
+    var vs = synth.getVoices() || [];
+    var i;
+    for (i = 0; i < vs.length; i++) {
+      if (/^en[-_]US/i.test(vs[i].lang)) { voice = vs[i]; return; }
+    }
+    for (i = 0; i < vs.length; i++) {
+      if (/^en/i.test(vs[i].lang)) { voice = vs[i]; return; }
+    }
+  }
+  if (synth) {
+    pickVoice();
+    if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', pickVoice);
+    else synth.onvoiceschanged = pickVoice;
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('.say')).forEach(function (b) {
+    b.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var text = b.getAttribute('data-say');
+      if (!synth) return;
+      try {
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.85;
+        u.pitch = 1;
+        if (voice) u.voice = voice;
+        synth.speak(u);
+        b.textContent = '🔉';
+        setTimeout(function () { b.textContent = '🔊'; }, 900);
+      } catch (e) {}
+    });
+  });
+
+  /* ── 점프 앵커(JS 켜짐 상태에서도 동작) ── */
+  Array.prototype.slice.call(document.querySelectorAll('.jumpbar a')).forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var id = (a.getAttribute('href') || '').replace('#', '');
+      if (!id) return;
+      ev.preventDefault();
+      show(id, true);
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
