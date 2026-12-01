@@ -293,6 +293,96 @@
   body.js-ready .del{display:inline;}
   body.js-ready .jump,
   body.js-ready .preview-note{display:none;}
+
+  /* ---------- 월간 발표 캘린더 ---------- */
+  .cal-wrap{display:none;}
+  body.js-ready .cal-wrap{display:block;}
+  .cal-box{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:14px 10px 12px;box-shadow:var(--shadow);margin-bottom:12px;
+  }
+  .cal-top{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:0 4px 10px;
+  }
+  .cal-month-nav{display:flex;align-items:center;gap:6px;}
+  .cal-nav-btn{
+    width:28px;height:28px;border-radius:8px;border:1px solid var(--line);
+    background:#fff;font-size:13px;font-weight:700;color:var(--muted);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .cal-month-title{font-size:15.5px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);}
+  .cal-pill{
+    font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;
+    background:#eef7f0;color:#2e6f40;border:1px solid #d2ead8;white-space:nowrap;
+  }
+  .cal-dow{
+    display:grid;grid-template-columns:repeat(7,1fr);gap:4px;
+    text-align:center;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;
+  }
+  .cal-dow span:first-child{color:#dc2626;}
+  .cal-dow span:last-child{color:#2563eb;}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+  .cal-cell{
+    min-height:66px;border-radius:10px;border:1px solid #ececef;background:#fafafc;
+    padding:4px 3px;text-align:left;vertical-align:top;
+    display:flex;flex-direction:column;gap:2px;overflow:hidden;
+    transition:border-color .12s, background .12s, transform .08s;
+  }
+  .cal-cell:active{transform:scale(.97);}
+  .cal-cell.is-out{opacity:.42;background:#f4f4f6;}
+  .cal-cell.has-ev{background:#ffffff;border-color:#d4d8e8;}
+  .cal-cell.c-mint.has-ev{border-color:#7cc892;background:#f7fcf9;}
+  .cal-cell.c-blue.has-ev{border-color:#8cb4f5;background:#f7faff;}
+  .cal-cell.c-amber.has-ev{border-color:#efc274;background:#fffcf5;}
+  .cal-cell.c-rose.has-ev{border-color:#ef9aab;background:#fff8fa;}
+  .cal-cell.is-today{box-shadow:inset 0 0 0 1.5px #3f6212;}
+  .cal-cell.is-sel{box-shadow:0 0 0 2px #27272a !important;border-color:#27272a !important;}
+  .cal-num{
+    font-size:11px;font-weight:800;line-height:1.2;color:var(--ink);
+    display:flex;align-items:center;justify-content:space-between;padding:0 1px;
+  }
+  .cal-cell.is-sun .cal-num{color:#dc2626;}
+  .cal-cell.is-sat .cal-num{color:#2563eb;}
+  .cal-dot-p{width:5px;height:5px;border-radius:50%;background:#f59e0b;flex:none;}
+  .cal-chip{
+    font-size:9.5px;font-weight:700;line-height:1.2;padding:2px 3px;border-radius:4px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    background:#eef2ff;color:#3730a3;
+  }
+  .cal-chip.ch-mint{background:#dcfce7;color:#166534;}
+  .cal-chip.ch-purple{background:#f3e8ff;color:#6b21a8;}
+  .cal-chip.ch-amber{background:#fef3c7;color:#92400e;}
+  .cal-chip.ch-rose{background:#ffe4e6;color:#9f1239;}
+  .cal-chip.ch-blue{background:#dbeafe;color:#1e40af;}
+  .cal-more{font-size:9px;font-weight:700;color:var(--muted);padding-left:2px;}
+
+  .cal-detail{margin-bottom:12px;}
+  .cal-detail-head{
+    display:flex;align-items:center;justify-content:space-between;
+    margin:4px 2px 8px;font-size:13.5px;font-weight:800;color:var(--ink);
+  }
+  .cal-detail-head span{font-size:11.5px;color:var(--muted);font-weight:600;}
+
+  .cal-summary-2{
+    display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;
+  }
+  .cs-card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:11px 11px;box-shadow:var(--shadow);
+  }
+  .cs-top{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+  .cs-badge{
+    font-size:11px;font-weight:800;padding:3px 7px;border-radius:7px;
+    background:#eef2ff;color:#3730a3;
+  }
+  .cs-badge.on{background:#dcfce7;color:#166534;}
+  .cs-title{font-size:12px;font-weight:800;color:var(--ink);line-height:1.25;}
+  .cs-body{font-size:11px;color:var(--muted);line-height:1.45;}
+  .cal-list-toggle{
+    width:100%;padding:10px;border-radius:12px;border:1px dashed var(--line-strong);
+    background:#fff;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:10px;
+  }
 </style>
 
 <style id="pin-lock-style">
@@ -455,8 +545,14 @@ try{
     <!-- ============ 타임라인 (정적 렌더) ============ -->
     <section class="panel" id="sec-timeline">
       <div class="section-head">
-        <h2>📅 타임라인</h2>
+        <h2>📅 발표 캘린더</h2>
         <span class="cnt" id="calCount">45개 일정</span>
+      </div>
+      <div class="cal-wrap" id="calWrap">
+        <div class="cal-box" id="monthCal"></div>
+        <div class="cal-detail" id="calDetail"></div>
+        <div class="cal-summary-2" id="calSummary2"></div>
+        <button class="cal-list-toggle" type="button" data-act="toggle-cal-list" id="calListToggle">전체 일정 타임라인 펼치기 ▾</button>
       </div>
       <div id="calendarList"><div class="tl-month">2026년 11월</div><div class="tl-day past"><div class="tl-date"><b>11/30</b><span>월</span></div><div class="tl-items"><div class="tl-item event past"><div class="ic">🎁</div><div class="tx"><div class="t1">밀양시 · 대표누리집 퀴즈</div><div class="t2">발표 · 18시 이후 · 얼음골 사과 5kg 외 115명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-month">2026년 12월</div><div class="tl-day is-today"><div class="tl-date"><b>12/1</b><span>화 · 오늘</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">AI 육아상담소 · 11월 퀴즈</div><div class="t2">발표 · 17시 문자 일괄 발송 · 아메리카노 선착 2,000명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">AI 진실게임 · 11월 퀴즈</div><div class="t2">발표 · 17시 문자 일괄 발송 · 아메리카노 선착 2,000명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">식약처 · 수입식품정보마루 퀴즈 이벤트</div><div class="t2">발표 · 케이크 기프티콘 50명</div></div><span class="tag event">발표</span></div><div class="tl-item remind"><div class="ic">🔔</div><div class="tx"><div class="t1">알림 예약 · 반값여행 인센티브 코나카드</div><div class="t2">이 날 앱 상단에 표시</div></div><span class="tag remind">알림</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/2</b><span>수</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">국립축산과학원 · 축사로 낱말퍼즐</div><div class="t2">발표 · 투썸 케이크·커피 100명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">경기도 소방안전 · 도전 골든벨</div><div class="t2">발표 · 10시 · 롯데시네마 2D 2인 100명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">부천시 · 생생부천 11월 스마트 안전 퀴즈</div><div class="t2">발표 · 모바일 커피 쿠폰 50명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">국가보훈부 · 11월 보훈문화 종합 포털 퀴즈</div><div class="t2">발표 · 정답자 100명 추첨 · 모바일 상품권</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/3</b><span>목</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">대구 북구 · 데이터 통합플랫폼 설문</div><div class="t2">발표 · 커피 쿠폰 20명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">괴산군장애인복지관 · 장애인 고용 퀴즈</div><div class="t2">발표 · 모바일 쿠폰 1만 원 80명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">보건복지부·국가아동권리보장원 · 긍정양육 자가진단 두 번째 이야기</div><div class="t2">발표 · CJ 기프트카드 5만 원 30명 · 키즈 테마파크 이용권 10명 · 메가커피 1만 원 200명 + 당첨자 전원 베베쿡 배도라지</div></div><span class="tag event">발표</span></div><div class="tl-item remind"><div class="ic">🔔</div><div class="tx"><div class="t1">알림 예약 · 롯데상품권 바우처</div><div class="t2">이 날 앱 상단에 표시</div></div><span class="tag remind">알림</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/4</b><span>금</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">성평등가족부 · 수능 끝! 알바 시작! 청소년 알바 퀴즈</div><div class="t2">발표 · 커피&amp;제과 1만 원 10명 · 제과 5천 원 80명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">광진구시설관리공단 · 소식지 「공감터」 만족도 조사</div><div class="t2">발표 · 커피 교환권 100명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">부산 영도구 · 2026 SNS 만족도 설문 조사</div><div class="t2">발표 · 배민 2만 원 20명 · 네이버페이 3만 원 2명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">금융위·신용회복위 1375 · 공익캠페인 이벤트 01 · 채무상담 대표번호 1375</div><div class="t2">발표 · BHC 치킨세트 등</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">금융위·신용회복위 1375 · 공익캠페인 이벤트 03 · 불 났을 땐 119, 빚으론 1375</div><div class="t2">발표 · BBQ 치킨 10명 · 투썸 아메리카노 150명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">국립중앙도서관 · 2026 SNS 이용자 만족도 조사</div><div class="t2">발표 · 커피 교환권 100명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/7</b><span>월</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">상주시 · 제2회 상주쌀 학력평가 [미소진품]</div><div class="t2">발표 · 문자·SNS 통보 · 상주쌀 등 추첨 (공지 미확인)</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">법원도서관 · 법마루·유튜브 이용만족도</div><div class="t2">발표 · 지급 예정 · 경품 교환권 (12/7 지급)</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">국민건강보험공단 · 건강모아 서비스 만족도</div><div class="t2">발표 · GS25 상품권 1만 원권 250명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">개인정보보호위원회·KISA · 개인정보 보호 유형 테스트·설문</div><div class="t2">발표 · 커피 교환권 1,000명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">이천시시설관리공단 · 적극행정 퀴즈 이벤트</div><div class="t2">발표 · 모바일 기프티콘 1만 원</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">산림청 · [2026 I LOVE WOOD] 대국민 설문조사</div><div class="t2">발표 · 편의점 상품권 5,000원 상당 100명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">김해시 · 동아시아 람사르지역센터 유치 기념 자연환경보전 퀴즈</div><div class="t2">발표 · 김해사랑상품권 1만 원권 100명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/8</b><span>화</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">정보통신정책연구원(KISDI) · 2026 인공지능 윤리 소통채널 퀴즈 이벤트</div><div class="t2">발표 · 올리브영 기프트카드 1만 원 100명 또는 네이버페이 1만 원 100명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/9</b><span>수</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">경기관광 플랫폼 · 이용 만족도 조사</div><div class="t2">발표 · 여기어때 5만 원 50명 / 돌체라떼 500명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">문체부 정책브리핑 · 뉴스레터 솔직 후기</div><div class="t2">발표 · 문화상품권 5만 10명·2만 80명·커피 200명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/10</b><span>목</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">청주시 · 홈페이지 이용만족도 설문조사</div><div class="t2">발표 · 16시 홈페이지 발표 · 모바일 커피쿠폰 1만 원 300명</div></div><span class="tag event">발표</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">서울특별시 · 2026 서울 인플루언서 어워즈 온라인 투표</div><div class="t2">발표 · 11시 · 해당 페이지 발표 · 투썸 아메리카노 500명</div></div><span class="tag event">발표</span></div><div class="tl-item remind"><div class="ic">🔔</div><div class="tx"><div class="t1">알림 예약 · 멤버십플러스 페이백 리워드 (GIFT)</div><div class="t2">이 날 앱 상단에 표시</div></div><span class="tag remind">알림</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/11</b><span>금</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">김해시 · 일회용품 없는 날 O·X 퀴즈</div><div class="t2">발표 · 소정의 경품</div></div><span class="tag event">발표</span></div><div class="tl-item point"><div class="ic">💳</div><div class="tx"><div class="t1">멤버십플러스 페이백 리워드 (GIFT)</div><div class="t2">12/11 08:59 신청 마감 · 5,000원</div></div><span class="tag point">마감·소멸</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/14</b><span>월</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">기상청·한국수자원공사 · 국가가뭄정보포털 만족도 조사</div><div class="t2">발표 · 갤럭시 버즈4 프로 1명 · 에어팟5 2명 · 스타벅스 1만 원 100명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/15</b><span>화</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">문화체육관광부 · 2026년 문화셈터·국가승인통계 이용자 만족도 조사</div><div class="t2">발표 · 올리브영 모바일 상품권 1만 원 50명</div></div><span class="tag event">발표</span></div><div class="tl-item remind"><div class="ic">🔔</div><div class="tx"><div class="t1">알림 예약 · SSG머니</div><div class="t2">이 날 앱 상단에 표시</div></div><span class="tag remind">알림</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/16</b><span>수</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">한국여성인권진흥원 · 「아동·청소년도 쉽게 읽는 디지털 성범죄 예방 안내서」 독자 만족도 조사</div><div class="t2">발표 · 커피 기프티콘 200명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/17</b><span>목</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">2026 쌀력고사 · 듣기평가 이벤트</div><div class="t2">발표 · 네이버페이 5,000원 1,000명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/18</b><span>금</span></div><div class="tl-items"><div class="tl-item point"><div class="ic">💳</div><div class="tx"><div class="t1">SSG머니</div><div class="t2">12/18까지 (12/19 00시 소멸) · 10,270원</div></div><span class="tag point">마감·소멸</span></div><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">경기도뉴스포털 · 만족도 조사</div><div class="t2">발표 · 네이버페이 5천원 400명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/24</b><span>목</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">울산 남구 · 구정베스트 5 투표</div><div class="t2">발표 · 배민 5만 원 40명 / 투썸 케이크 60명 / 올리브영 1만 원 100명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/30</b><span>수</span></div><div class="tl-items"><div class="tl-item event"><div class="ic">🎁</div><div class="tx"><div class="t1">해양환경공단 · 국가해양환경 온라인 교육센터 만족도 설문</div><div class="t2">발표 · 커피 쿠폰 90명 + 우수 의견 케이크 쿠폰 10명</div></div><span class="tag event">발표</span></div></div></div><div class="tl-day"><div class="tl-date"><b>12/31</b><span>목</span></div><div class="tl-items"><div class="tl-item point"><div class="ic">💳</div><div class="tx"><div class="t1">반값여행 인센티브 코나카드</div><div class="t2">2026년 12월 내 사용 · 200,000원</div></div><span class="tag point">마감·소멸</span></div></div></div><div class="tl-month">2029년 11월</div><div class="tl-day"><div class="tl-date"><b>11/30</b><span>금</span></div><div class="tl-items"><div class="tl-item point"><div class="ic">💳</div><div class="tx"><div class="t1">다모음캐시 (2024.11 충전분)</div><div class="t2">2029년 11월 만료 예정</div></div><span class="tag point">마감·소멸</span></div></div></div></div>
     </section>
@@ -1191,9 +1287,170 @@ try{
   }
 
   /* ================= 화면: 캘린더 ================= */
+  var calYear = TODAY.getFullYear();
+  var calMonth = TODAY.getMonth();
+  var calSelected = TODAY.getFullYear() + '-' + pad(TODAY.getMonth()+1) + '-' + pad(TODAY.getDate());
+  var calListOpen = false;
+
+  function chipTone(idx){
+    var tones = ['ch-mint','ch-blue','ch-amber','ch-purple','ch-rose'];
+    return tones[idx % tones.length];
+  }
+  function cellTone(idx){
+    var tones = ['c-mint','c-blue','c-amber','c-rose'];
+    return tones[idx % tones.length];
+  }
+
   function renderCalendar(){
+    var allEvs = allEvents();
+    var allPts = allPoints();
+
+    /* 날짜별 맵 구성 */
+    var evByDate = {};
+    var ptByDate = {};
+    var undatedWaiting = 0;
+
+    allEvs.forEach(function(e){
+      if(!e.announce){
+        if(e.status === 'waiting') undatedWaiting++;
+        return;
+      }
+      var d = parseDate(e.announce);
+      if(!d) return;
+      var k = d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+      if(!evByDate[k]) evByDate[k] = [];
+      evByDate[k].push(e);
+    });
+
+    allPts.forEach(function(p){
+      if(p.done) return;
+      if(p.deadline){
+        var d1 = parseDate(p.deadline);
+        if(d1){
+          var k1 = d1.getFullYear() + '-' + pad(d1.getMonth()+1) + '-' + pad(d1.getDate());
+          if(!ptByDate[k1]) ptByDate[k1] = [];
+          ptByDate[k1].push({kind:'deadline', p:p});
+        }
+      }
+      if(p.remind){
+        var d2 = parseDate(p.remind);
+        if(d2){
+          var k2 = d2.getFullYear() + '-' + pad(d2.getMonth()+1) + '-' + pad(d2.getDate());
+          if(!ptByDate[k2]) ptByDate[k2] = [];
+          ptByDate[k2].push({kind:'remind', p:p});
+        }
+      }
+    });
+
+    /* 월간 그리드 계산 */
+    var firstDay = new Date(calYear, calMonth, 1);
+    var startOffset = firstDay.getDay();
+    var gridStart = new Date(calYear, calMonth, 1 - startOffset);
+    var lastDay = new Date(calYear, calMonth + 1, 0);
+    var totalCells = (startOffset + lastDay.getDate() > 35) ? 42 : 35;
+
+    var monthPrefix = calYear + '-' + pad(calMonth + 1) + '-';
+    var monthEvCount = 0;
+    Object.keys(evByDate).forEach(function(k){
+      if(k.indexOf(monthPrefix) === 0) monthEvCount += evByDate[k].length;
+    });
+
+    var todayKey = TODAY.getFullYear() + '-' + pad(TODAY.getMonth()+1) + '-' + pad(TODAY.getDate());
+
+    var gridHtml = '' +
+      '<div class="cal-top">' +
+        '<div class="cal-month-nav">' +
+          '<button class="cal-nav-btn" type="button" data-act="cal-prev" aria-label="이전 달">‹</button>' +
+          '<div class="cal-month-title">' + calYear + '년 ' + (calMonth + 1) + '월</div>' +
+          '<button class="cal-nav-btn" type="button" data-act="cal-next" aria-label="다음 달">›</button>' +
+        '</div>' +
+        '<span class="cal-pill">이달 발표 ' + monthEvCount + '건</span>' +
+      '</div>' +
+      '<div class="cal-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>' +
+      '<div class="cal-grid">';
+
+    for(var i=0;i<totalCells;i++){
+      var cur = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+      var k = cur.getFullYear() + '-' + pad(cur.getMonth()+1) + '-' + pad(cur.getDate());
+      var isOut = cur.getMonth() !== calMonth;
+      var dow = cur.getDay();
+      var evs = evByDate[k] || [];
+      var pts = ptByDate[k] || [];
+      var cls = ['cal-cell'];
+      if(isOut) cls.push('is-out');
+      if(dow === 0) cls.push('is-sun');
+      if(dow === 6) cls.push('is-sat');
+      if(k === todayKey) cls.push('is-today');
+      if(k === calSelected) cls.push('is-sel');
+      if(evs.length){
+        cls.push('has-ev');
+        cls.push(cellTone(cur.getDate()));
+      }
+
+      var labelNum = (cur.getDate() === 1 || i === 0) ? ((cur.getMonth()+1) + '/' + cur.getDate()) : String(cur.getDate());
+      var chips = '';
+      var maxChips = 2;
+      for(var c=0;c<Math.min(evs.length, maxChips);c++){
+        var shortOrg = evs[c].org.replace(/\(.*\)/g,'').split('·')[0].trim();
+        if(shortOrg.length > 6) shortOrg = shortOrg.slice(0, 6);
+        chips += '<div class="cal-chip ' + chipTone(cur.getDate() + c) + '">' + esc(shortOrg) + '</div>';
+      }
+      if(evs.length > maxChips){
+        chips += '<div class="cal-more">+' + (evs.length - maxChips) + '건</div>';
+      }
+
+      gridHtml += '<button type="button" class="' + cls.join(' ') + '" data-act="cal-day" data-date="' + k + '">' +
+        '<div class="cal-num"><span>' + labelNum + '</span>' + (pts.length ? '<span class="cal-dot-p" title="포인트 일정"></span>' : '') + '</div>' +
+        chips +
+      '</button>';
+    }
+    gridHtml += '</div>';
+    var monthCalEl = document.getElementById('monthCal');
+    if(monthCalEl) monthCalEl.innerHTML = gridHtml;
+
+    /* 선택된 날짜 상세 + 원문 링크 */
+    var selDateObj = parseDate(calSelected) || TODAY;
+    var selEvs = evByDate[calSelected] || [];
+    var selPts = ptByDate[calSelected] || [];
+    var detHtml = '<div class="cal-detail-head">' +
+      '<span>📌 ' + (selDateObj.getMonth()+1) + '월 ' + selDateObj.getDate() + '일 (' + WEEKDAYS[selDateObj.getDay()] + ') 발표 · 일정</span>' +
+      '<span>' + (selEvs.length + selPts.length) + '건</span>' +
+    '</div>';
+
+    if(!selEvs.length && !selPts.length){
+      detHtml += '<div class="card" style="text-align:center;color:var(--muted);font-size:12.5px;padding:16px;">이 날 예정된 발표나 포인트 일정이 없어요. 다른 날짜를 눌러 보세요!</div>';
+    }else{
+      selPts.forEach(function(item){
+        var p = item.p;
+        detHtml += '<div class="card">' +
+          '<div class="ev-head"><span class="ev-org">💳 ' + esc(p.org) + '</span><span class="st">' + (item.kind === 'remind' ? '알림' : '마감·소멸') + '</span></div>' +
+          '<div class="ev-title">' + esc(p.name) + (p.amount ? ' · ' + fmtMoney(p.amount) : '') + '</div>' +
+          (p.memo ? '<div class="ev-note">' + esc(p.memo) + '</div>' : '') +
+        '</div>';
+      });
+      selEvs.forEach(function(e){
+        detHtml += eventCard(e);
+      });
+    }
+    var detEl = document.getElementById('calDetail');
+    if(detEl) detEl.innerHTML = detHtml;
+
+    /* 하단 2칸 요약 카드 */
+    var sum2El = document.getElementById('calSummary2');
+    if(sum2El){
+      sum2El.innerHTML = '' +
+        '<div class="cs-card" data-act="tab" data-tab="events" style="cursor:pointer">' +
+          '<div class="cs-top"><span class="cs-badge">' + undatedWaiting + '건</span><div class="cs-title">발표일 미정 · 대기</div></div>' +
+          '<div class="cs-body">발표일 미정 응모 건도 전체 목록에서 링크와 함께 확인할 수 있어요.</div>' +
+        '</div>' +
+        '<div class="cs-card">' +
+          '<div class="cs-top"><span class="cs-badge on">ON</span><div class="cs-title">매일 10:30 브리핑</div></div>' +
+          '<div class="cs-body">신규 무료 경품 자동 탐색·응모와 승호 님 피클 전달이 켜져 있어요.</div>' +
+        '</div>';
+    }
+
     var entries = [];
-    allPoints().forEach(function(p){
+    allPts.forEach(function(p){
       if(p.done) return;
       if(p.deadline){
         entries.push({
@@ -1212,7 +1469,7 @@ try{
         });
       }
     });
-    allEvents().forEach(function(e){
+    allEvs.forEach(function(e){
       if(!e.announce) return;
       if(e.status !== 'waiting') return;
       entries.push({
@@ -1263,7 +1520,11 @@ try{
     if(!entries.length){
       html = '<div class="empty">표시할 일정이 없어요.</div>';
     }
-    document.getElementById('calendarList').innerHTML = html;
+    var calListEl = document.getElementById('calendarList');
+    if(calListEl){
+      calListEl.innerHTML = html;
+      calListEl.style.display = calListOpen ? '' : 'none';
+    }
     document.getElementById('calCount').textContent = entries.length + '개 일정';
   }
 
@@ -1327,6 +1588,27 @@ try{
     if(!el) return;
     var act = el.getAttribute('data-act');
 
+    if(act === 'cal-prev'){
+      calMonth--;
+      if(calMonth < 0){ calMonth = 11; calYear--; }
+      renderCalendar(); applyMemoVisibility(); return;
+    }
+    if(act === 'cal-next'){
+      calMonth++;
+      if(calMonth > 11){ calMonth = 0; calYear++; }
+      renderCalendar(); applyMemoVisibility(); return;
+    }
+    if(act === 'cal-day'){
+      calSelected = el.getAttribute('data-date');
+      renderCalendar(); applyMemoVisibility(); return;
+    }
+    if(act === 'toggle-cal-list'){
+      calListOpen = !calListOpen;
+      var calListEl = document.getElementById('calendarList');
+      if(calListEl) calListEl.style.display = calListOpen ? '' : 'none';
+      el.textContent = calListOpen ? '전체 일정 타임라인 접기 ▴' : '전체 일정 타임라인 펼치기 ▾';
+      return;
+    }
     if(act === 'tab'){
       if(el.tagName === 'A') ev.preventDefault();
       setTab(el.getAttribute('data-tab'));
@@ -1515,7 +1797,12 @@ try{
     var qEl = document.getElementById('q');
     if(qEl) qEl.value = store.q || '';
     renderAll();
-    setTab('points');
+    var initTab = 'points';
+    try{
+      if(window.location && window.location.hash === '#calendar') initTab = 'calendar';
+      else if(window.location && window.location.hash === '#events') initTab = 'events';
+    }catch(e){}
+    setTab(initTab);
   }
   init();
 })();
